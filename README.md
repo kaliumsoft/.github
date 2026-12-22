@@ -11,6 +11,8 @@ Preview the site:
 python3 -m http.server -d site 8000
 ```
 
+Each push to `main` that changes `site/` publishes it to GitHub Pages at https://kaliumsoft.github.io/website/. To publish by hand, run the **Website** workflow.
+
 Rebuild the brand files after changing a colour, the mark or the contact address in `brand/build.py`:
 
 ```sh
