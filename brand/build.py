@@ -15,7 +15,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent / "site" / "assets"
 INK, COBALT, LILAC, WHITE = "#17122B", "#2233A6", "#C9A4F4", "#FFFFFF"
-EMAIL, DOMAIN = "2714777+mbartsch@users.noreply.github.com", "kaliumsoft.dev"
+CONTACT, DOMAIN = "github.com/kaliumsoft", "kaliumsoft.dev"
 
 MARK = "M8 4h13v56H8z M21 38C22 22 43 23 47 2c13 19 5 33-11 36l22 22H41z"
 
@@ -116,7 +116,7 @@ def main():
     page = "<style>@page{size:91mm 61mm;margin:0}section{position:relative;width:91mm;height:61mm;overflow:hidden;break-after:page}section:last-child{break-after:auto}</style>"
     front = f'<section style="background:{COBALT}">{mark(LILAC, "height:74mm;left:33mm;top:-4mm")}<b class="abs" style="left:9mm;bottom:9mm;color:#fff;font-size:12pt;line-height:1.1">Kalium<br>Software</b></section>'
     back = f'''<section style="background:#fff"><div class="abs" style="left:9mm;top:9mm"><b style="font-size:14pt">Your Name</b><div style="font-size:8.5pt;margin-top:.6mm">Role</div></div>
-<div class="abs" style="left:9mm;bottom:17mm;font-size:8.5pt;line-height:1.5">{EMAIL}<br>{DOMAIN}</div>
+<div class="abs" style="left:9mm;bottom:17mm;font-size:8.5pt;line-height:1.5">{CONTACT}<br>{DOMAIN}</div>
 <div class="abs" style="left:0;right:0;bottom:0;height:11mm;background:{COBALT}">{spectrum(LILAC)}</div></section>'''
     card = CSS + page + "<style>html,body{height:auto;overflow:visible}</style>" + front + back
     render(card, HERE / "stationery/business-card.pdf")
@@ -125,7 +125,7 @@ def main():
     letter = CSS + f'''<style>@page{{size:A4;margin:0}}body{{width:210mm;height:297mm}}p{{margin-bottom:4mm}}</style>
 <div class="abs" style="left:25mm;top:18mm;width:62mm">{svg(lockup, width, INK)}</div>
 <div class="abs" style="left:25mm;top:52mm;width:150mm;font-size:10.5pt;line-height:1.55"><p>Date</p><p>Recipient<br>Company<br>Address</p><p style="margin-top:10mm"><b style="font-size:13pt">Subject</b></p><p>Letter text starts here. Set it in Hanken Grotesk at 10.5 pt, or in Arial where the font is not installed.</p><p style="margin-top:10mm">Your Name<br>Role</p></div>
-<div class="abs" style="left:25mm;bottom:20mm;font-size:8.5pt">{EMAIL} &nbsp; {DOMAIN}</div>
+<div class="abs" style="left:25mm;bottom:20mm;font-size:8.5pt">{CONTACT} &nbsp; {DOMAIN}</div>
 <div class="abs" style="left:0;right:0;bottom:0;height:9mm;background:{COBALT}">{spectrum(LILAC)}</div>'''
     render(letter, HERE / "stationery/letterhead.pdf")
     render(letter, HERE / "stationery/letterhead.png", 794, 1123, 1.5)
@@ -134,7 +134,7 @@ def main():
 <table cellpadding="0" cellspacing="0" style="font-family:Arial,sans-serif;font-size:14px;line-height:20px;color:{INK}">
 <tr><td style="padding-bottom:10px"><strong>Your Name</strong><br>Role</td></tr>
 <tr><td style="padding-bottom:8px"><img src="https://{DOMAIN}/assets/logo-email.png" width="{width // 2}" height="32" alt="Kalium Software" style="display:block;border:0"></td></tr>
-<tr><td><a href="mailto:{EMAIL}" style="color:{COBALT}">{EMAIL}</a><br><a href="https://{DOMAIN}" style="color:{COBALT}">{DOMAIN}</a></td></tr></table>
+<tr><td><a href="https://{CONTACT}" style="color:{COBALT}">{CONTACT}</a><br><a href="https://{DOMAIN}" style="color:{COBALT}">{DOMAIN}</a></td></tr></table>
 ''')
 
     def banner(out, w, h, title, size, mark_h, right, top):
