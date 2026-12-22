@@ -88,6 +88,88 @@ group.addEventListener("keydown", (e) => {
 // Start the preview on the scheme that matches the page theme.
 apply(palettes[document.documentElement.dataset.theme === "light" ? 1 : 0]);
 
+// The preview's demo: commands typed in a loop, with invented output. Lines
+// fit 38 columns, for phones. With reduced motion the still text stays.
+const term = preview.querySelector(".term");
+const pause = document.getElementById("demo");
+let paused = false, visible = false;
+
+async function wait(ms) {
+  do await new Promise((r) => setTimeout(r, ms)); while (paused || !visible);
+}
+
+const color = (n, text) => `<span class="c${n}">${text}</span>`;
+const prompt = `${color(2, "admin@nas")}:${color(4, "~")}$ `;
+const cursor = '<span class="cursor"> </span>';
+
+function topScreen(tick) {
+  const tasks = [["1182", "root", 14, "smbd"], ["2204", "media", 11, "ffmpeg"], ["871", "root", 6, "zfs"],
+    ["3310", "admin", 3, "rsync"], ["1420", "www", 2, "nginx"], ["1", "root", 0.3, "systemd"], ["3388", "admin", 0.3, "top"]]
+    .map(([pid, user, cpu, name]) => [pid, user, cpu * (0.5 + Math.random()), name]).sort((a, b) => b[2] - a[2]);
+  const cpu = tasks.reduce((sum, t) => sum + t[2], 0);
+  const bar = "|".repeat(cpu / 4).padEnd(20);
+  return `top - 14:02:${11 + tick} up 41 days\nTasks: 212 total, ${color(2, "1 running")}\n` +
+    `Cpu [${color(2, bar)}] ${cpu.toFixed(1)}%\nMem [${color(3, "||||||||".padEnd(20))}] 41.2%\n\n` +
+    `<span class="rv">${"  PID USER     %CPU COMMAND".padEnd(38)}</span>\n` +
+    tasks.map(([pid, user, use, name]) => `${pid.padStart(5)} ${user.padEnd(7)} ${use.toFixed(1).padStart(5)} ${name}`).join("\n");
+}
+
+function mcScreen(selected, right, status) {
+  const left = ["/..", "/photos", "/video", " beach.jpg", " notes.md", " sync.sh", " todo.txt"];
+  const row = (name, on) => on ? `<span class="rv">${name.padEnd(17)}</span>` : name[0] === "/" ? color(4, name.padEnd(17)) : name.padEnd(17);
+  const edge = color(6, "│");
+  const lines = left.map((name, i) => edge + row(name, i === selected) + edge + edge + row(right[i] ?? "", false) + edge);
+  return `${color(6, "┌ ~/media ────────┐┌ ~/backups ──────┐")}\n${lines.join("\n")}\n` +
+    `${color(6, "└─────────────────┘└─────────────────┘")}\n${status}\n\n` +
+    `5<span class="rv">Copy </span> 6<span class="rv">Move </span> 8<span class="rv">Delete</span> 10<span class="rv">Quit</span>`;
+}
+
+async function demo() {
+  let out;
+  const show = (html) => { term.innerHTML = html; };
+  const type = async (text) => {
+    for (let i = 0; i <= text.length; i++) {
+      show(out + prompt + text.slice(0, i) + cursor);
+      await wait(i ? 60 + Math.random() * 80 : 700);
+    }
+    await wait(300);
+    out += prompt + text + "\n";
+  };
+  for (;;) {
+    out = "";
+    await type("ls");
+    out += `${color(4, "backups")}  ${color(4, "media")}  ${color(6, "notes.md")}  ${color(3, "sync.sh")}\n`;
+    await type("./sync.sh");
+    for (let done = 0; done <= 20; done++) {
+      show(`${out}photos [${color(2, "#".repeat(done).padEnd(20, "."))}] ${done * 5}%`);
+      await wait(110);
+    }
+    out += `photos [${color(2, "#".repeat(20))}] 100%\n${color(3, "warning:")} 2 files skipped\n${color(2, "done")} in 3.1s\n`;
+    await type("top");
+    for (let tick = 0; tick < 7; tick++) { show(topScreen(tick)); await wait(1000); }
+    await type("mc");
+    const backups = ["/..", "/2025", "/2026"];
+    for (let i = 0; i <= 3; i++) { show(mcScreen(i, backups, "")); await wait(550); }
+    for (let done = 0; done <= 10; done++) {
+      show(mcScreen(3, backups, `Copying [${color(2, "#".repeat(done).padEnd(10, "."))}] ${done * 10}%`));
+      await wait(130);
+    }
+    show(mcScreen(3, [...backups, " beach.jpg"], "1 file copied"));
+    await wait(2500);
+  }
+}
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  term.setAttribute("aria-hidden", "true"); // constant changes are noise to a screen reader
+  pause.hidden = false;
+  pause.addEventListener("click", () => {
+    paused = !paused;
+    pause.textContent = paused ? "Play demo" : "Pause demo";
+  });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(term);
+  demo();
+}
+
 // Screenshot tabs (WAI-ARIA tabs: arrows, Home and End move and select).
 const tabs = [...document.querySelectorAll('.shots-tabs [role="tab"]')];
 
