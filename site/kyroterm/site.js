@@ -20,6 +20,9 @@ const palettes = [
   ["CRT Amber", "190e03", "ffbc55", "462706 ff9442 eead45 ffce65 d38e39 ed994f ffb970 ffc578 a86b28 ffb668 ffc35b ffe092 ffad53 ffc181 ffd696 fff0c0"],
 ];
 
+// Phosphor tints of the CRT schemes, as in drawCRT (native_style.go).
+const crt = { "CRT Green": "65 255 108", "CRT DOS": "120 120 255", "CRT Amber": "255 157 32" };
+
 const preview = document.querySelector(".theme-preview");
 const label = document.getElementById("theme-name");
 const group = document.getElementById("swatches");
@@ -30,8 +33,10 @@ function apply([name, bg, fg, ansi]) {
   preview.style.setProperty("--t-fg", "#" + fg);
   preview.style.setProperty("--t-c2", "#" + c[2]);
   preview.style.setProperty("--t-c3", "#" + c[3]);
-  preview.style.setProperty("--t-c4", "#" + c[4]);
+  preview.style.setProperty("--t-c4", "#" + (c[4] === bg ? c[12] : c[4])); // CRT DOS: blue on blue
   preview.style.setProperty("--t-c6", "#" + c[6]);
+  preview.classList.toggle("crt", name in crt);
+  preview.style.setProperty("--crt", crt[name] ?? "");
   label.textContent = name;
   for (const b of group.children) {
     const on = b.dataset.name === name;

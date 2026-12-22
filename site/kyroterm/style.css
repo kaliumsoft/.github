@@ -83,6 +83,21 @@
 .theme-preview .term { min-height: 190px; border-radius: 10px; }
 .theme-preview .theme-label { margin-top: 10px; padding: 0; border: 0; font-size: 13px; color: var(--muted); }
 
+/* The CRT schemes' glass, close to the app's shader: glow, 3px scanlines, dark edges and a slow bright band.
+   shortcut: no noise or flicker, use WebGL if they must match. */
+.crt .term { position: relative; text-shadow: 0 0 5px rgb(var(--crt) / .75); }
+.crt .term::before, .crt .term::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.crt .term::before {
+  background: linear-gradient(transparent 38%, rgb(var(--crt) / .09) 50%, transparent 62%);
+  transform: translateY(-65%); animation: sweep 8s linear infinite;
+}
+.crt .term::after {
+  background:
+    repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / .22) 2px 3px),
+    radial-gradient(farthest-corner, rgb(var(--crt) / .06), transparent 60%, rgb(0 0 0 / .4));
+}
+@keyframes sweep { to { transform: translateY(65%); } }
+
 /* Shortcuts */
 .keys { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 0 clamp(24px, 4vw, 48px); margin: 28px 0 0; }
 .keys div { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--border); padding: 14px 0; }
