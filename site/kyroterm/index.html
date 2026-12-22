@@ -82,103 +82,62 @@
 
   <section id="screens">
       <h2>See it at work</h2>
-      <p>Mocked screens, drawn to match the app. Pick one to look closer.</p>
+      <p>The app itself, with invented hosts. Pick a screen, then click it to enlarge.</p>
       <div class="shots-tabs" role="tablist" aria-label="Screens">
-        <button type="button" role="tab" id="tab-home" aria-controls="shot-home" aria-selected="true">Hosts</button>
+        <button type="button" role="tab" id="tab-terminals" aria-controls="shot-terminals" aria-selected="true">Terminals</button>
+        <button type="button" role="tab" id="tab-home" aria-controls="shot-home" aria-selected="false" tabindex="-1">Hosts</button>
         <button type="button" role="tab" id="tab-connect" aria-controls="shot-connect" aria-selected="false" tabindex="-1">Connect</button>
         <button type="button" role="tab" id="tab-hostkey" aria-controls="shot-hostkey" aria-selected="false" tabindex="-1">Host key check</button>
         <button type="button" role="tab" id="tab-sftp" aria-controls="shot-sftp" aria-selected="false" tabindex="-1">SFTP</button>
         <button type="button" role="tab" id="tab-settings" aria-controls="shot-settings" aria-selected="false" tabindex="-1">Settings</button>
       </div>
 
-      <div role="tabpanel" tabindex="0" id="shot-home" aria-labelledby="tab-home">
-        <div class="window mock" role="img" aria-label="The home screen: saved hosts as cards, each with an icon for its operating system">
-          <div class="app-bar"><span class="brand-name">KyroTerm</span><span class="spacer"></span><span class="pill hide-sm">+ Local shell</span><span class="pill">+ Connect</span><span class="pill hide-sm">Library</span><span class="pill hide-sm">Sessions</span></div>
-          <div class="home">
-            <div class="home-head"><div><h4>Open a session</h4><p class="muted">Connect to a saved host, or start a local shell.</p></div><span class="pill">Add host</span></div>
-            <div class="hosts"><div class="host"><div class="host-top"><span class="badge" style="background:#c2410c">Ub</span>Build server</div><div class="addr muted">admin@build.example.test</div><span class="tag">SSH</span> <span class="muted">2 min ago</span></div><div class="host"><div class="host-top"><span class="badge" style="background:#b45309">Px</span>Proxmox</div><div class="addr muted">root@pve.example.test</div><span class="tag">SSH</span> <span class="muted">Yesterday</span></div><div class="host"><div class="host-top"><span class="badge" style="background:#0369a1">TN</span>Home NAS</div><div class="addr muted">admin@nas.example.test</div><span class="tag">SSH</span> <span class="muted">Yesterday</span></div><div class="host"><div class="host-top"><span class="badge" style="background:#be123c">Pi</span>Pi-hole</div><div class="addr muted">pi@pihole.example.test</div><span class="tag">SSH</span> <span class="muted">3 days ago</span></div><div class="host"><div class="host-top"><span class="badge" style="background:#0e7490">OW</span>Router</div><div class="addr muted">root@router.example.test</div><span class="tag">SSH</span> <span class="muted">Last week</span></div><div class="host"><div class="host-top"><span class="badge" style="background:#9f1239">De</span>Staging DB</div><div class="addr muted">admin@db.staging.example.test</div><span class="tag">SSH</span> <span class="muted">Last week</span></div></div>
-          </div>
-        </div>
-        <p class="shot-caption">Every saved host is a card. The icon comes from the system the server reported at login.</p>
+      <div role="tabpanel" tabindex="0" id="shot-terminals" aria-labelledby="tab-terminals">
+        <figure>
+        <input type="checkbox" id="z-terminals" class="zt" hidden><label class="zoom" for="z-terminals" title="Click to enlarge" aria-label="Enlarge: Two terminals side by side: an SSH session on a build server and a local shell"><img class="shot shot-dark" src="screenshots/terminals-dark.png" alt="Two terminals side by side: an SSH session on a build server and a local shell" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/terminals-light.png" alt="Two terminals side by side: an SSH session on a build server and a local shell" width="2160" height="1320" loading="lazy"></label>
+        <label class="lightbox" for="z-terminals"><img class="shot shot-dark" src="screenshots/terminals-dark.png" alt="Two terminals side by side: an SSH session on a build server and a local shell" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/terminals-light.png" alt="Two terminals side by side: an SSH session on a build server and a local shell" width="2160" height="1320" loading="lazy"></label>
+        <figcaption>An SSH session next to a local shell. Each tab shows whether its session is connected.</figcaption>
+        </figure>
+      </div>
+
+      <div role="tabpanel" tabindex="0" id="shot-home" aria-labelledby="tab-home" hidden>
+        <figure>
+        <input type="checkbox" id="z-home" class="zt" hidden><label class="zoom" for="z-home" title="Click to enlarge" aria-label="Enlarge: The home screen: saved hosts as cards, each with an icon for its operating system"><img class="shot shot-dark" src="screenshots/home-dark.png" alt="The home screen: saved hosts as cards, each with an icon for its operating system" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/home-light.png" alt="The home screen: saved hosts as cards, each with an icon for its operating system" width="2160" height="1320" loading="lazy"></label>
+        <label class="lightbox" for="z-home"><img class="shot shot-dark" src="screenshots/home-dark.png" alt="The home screen: saved hosts as cards, each with an icon for its operating system" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/home-light.png" alt="The home screen: saved hosts as cards, each with an icon for its operating system" width="2160" height="1320" loading="lazy"></label>
+        <figcaption>Every saved host is a card. The icon comes from the system the server reported at login.</figcaption>
+        </figure>
       </div>
 
       <div role="tabpanel" tabindex="0" id="shot-connect" aria-labelledby="tab-connect" hidden>
-        <div class="window mock" role="img" aria-label="The Connect dialog with protocol, host and port fields over an open terminal">
-          <div class="app-bar"><span class="brand-name">KyroTerm</span><span class="pill on">× build-server</span><span class="spacer"></span><span class="pill hide-sm">+ Local shell</span><span class="pill">+ Connect</span><span class="pill hide-sm">Library</span><span class="pill hide-sm">Sessions</span></div>
-          <div class="backdrop">admin@build:~$ uptime
- 14:02:11 up 41 days, load 0.42
-admin@build:~$ ls /var/www
-app  releases  shared
-admin@build:~$</div><div class="scrim"></div>
-          <div class="dialog">
-            <h4>Connect</h4>
-            <label><span>Protocol</span><span class="field" style="color:var(--text)">SSH</span></label>
-            <label><span>Host or SSH config alias</span><span class="field focus">deploy@web-02.example.test</span></label>
-            <label><span>Port</span><span class="field">22</span></label>
-            <p class="muted">Uses your OpenSSH keys, agent and known hosts.</p>
-            <div class="actions"><span class="pill">Cancel</span><span class="pill on">Connect</span></div>
-          </div>
-        </div>
-        <p class="shot-caption">Connect over SSH, Telnet or a serial port without saving the host first.</p>
+        <figure>
+        <input type="checkbox" id="z-connect" class="zt" hidden><label class="zoom" for="z-connect" title="Click to enlarge" aria-label="Enlarge: The Connect dialog with protocol, host and port fields over two open terminals"><img class="shot shot-dark" src="screenshots/connect-dark.png" alt="The Connect dialog with protocol, host and port fields over two open terminals" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/connect-light.png" alt="The Connect dialog with protocol, host and port fields over two open terminals" width="2160" height="1320" loading="lazy"></label>
+        <label class="lightbox" for="z-connect"><img class="shot shot-dark" src="screenshots/connect-dark.png" alt="The Connect dialog with protocol, host and port fields over two open terminals" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/connect-light.png" alt="The Connect dialog with protocol, host and port fields over two open terminals" width="2160" height="1320" loading="lazy"></label>
+        <figcaption>Connect over SSH, Telnet or a serial port without saving the host first.</figcaption>
+        </figure>
       </div>
 
       <div role="tabpanel" tabindex="0" id="shot-hostkey" aria-labelledby="tab-hostkey" hidden>
-        <div class="window mock" role="img" aria-label="A dialog saying the host key is unknown, with the scanned key fingerprints and choices to trust them">
-          <div class="app-bar"><span class="brand-name">KyroTerm</span><span class="pill on">× web-02</span><span class="spacer"></span><span class="pill hide-sm">+ Local shell</span><span class="pill">+ Connect</span><span class="pill hide-sm">Library</span><span class="pill hide-sm">Sessions</span></div>
-          <div class="backdrop">admin@build:~$ uptime
- 14:02:11 up 41 days, load 0.42
-admin@build:~$ ls /var/www
-app  releases  shared
-admin@build:~$</div><div class="scrim"></div>
-          <div class="dialog wide">
-            <h4>Unknown host key for web-02.example.test</h4>
-            <p>KyroTerm has no saved key for this host, so the connection was refused. Compare these fingerprints with the ones the server's administrator gives you before trusting them.</p>
-            <div class="fp">ssh-ed25519  SHA256:Qm9vdC1zZXJ2ZXIta2V5LWZpbmdlcnByaW50<br>ecdsa-sha2-nistp256  SHA256:c2Nhbm5lZC1rZXktZm9yLWRlbW8tb25seQ<br>ssh-rsa  SHA256:bW9ja2VkLWZpbmdlcnByaW50LXJzYS1rZXk</div>
-            <div class="actions"><span class="pill">Don't connect</span><span class="pill on">Save and connect</span></div>
-          </div>
-        </div>
-        <p class="shot-caption">An unknown or changed key stops the connection until you decide. KyroTerm keeps its own known hosts; your ~/.ssh/known_hosts is never edited.</p>
+        <figure>
+        <input type="checkbox" id="z-hostkey" class="zt" hidden><label class="zoom" for="z-hostkey" title="Click to enlarge" aria-label="Enlarge: A dialog saying the host key is unknown, with the scanned key fingerprints and choices to trust them"><img class="shot shot-dark" src="screenshots/hostkey-dark.png" alt="A dialog saying the host key is unknown, with the scanned key fingerprints and choices to trust them" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/hostkey-light.png" alt="A dialog saying the host key is unknown, with the scanned key fingerprints and choices to trust them" width="2160" height="1320" loading="lazy"></label>
+        <label class="lightbox" for="z-hostkey"><img class="shot shot-dark" src="screenshots/hostkey-dark.png" alt="A dialog saying the host key is unknown, with the scanned key fingerprints and choices to trust them" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/hostkey-light.png" alt="A dialog saying the host key is unknown, with the scanned key fingerprints and choices to trust them" width="2160" height="1320" loading="lazy"></label>
+        <figcaption>An unknown or changed key stops the connection until you decide. KyroTerm keeps its own known hosts; your ~/.ssh/known_hosts is never edited.</figcaption>
+        </figure>
       </div>
 
       <div role="tabpanel" tabindex="0" id="shot-sftp" aria-labelledby="tab-sftp" hidden>
-        <div class="window mock" role="img" aria-label="The SFTP window: this computer in the left pane, build-server in the right pane, a transfer in progress and function-key buttons">
-          <div class="app-bar"><span class="brand-name">SFTP · build-server</span><span class="spacer"></span></div>
-          <div style="display:flex;gap:16px;padding:14px">
-            <div style="flex:1;min-width:0"><strong>This computer</strong><div class="files-path"><span class="field mono" style="color:var(--text)">/home/me/site</span></div><div class="files"><div><span class="name">..</span><span class="muted">Folder</span></div><div><span class="name">assets/</span><span class="muted">Folder</span></div><div><span class="name">deploy.sh</span><span class="muted">2.1 KB</span></div><div><span class="name">index.html</span><span class="muted">21.1 KB</span></div></div><span class="muted">2 marked, 23.2 KB</span></div>
-            <div style="flex:1;min-width:0"><strong>build-server</strong><div class="files-path"><span class="field mono" style="color:var(--text)">/var/www</span></div><div class="files"><div><span class="name">..</span><span class="muted">Folder</span></div><div><span class="name">releases/</span><span class="muted">Folder</span></div><div><span class="name">shared/</span><span class="muted">Folder</span></div><div><span class="name">nginx.conf</span><span class="muted">4.8 KB</span></div></div><span class="muted">3 items</span></div>
-          </div>
-          <div class="actions" style="padding:0 14px 14px;flex-wrap:wrap"><span class="muted">Copying deploy.sh · 1/2 files</span><span class="pill">F2 Rename</span><span class="pill">F3 Info</span><span class="pill">F5 Copy</span><span class="pill">F6 Move</span><span class="pill">F7 New folder</span><span class="pill">F8 Delete</span></div>
-        </div>
-        <p class="shot-caption">Two panes and function keys, as in Norton Commander. Copy, move and delete whole folders while your terminals stay usable.</p>
+        <figure>
+        <input type="checkbox" id="z-sftp" class="zt" hidden><label class="zoom" for="z-sftp" title="Click to enlarge" aria-label="Enlarge: The SFTP window: this computer in the left pane with two files marked, the build server in the right pane, and function-key buttons"><img class="shot shot-dark" src="screenshots/sftp-dark.png" alt="The SFTP window: this computer in the left pane with two files marked, the build server in the right pane, and function-key buttons" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/sftp-light.png" alt="The SFTP window: this computer in the left pane with two files marked, the build server in the right pane, and function-key buttons" width="2160" height="1320" loading="lazy"></label>
+        <label class="lightbox" for="z-sftp"><img class="shot shot-dark" src="screenshots/sftp-dark.png" alt="The SFTP window: this computer in the left pane with two files marked, the build server in the right pane, and function-key buttons" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/sftp-light.png" alt="The SFTP window: this computer in the left pane with two files marked, the build server in the right pane, and function-key buttons" width="2160" height="1320" loading="lazy"></label>
+        <figcaption>Two panes and function keys, as in Norton Commander. Copy, move and delete whole folders while your terminals stay usable.</figcaption>
+        </figure>
       </div>
 
       <div role="tabpanel" tabindex="0" id="shot-settings" aria-labelledby="tab-settings" hidden>
-        <div class="window mock" role="img" aria-label="The Settings window with interface theme, terminal theme, font and line height">
-          <div class="app-bar"><span class="brand-name">Settings</span><span class="spacer"></span><span class="pill">Done</span></div>
-          <div class="settings">
-            <nav aria-hidden="true"><span class="on">Appearance</span><span>Terminal</span><span>Connections</span><span>Serial</span></nav>
-            <div class="pane">
-              <h5>Interface</h5>
-              <div class="row"><div>Theme<div class="muted">The colors of the window around the terminals.</div></div><span class="seg mode"><span class="m-dark">Dark</span><span class="m-light">Light</span><span>Match system</span></span></div>
-              <h5>Terminal theme</h5>
-              <div class="mini-themes">
-                <span class="on" style="background:#17122b;color:#efe4fc">Default Dark</span>
-                <span style="background:#efe4fc;color:#17122b">Default Light</span>
-                <span style="background:#1f1f28;color:#dcd7ba">Kanagawa</span>
-                <span style="background:#282a36;color:#f8f8f2">Dracula</span>
-                <span style="background:#2e3440;color:#d8dee9">Nord</span>
-                <span style="background:#1a1b26;color:#c0caf5">Tokyo Night</span>
-                <span style="background:#1e1e2e;color:#cdd6f4">Catppuccin</span>
-                <span style="background:#fdf6e3;color:#657b83">Solarized</span>
-              </div>
-              <h5>Font</h5>
-              <div class="row"><span>Font family</span><span class="field" style="width:200px">Consolas (default)</span></div>
-              <div class="row"><span>Font size</span><span class="seg"><span>−</span><span>13 pt</span><span>+</span></span></div>
-              <div class="row"><span>Line height</span><span class="seg"><span>−</span><span>1.2×</span><span>+</span></span></div>
-            </div>
-          </div>
-        </div>
-        <p class="shot-caption">Settings opens in its own window, and changes apply to open terminals as you make them.</p>
+        <figure>
+        <input type="checkbox" id="z-settings" class="zt" hidden><label class="zoom" for="z-settings" title="Click to enlarge" aria-label="Enlarge: The Settings window with the interface theme and previews of the 17 terminal themes"><img class="shot shot-dark" src="screenshots/settings-dark.png" alt="The Settings window with the interface theme and previews of the 17 terminal themes" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/settings-light.png" alt="The Settings window with the interface theme and previews of the 17 terminal themes" width="2160" height="1320" loading="lazy"></label>
+        <label class="lightbox" for="z-settings"><img class="shot shot-dark" src="screenshots/settings-dark.png" alt="The Settings window with the interface theme and previews of the 17 terminal themes" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/settings-light.png" alt="The Settings window with the interface theme and previews of the 17 terminal themes" width="2160" height="1320" loading="lazy"></label>
+        <figcaption>Settings opens in its own window, and changes apply to open terminals as you make them.</figcaption>
+        </figure>
       </div>
   </section>
 
