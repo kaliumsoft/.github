@@ -22,6 +22,8 @@ Each push to `main` that changes `site/` publishes it to GitHub Pages at https:/
 | KyroTerm | [kaliumsoft.dev/kyroterm/](https://kaliumsoft.dev/kyroterm/) | [`site/kyroterm/`](site/kyroterm/) |
 | Tagalong | [kaliumsoft.dev/tagalong/](https://kaliumsoft.dev/tagalong/) | [`site/tagalong/`](site/tagalong/) |
 
+All project pages share `site/styles.css` (colours, type, header, footer), `site/project.css` (hero, sections, cards, steps, code) and `site/prefs.js` (theme button). Keep only page-specific rules, such as drawn app windows, with a page.
+
 Edit the project websites here. The **Website** workflow publishes them together.
 
 Rebuild the brand files after changing a colour, the mark or the contact address in `brand/build.py`:

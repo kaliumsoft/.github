@@ -6,28 +6,23 @@
 <title>Klotse for developers</title>
 <link rel="canonical" href="https://kaliumsoft.dev/klotse/developers.html">
 <meta name="description" content="How to extend Klotse with plugins, and how to contribute to it.">
-<meta name="theme-color" content="#C9A4F4">
+<meta name="theme-color" content="#0E0A1D">
 <link rel="icon" href="assets/klotse.png" type="image/png">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../project.css">
+<script src="../prefs.js"></script>
 </head>
 <body>
 
 <a class="skip" href="#top">Skip to content</a>
-<header class="top wrap">
+<header class="wrap">
   <a class="brand" href="index.html"><img src="assets/klotse.png" alt="" width="128" height="128">Klotse</a>
   <nav aria-label="Main">
     <a href="index.html">User guide</a>
     <a href="developers.html" aria-current="page">For developers</a>
     <a href="https://github.com/kaliumsoft/klotse">GitHub</a>
+    <button id="theme" type="button" hidden><span class="to-light">Light mode</span><span class="to-dark">Dark mode</span></button>
   </nav>
-  <div class="switch" role="radiogroup" aria-label="Colour theme">
-    <input type="radio" name="theme" id="t-auto" checked>
-    <label for="t-auto">Auto</label>
-    <input type="radio" name="theme" id="t-light">
-    <label for="t-light">Daylight</label>
-    <input type="radio" name="theme" id="t-dark">
-    <label for="t-dark">Dark</label>
-  </div>
 </header>
 
 <main id="top">
@@ -247,8 +242,10 @@ my_klotse_plugin = ["klotse_manifest.json"]</code></pre>
 <footer>
   <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
   <div class="wrap">
+  <div class="legal">
   <p>Klotse is open source under the Apache-2.0 licence. Kubernetes is a trademark of The Linux Foundation; Klotse is not affiliated with it.</p>
-  <div class="maker"><a href="https://kaliumsoft.dev/"><img src="assets/kalium-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="https://kaliumsoft.dev/privacy.html">Privacy</a><a href="https://github.com/kaliumsoft/klotse/issues">Report a problem</a></div>
+  </div>
+  <a class="home" href="../"><img src="../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacy.html">Privacy</a><a href="https://github.com/kaliumsoft/klotse/issues">Report a problem</a>
   </div>
 </footer>
 

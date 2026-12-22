@@ -15,7 +15,9 @@
     const lang = localStorage.getItem("lang") ?? navigator.languages.find(l => /^(en|es)\b/i.test(l));
     if (spanish && /^es\b/i.test(lang)) location.replace(spanish + location.hash);
   } catch {}
-  if ((saved ?? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark")) === "light") apply("light");
+  const system = matchMedia("(prefers-color-scheme: light)");
+  if ((saved ?? (system.matches ? "light" : "dark")) === "light") apply("light");
+  system.addEventListener("change", () => { if (!saved) apply(system.matches ? "light" : "dark"); });
 
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.getElementById("theme");
@@ -23,6 +25,7 @@
     button.addEventListener("click", () => {
       const theme = root.dataset.theme === "light" ? "dark" : "light";
       apply(theme);
+      saved = theme;
       try { localStorage.setItem("theme", theme); } catch {}
     });
     // auxclick covers opening the link in a new tab.

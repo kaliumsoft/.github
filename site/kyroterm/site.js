@@ -20,7 +20,6 @@ const palettes = [
   ["CRT Amber", "190e03", "ffbc55", "462706 ff9442 eead45 ffce65 d38e39 ed994f ffb970 ffc578 a86b28 ffb668 ffc35b ffe092 ffad53 ffc181 ffd696 fff0c0"],
 ];
 
-const root = document.documentElement;
 const preview = document.querySelector(".theme-preview");
 const label = document.getElementById("theme-name");
 const group = document.getElementById("swatches");
@@ -83,31 +82,6 @@ group.addEventListener("keydown", (e) => {
 
 // Start the preview on the scheme that matches the page theme.
 apply(palettes[document.documentElement.dataset.theme === "light" ? 1 : 0]);
-
-// Page theme: the saved choice, else the system's (set in <head> before paint).
-const toggle = document.getElementById("theme-toggle");
-toggle.hidden = false;
-const meta = document.querySelector('meta[name="theme-color"]');
-const systemLight = matchMedia("(prefers-color-scheme: light)");
-
-function setTheme(theme) {
-  root.dataset.theme = theme;
-  const light = theme === "light";
-  toggle.textContent = light ? "Dark mode" : "Light mode";
-  meta.content = light ? "#C9A4F4" : "#2233A6";
-}
-
-toggle.addEventListener("click", () => {
-  const next = root.dataset.theme === "light" ? "dark" : "light";
-  try { localStorage.setItem("theme", next); } catch (e) {}
-  setTheme(next);
-});
-systemLight.addEventListener("change", (e) => {
-  let saved = null;
-  try { saved = localStorage.getItem("theme"); } catch (err) {}
-  if (!saved) setTheme(e.matches ? "light" : "dark");
-});
-setTheme(root.dataset.theme === "light" ? "light" : "dark");
 
 // Screenshot tabs (WAI-ARIA tabs: arrows, Home and End move and select).
 const tabs = [...document.querySelectorAll('.shots-tabs [role="tab"]')];

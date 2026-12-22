@@ -9,29 +9,51 @@
 <meta name="theme-color" content="#0E0A1D">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../project.css">
 <script src="../prefs.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
-  <a href="../"><img src="../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a>
+  <a class="brand" href="./">goFileServer</a>
   <nav aria-label="Main">
-    <a href="https://github.com/mbartsch/goFileServer">Source</a>
+    <a href="https://github.com/mbartsch/goFileServer">GitHub</a>
     <button id="theme" type="button" hidden><span class="to-light">Light mode</span><span class="to-dark">Dark mode</span></button>
   </nav>
 </header>
-<main class="software wrap" id="main">
-  <h1>goFileServer</h1>
-  <p>Store, share and sync files on your own server. Access folders in a browser or sync them with a WebDAV client.</p>
-  <ul>
-    <li><div><h3>Files and sharing</h3></div><p>Share files with other users or through public links. Recover deleted files and earlier versions from the web interface.</p></li>
-    <li><div><h3>Storage</h3></div><p>Keep files on local disks or S3-compatible storage. Use SQLite or PostgreSQL for accounts and metadata.</p></li>
-    <li><div><h3>Desktop sync</h3></div><p>Use the Nextcloud desktop client or <a href="../gofileserverclient/">goFileServer Sync</a> to keep folders in sync across computers.</p></li>
-  </ul>
-  <div class="actions">
-    <a class="button" href="https://github.com/mbartsch/goFileServer#docker">Installation guide</a>
-    <a class="button" href="https://github.com/mbartsch/goFileServer/releases/latest">Latest release</a>
+
+<main id="main">
+<div class="hero solo wrap">
+  <div>
+    <h1>Self-hosted file server</h1>
+    <p>Store, share and sync files on your own server. Access folders in a browser or sync them with a WebDAV client.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/mbartsch/goFileServer#docker">Installation guide</a>
+      <a class="button" href="https://github.com/mbartsch/goFileServer/releases/latest">Latest release</a>
+    </div>
   </div>
+</div>
+
+<div class="plain wrap">
+  <section>
+    <h2>What it does</h2>
+    <div class="cards">
+      <div class="card"><h3>Files and sharing</h3><p>Share files with other users or through public links. Recover deleted files and earlier versions from the web interface.</p></div>
+      <div class="card"><h3>Storage</h3><p>Keep files on local disks or S3-compatible storage. Use SQLite or PostgreSQL for accounts and metadata.</p></div>
+      <div class="card"><h3>Desktop sync</h3><p>Use the Nextcloud desktop client or <a href="../gofileserverclient/">goFileServer Sync</a> to keep folders in sync across computers.</p></div>
+    </div>
+  </section>
+</div>
 </main>
+
+<footer>
+  <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
+  <div class="wrap">
+    <div class="legal">
+      <p>goFileServer is free software under the <a href="https://github.com/mbartsch/goFileServer/blob/master/LICENSE">AGPL-3.0</a>.</p>
+    </div>
+    <a class="home" href="../"><img src="../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacy.html">Privacy</a><a href="https://github.com/mbartsch/goFileServer/issues">Report a problem</a>
+  </div>
+</footer>
 </body>
 </html>

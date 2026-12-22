@@ -1,22 +1,22 @@
 # Klotse website
 
-A static user guide with screenshots. It is plain HTML and CSS, with no scripts and no build step.
+A static user guide with screenshots. It is plain HTML and CSS with no build step.
 
 - `index.html`: the guide.
 - `developers.html`: plugins, versions and contributing.
-- `styles.css`: the styles of both pages.
-- `assets/`: the fonts (SIL Open Font License, texts beside them), the Klotse logo and the Kalium Software logo.
+- `../styles.css`, `../project.css` and `../prefs.js`: the styles, fonts and light/dark button that all project pages share.
+- `assets/`: the Klotse logo.
 - `screenshots/`: the pictures the guide uses. Their data is invented.
 
 ## Brand
 
-The site follows the Kalium Software guidelines ([brand/guidelines.html](../../brand/guidelines.html)): lilac, cobalt, ink and mist as flat colours, Familjen Grotesk and Hanken Grotesk, and the spectrum strip above the footer. The dark mode is not in those guidelines; it uses the same colours on ink. Copy the fonts and the Kalium logo from this repository, and do not redraw them. The Klotse logo keeps its own colours.
+The site follows the Kalium Software guidelines ([brand/guidelines.html](../../brand/guidelines.html)): lilac, cobalt, ink and mist as flat colours, Familjen Grotesk and Hanken Grotesk, and the spectrum strip above the footer. The Klotse logo keeps its own colours.
 
 In the text, say what Klotse does and name its limits. Leave out superlatives and claims the source code cannot back.
 
 ## View it locally
 
-Open `site/klotse/index.html` in a browser. Everything is relative, so it also works from any folder.
+Run `python3 -m http.server -d site 8000` in the repository root and open http://localhost:8000/klotse/. The page needs the shared files one folder up.
 
 ## Publish
 

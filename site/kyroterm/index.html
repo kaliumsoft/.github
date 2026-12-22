@@ -6,53 +6,50 @@
 <title>KyroTerm — native SSH, Telnet, Serial and SFTP terminal</title>
 <link rel="canonical" href="https://kaliumsoft.dev/kyroterm/">
 <meta name="description" content="KyroTerm is a native desktop terminal workspace written in Go: SSH, Telnet, Serial, SFTP and local shells in tabs and split panes, with a host library and 17 color schemes.">
-<meta name="theme-color" content="#2233A6">
-<script>
-  try { document.documentElement.dataset.theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch (e) {}
-</script>
+<meta name="theme-color" content="#0E0A1D">
 <link rel="icon" href="assets/kyroterm.png" type="image/png">
+<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../project.css">
 <link rel="stylesheet" href="style.css">
+<script src="../prefs.js"></script>
 <script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="top wrap">
-  <a class="brand" href="#"><img src="assets/kyroterm.png" alt="" width="128" height="128">KyroTerm</a>
-  <nav aria-label="Page">
+<header class="wrap">
+  <a class="brand" href="./"><img src="assets/kyroterm.png" alt="" width="128" height="128">KyroTerm</a>
+  <nav aria-label="Main">
     <a href="#features">Features</a>
     <a href="#screens">Screenshots</a>
     <a href="#themes">Themes</a>
     <a href="#shortcuts">Shortcuts</a>
     <a href="#get-started">Get started</a>
     <a href="https://github.com/kaliumsoft/KyroTerm">GitHub</a>
-    <button type="button" id="theme-toggle" hidden>Light mode</button>
+    <button id="theme" type="button" hidden><span class="to-light">Light mode</span><span class="to-dark">Dark mode</span></button>
   </nav>
 </header>
 
 <main id="main">
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <div class="hero-copy">
-        <h1>All your servers in one window</h1>
-        <p class="lede">KyroTerm opens SSH, Telnet, Serial and SFTP sessions next to local shells, in tabs and split panes. It is a native app with no webview, and its terminals render with libghostty-vt.</p>
-        <div class="actions">
-          <a class="button" href="#get-started">Build from source</a>
-          <a class="button" href="#features">See what it does</a>
-        </div>
-        <p class="platforms">Runs on Windows, macOS and Linux. Written in Go.</p>
-      </div>
-
-      <figure class="window" aria-label="KyroTerm window with two terminals side by side">
-        <div class="titlebar">
-          <div class="tab active"><span class="dot live"></span>build-server<span class="x" aria-hidden="true">×</span></div>
-          <div class="tab"><span class="dot live"></span>Local shell<span class="x" aria-hidden="true">×</span></div>
-          <div class="tab"><span class="dot"></span>router<span class="x" aria-hidden="true">×</span></div>
-          <span class="plus" aria-hidden="true">+</span>
-          <span class="spacer"></span>
-          <span class="winbtn" aria-hidden="true">—</span><span class="winbtn" aria-hidden="true">□</span><span class="winbtn" aria-hidden="true">×</span>
-        </div>
-        <div class="panes">
+<div class="hero wrap">
+  <div>
+    <h1>All your servers in one window</h1>
+    <p>KyroTerm opens SSH, Telnet, Serial and SFTP sessions next to local shells, in tabs and split panes. It is a native app with no webview, and its terminals render with libghostty-vt.</p>
+    <div class="actions">
+      <a class="button" href="#get-started">Build from source</a>
+      <a class="button" href="#features">See what it does</a>
+    </div>
+    <p>Runs on Windows, macOS and Linux. Written in Go.</p>
+  </div>
+  <figure class="window" aria-label="KyroTerm window with two terminals side by side">
+    <div class="titlebar">
+      <div class="tab active"><span class="dot live"></span>build-server<span class="x" aria-hidden="true">×</span></div>
+      <div class="tab"><span class="dot live"></span>Local shell<span class="x" aria-hidden="true">×</span></div>
+      <div class="tab"><span class="dot"></span>router<span class="x" aria-hidden="true">×</span></div>
+      <span class="plus" aria-hidden="true">+</span>
+      <span class="spacer"></span>
+      <span class="winbtn" aria-hidden="true">—</span><span class="winbtn" aria-hidden="true">□</span><span class="winbtn" aria-hidden="true">×</span>
+    </div>
+    <div class="panes">
           <pre class="term focused"><span class="c2">admin@build</span>:<span class="c4">~</span>$ uptime
  14:02:11 up 41 days, load 0.42
 <span class="c2">admin@build</span>:<span class="c4">~</span>$ systemctl status nginx
@@ -64,52 +61,28 @@
 <span class="c6">PS C:\dev\kyroterm&gt;</span> git status -s
 <span class="c3">?? website/</span>
 <span class="c6">PS C:\dev\kyroterm&gt;</span></pre>
-        </div>
-      </figure>
+    </div>
+  </figure>
+</div>
+
+<div class="plain wrap">
+  <section id="features">
+    <h2>What it does</h2>
+    <p>Sessions, files and saved hosts in one native window.</p>
+    <div class="cards">
+      <div class="card"><h3>A real native window</h3><p>Built with MyGo in native UI mode. Its own title bar, tabs with a status dot for each session, and a menu bar with shortcuts. Double-click the empty tab bar for a new local shell. The About box has a Check for updates button, build details for bug reports, and the license.</p></div>
+      <div class="card"><h3>SSH, Telnet, Serial, SFTP</h3><p>SSH, port forwarding and SFTP run on the system OpenSSH client. SFTP stays connected while you browse, keeps many transfers in flight on slow links, and keeps file permissions. Start it from a session tab's menu. Serial ports and local shells use the operating system directly.</p></div>
+      <div class="card"><h3>Split panes</h3><p>Split side by side or top and bottom, then drag the divider. Undock a session into a window of its own and dock it back later.</p></div>
+      <div class="card"><h3>A library of saved hosts</h3><p>Hosts, keys, identities, port forwards, snippets, known hosts and session logs. Import OpenSSH config, PuTTY sessions or Termius data.</p></div>
+      <div class="card"><h3>Strict host keys</h3><p>An unknown or changed host key stops the connection. KyroTerm scans the keys and shows their fingerprints, and you choose whether to trust them.</p></div>
+      <div class="card"><h3>Knows your servers</h3><p>Each host gets an icon for its system, read from the login banner. It recognizes Ubuntu, Debian, Proxmox, TrueNAS, OpenWrt, FreeBSD and 20 more. It runs no commands on the server.</p></div>
+      <div class="card"><h3>Secrets in your keychain</h3><p>Passwords live in the operating system's credential store: Windows Credential Manager, the macOS Keychain (cgo builds), or Secret Service through <code>secret-tool</code> on Linux.</p></div>
     </div>
   </section>
 
-  <section id="features" class="section">
-    <div class="wrap">
-      <h2>What it does</h2>
-      <p class="section-lede">Sessions, files and saved hosts in one native window.</p>
-      <ul class="grid">
-        <li class="card">
-          <h3>A real native window</h3>
-          <p>Built with MyGo in native UI mode. Its own title bar, tabs with a status dot for each session, and a menu bar with shortcuts. Double-click the empty tab bar for a new local shell. The About box has a Check for updates button, build details for bug reports, and the license.</p>
-        </li>
-        <li class="card">
-          <h3>SSH, Telnet, Serial, SFTP</h3>
-          <p>SSH, port forwarding and SFTP run on the system OpenSSH client. SFTP stays connected while you browse, keeps many transfers in flight on slow links, and keeps file permissions. Start it from a session tab's menu. Serial ports and local shells use the operating system directly.</p>
-        </li>
-        <li class="card">
-          <h3>Split panes</h3>
-          <p>Split side by side or top and bottom, then drag the divider. Undock a session into a window of its own and dock it back later.</p>
-        </li>
-        <li class="card">
-          <h3>A library of saved hosts</h3>
-          <p>Hosts, keys, identities, port forwards, snippets, known hosts and session logs. Import OpenSSH config, PuTTY sessions or Termius data.</p>
-        </li>
-        <li class="card">
-          <h3>Strict host keys</h3>
-          <p>An unknown or changed host key stops the connection. KyroTerm scans the keys and shows their fingerprints, and you choose whether to trust them.</p>
-        </li>
-        <li class="card">
-          <h3>Knows your servers</h3>
-          <p>Each host gets an icon for its system, read from the login banner. It recognizes Ubuntu, Debian, Proxmox, TrueNAS, OpenWrt, FreeBSD and 20 more. It runs no commands on the server.</p>
-        </li>
-        <li class="card">
-          <h3>Secrets in your keychain</h3>
-          <p>Passwords live in the operating system's credential store: Windows Credential Manager, the macOS Keychain (cgo builds), or Secret Service through <code>secret-tool</code> on Linux.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="screens" class="section">
-    <div class="wrap">
+  <section id="screens">
       <h2>See it at work</h2>
-      <p class="section-lede">Mocked screens, drawn to match the app. Pick one to look closer.</p>
+      <p>Mocked screens, drawn to match the app. Pick one to look closer.</p>
       <div class="shots-tabs" role="tablist" aria-label="Screens">
         <button type="button" role="tab" id="tab-home" aria-controls="shot-home" aria-selected="true">Hosts</button>
         <button type="button" role="tab" id="tab-connect" aria-controls="shot-connect" aria-selected="false" tabindex="-1">Connect</button>
@@ -207,14 +180,13 @@ admin@build:~$</div><div class="scrim"></div>
         </div>
         <p class="shot-caption">Settings opens in its own window, and changes apply to open terminals as you make them.</p>
       </div>
-    </div>
   </section>
 
-  <section id="themes" class="section">
-    <div class="wrap themes-inner">
+  <section id="themes">
+    <div class="split flip">
       <div>
         <h2>17 color schemes, applied live</h2>
-        <p class="section-lede">Settings opens in its own window. Pick a scheme, a font and a line height, and watch open terminals change as you go. Try one here.</p>
+        <p>Settings opens in its own window. Pick a scheme, a font and a line height, and watch open terminals change as you go. Try one here.</p>
         <div class="swatches" role="radiogroup" aria-label="Terminal color scheme" id="swatches"></div>
       </div>
       <figure class="theme-preview" role="group" aria-labelledby="theme-label">
@@ -229,10 +201,9 @@ admin@build:~$</div><div class="scrim"></div>
     </div>
   </section>
 
-  <section id="shortcuts" class="section">
-    <div class="wrap">
+  <section id="shortcuts">
       <h2>Keyboard shortcuts</h2>
-      <p class="section-lede">On macOS, use Command instead of Ctrl.</p>
+      <p>On macOS, use Command instead of Ctrl.</p>
       <dl class="keys">
         <div><dt>New local shell</dt><dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>T</kbd></dd></div>
         <div><dt>Connect…</dt><dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>N</kbd></dd></div>
@@ -241,38 +212,32 @@ admin@build:~$</div><div class="scrim"></div>
         <div><dt>Settings</dt><dd><kbd>Ctrl</kbd><kbd>,</kbd></dd></div>
         <div><dt>Open a link in a terminal</dt><dd><kbd>Ctrl</kbd> + click</dd></div>
       </dl>
-    </div>
   </section>
+</div>
 
-  <section id="get-started" class="section band">
-    <div class="wrap">
-      <h2>Get started</h2>
-      <p class="section-lede">Clone <a href="https://github.com/kaliumsoft/KyroTerm">the repository</a> and build with Go 1.27.3 or later. The build uses MyGo v1.0.0-beta.14 and needs nothing else. A plain build downloads libghostty-vt on first start. To run offline, put the library next to the executable.</p>
-      <div class="steps">
-        <div class="step">
-          <h3><span class="num">1</span>Build</h3>
-<pre class="code"><code>go build .
-go test ./...</code></pre>
-        </div>
-        <div class="step">
-          <h3><span class="num">2</span>Windows release build</h3>
-<pre class="code"><code>go build -ldflags=-H=windowsgui -o kyroterm.exe .</code></pre>
-        </div>
-        <div class="step">
-          <h3><span class="num">3</span>Run</h3>
-<pre class="code"><code>kyroterm              # native window
-kyroterm --foreground # keep the terminal attached</code></pre>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="band wrap" id="get-started">
+  <h2>Get started</h2>
+  <p>Clone <a href="https://github.com/kaliumsoft/KyroTerm">the repository</a> and build with Go 1.27.3 or later. The build uses MyGo v1.0.0-beta.14 and needs nothing else. A plain build downloads libghostty-vt on first start. To run offline, put the library next to the executable.</p>
+  <ol class="steps">
+    <li><h3>Build</h3>
+<pre tabindex="0"><code>go build .
+go test ./...</code></pre></li>
+    <li><h3>Windows release build</h3>
+<pre tabindex="0"><code>go build -ldflags=-H=windowsgui -o kyroterm.exe .</code></pre></li>
+    <li><h3>Run</h3>
+<pre tabindex="0"><code>kyroterm              # native window
+kyroterm --foreground # keep the terminal attached</code></pre></li>
+  </ol>
+</section>
 </main>
 
 <footer>
   <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
   <div class="wrap">
-    <p>KyroTerm is open source under the AGPL-3.0 licence. Built with Go, MyGo and libghostty-vt.</p>
-    <div class="maker"><a href="https://kaliumsoft.dev/"><img src="assets/kalium-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="https://github.com/kaliumsoft/KyroTerm">Source on GitHub</a><a href="https://github.com/kaliumsoft/KyroTerm/issues">Report a problem</a></div>
+    <div class="legal">
+      <p>KyroTerm is open source under the AGPL-3.0 licence. Built with Go, MyGo and libghostty-vt.</p>
+    </div>
+    <a class="home" href="../"><img src="../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacy.html">Privacy</a><a href="https://github.com/kaliumsoft/KyroTerm/issues">Report a problem</a>
   </div>
 </footer>
 </body>
