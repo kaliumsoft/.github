@@ -1,6 +1,6 @@
 # Kalium Software: brand and website
 
-- `site/`: the static website for kaliumsoft.dev, in English (`index.html`) and Spanish (`es/index.html`). It has no build step. Deploy this folder as the web root.
+- `site/`: the static web root for kaliumsoft.dev. The company site is in English (`index.html`) and Spanish (`es/index.html`). Project sites live in the subfolders below. No build step is required.
 - `brand/guidelines.html`: logo, colour, type and voice rules.
 - `brand/logo`, `brand/stationery`, `brand/social`: finished files.
 - `brand/build.py`: regenerates those files and the images and fonts in `site/assets`.
@@ -11,7 +11,18 @@ Preview the site:
 python3 -m http.server -d site 8000
 ```
 
-Each push to `main` that changes `site/` publishes it to GitHub Pages at https://kaliumsoft.github.io/website/. To publish by hand, run the **Website** workflow.
+Each push to `main` that changes `site/` publishes it to GitHub Pages at https://kaliumsoft.dev/. To publish by hand, run the **Website** workflow.
+
+| Project | Website | Source |
+| --- | --- | --- |
+| DVB Bridge | [kaliumsoft.dev/dvbbridge/](https://kaliumsoft.dev/dvbbridge/) | [`site/dvbbridge/`](site/dvbbridge/) |
+| goFileServer | [kaliumsoft.dev/gofileserver/](https://kaliumsoft.dev/gofileserver/) | [`site/gofileserver/`](site/gofileserver/) |
+| goFileServer Sync | [kaliumsoft.dev/gofileserverclient/](https://kaliumsoft.dev/gofileserverclient/) | [`site/gofileserverclient/`](site/gofileserverclient/) |
+| Klotse | [kaliumsoft.dev/klotse/](https://kaliumsoft.dev/klotse/) | [`site/klotse/`](site/klotse/) |
+| KyroTerm | [kaliumsoft.dev/kyroterm/](https://kaliumsoft.dev/kyroterm/) | [`site/kyroterm/`](site/kyroterm/) |
+| Tagalong | [kaliumsoft.dev/tagalong/](https://kaliumsoft.dev/tagalong/) | [`site/tagalong/`](site/tagalong/) |
+
+Edit the project websites here. The **Website** workflow publishes them together.
 
 Rebuild the brand files after changing a colour, the mark or the contact address in `brand/build.py`:
 
@@ -20,4 +31,4 @@ pip install fonttools brotli pillow
 python3 brand/build.py
 ```
 
-The site text is written by hand. When you edit one language, edit the other.
+The company site text is written by hand. When you edit one language, edit the other.
