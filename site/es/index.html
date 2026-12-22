@@ -14,20 +14,22 @@
 <meta property="og:url" content="https://kaliumsoft.dev/es/">
 <meta property="og:image" content="https://kaliumsoft.dev/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#C9A4F4">
+<meta name="theme-color" content="#0E0A1D">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="stylesheet" href="../styles.css">
+<script src="../prefs.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
 <header class="wrap">
-  <a href="index.html"><img src="../assets/logo.svg" alt="Kalium Software" width="407" height="64"></a>
+  <a href="index.html"><img src="../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a>
   <nav aria-label="Principal">
     <a href="#software">Software</a>
     <a href="#contact">Comentarios</a>
     <a href="../index.html" lang="en" hreflang="en">English</a>
+    <button id="theme" type="button" hidden><span class="to-light">Modo claro</span><span class="to-dark">Modo oscuro</span></button>
   </nav>
 </header>
 
@@ -55,7 +57,7 @@
           <path fill="none" stroke="var(--metal)" stroke-width="13" d="M200 616C130 600 120 650 0 620"/>
         </g>
       </defs>
-      <use href="#scene" style="--outer:#FFAE1F;--middle:#FFCB52;--inner:#FFF0BF;--metal:#17122B;--collar:#544E6B"/>
+      <use href="#scene" style="--outer:#FFAE1F;--middle:#FFCB52;--inner:#FFF0BF;--metal:var(--burner);--collar:var(--burner-collar)"/>
       <g clip-path="url(#lens)">
         <path fill="#2233A6" d="M0 0h600v660H0z"/>
         <use href="#scene" style="--outer:#E0C9FB;--middle:#F0E4FE;--inner:#FFFFFF;--metal:#101A66;--collar:#1A2788"/>
