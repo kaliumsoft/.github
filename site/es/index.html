@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalium Software</title>
+<meta name="description" content="Kalium Software crea aplicaciones nativas de escritorio y servidores autoalojados, y desarrolla software a medida por encargo.">
+<link rel="canonical" href="https://kaliumsoft.dev/es/">
+<link rel="alternate" hreflang="en" href="https://kaliumsoft.dev/">
+<link rel="alternate" hreflang="es" href="https://kaliumsoft.dev/es/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kalium Software">
+<meta property="og:description" content="Aplicaciones nativas de escritorio, servidores autoalojados y desarrollo por encargo.">
+<meta property="og:url" content="https://kaliumsoft.dev/es/">
+<meta property="og:image" content="https://kaliumsoft.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2233A6">
+<link rel="icon" href="../favicon.ico" sizes="48x48">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="wrap">
+  <a href="index.html"><img src="../assets/logo.svg" alt="Kalium Software" width="407" height="64"></a>
+  <nav aria-label="Principal">
+    <a href="#software">Software</a>
+    <a href="#work">Desarrollo por encargo</a>
+    <a href="#contact">Contacto</a>
+    <a href="../index.html" lang="en" hreflang="en">English</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero wrap">
+  <div>
+    <h1>Software que funciona en tus propias máquinas</h1>
+    <p>Kalium Software crea aplicaciones nativas de escritorio y servidores autoalojados. También desarrollamos software a medida por encargo.</p>
+    <div class="actions"><a class="button" href="#software">Ver el software</a><a class="button" href="#contact">Hablar de un proyecto</a></div>
+  </div>
+  <figure>
+    <svg id="flame" viewBox="0 0 600 660" role="img" aria-label="Llama de un mechero, amarilla a simple vista y lila detrás de un vidrio de cobalto">
+      <defs>
+        <clipPath id="lens"><rect id="lens-rect" x="282" y="60" width="260" height="380" rx="8"/></clipPath>
+        <g id="scene">
+          <g class="fire">
+            <path fill="var(--outer)" d="M262 470C176 408 168 316 218 238C250 188 304 128 296 22C392 92 448 202 428 318C418 384 384 436 338 470z"/>
+            <path fill="var(--middle)" d="M270 470C214 418 208 348 246 288C272 246 306 208 306 134C366 196 396 268 384 344C376 396 356 440 330 470z"/>
+            <path fill="var(--inner)" d="M280 470C254 430 254 386 276 346C288 324 300 308 303 280C334 318 344 362 338 402C334 430 328 452 320 470z"/>
+          </g>
+          <path fill="none" stroke="var(--metal)" stroke-width="5" stroke-linecap="round" d="M600 246L338 300a12 12 0 1 1-4-10"/>
+          <path fill="var(--metal)" d="M256 468h88v14h-10v118h70q22 0 22 24v12H174v-12q0-24 22-24h70V482h-10z"/>
+          <path fill="var(--collar)" d="M258 530h84v36h-84z"/>
+          <circle cx="300" cy="548" r="9" fill="var(--metal)"/>
+          <path fill="none" stroke="var(--metal)" stroke-width="13" d="M200 616C130 600 120 650 0 620"/>
+        </g>
+      </defs>
+      <use href="#scene" style="--outer:#FFAE1F;--middle:#FFCB52;--inner:#FFF0BF;--metal:#17122B;--collar:#544E6B"/>
+      <g clip-path="url(#lens)">
+        <path fill="#2233A6" d="M0 0h600v660H0z"/>
+        <use href="#scene" style="--outer:#C9A4F4;--middle:#DEC6FA;--inner:#FFFFFF;--metal:#101A66;--collar:#1A2788"/>
+      </g>
+      <g id="pane" transform="translate(282 60)">
+        <rect width="260" height="380" rx="8" fill="#fff" fill-opacity="0"/>
+        <path d="M8 1.500h244q6.500 0 6.500 6.500v364q0 6.500-6.500 6.500" fill="none" stroke="#8E9BEB" stroke-width="3"/>
+      </g>
+    </svg>
+    <figcaption>
+      <span>Una traza de sodio tiñe la llama de amarillo. El vidrio de cobalto filtra ese amarillo y aparece el lila del potasio. Kalium es el nombre neolatino del potasio.</span>
+      <span><label for="glass">Mueve el vidrio</label><input id="glass" type="range" min="0" max="340" value="282"></span>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="software wrap" id="software">
+  <h2>Cinco proyectos de código abierto</h2>
+  <p>El código está en GitHub con licencias Apache o AGPL. Todos se instalan en equipos que controlas tú.</p>
+  <ul>
+    <li>
+      <div><h3>Klotse</h3><p>Gestor de Kubernetes para escritorio</p></div>
+      <div><p>Explora clústeres, cargas de trabajo y recursos personalizados, lee logs, abre terminales y escala o drena desde una sola ventana. Usa tu kubeconfig y no necesita ningún componente en el servidor. Versión temprana.</p>
+        <p class="links"><a href="https://mbartsch.github.io/klotse/">Web de Klotse</a><a href="https://github.com/mbartsch/klotse">Código</a></p></div>
+      <div><code>Restarts &gt; 3</code><small>Filtra una lista de recursos y deja lo que no para de fallar. Windows, macOS y Linux. Apache&nbsp;2.0.</small></div>
+    </li>
+    <li>
+      <div><h3>KyroTerm</h3><p>Terminal para equipos remotos</p></div>
+      <div><p>Sesiones SSH, Telnet, serie y SFTP en pestañas y paneles divididos, con una biblioteca de equipos guardados. La interfaz es nativa, sin navegador incrustado.</p>
+        <p class="links"><a href="https://mbartsch.github.io/KyroTerm/">Web de KyroTerm</a><a href="https://github.com/mbartsch/KyroTerm">Código</a></p></div>
+      <div><code>Ctrl+Shift+N</code><small>Conecta con un equipo (Cmd en macOS). Windows, macOS y Linux. AGPL&nbsp;3.0.</small></div>
+    </li>
+    <li>
+      <div><h3>goFileServer</h3><p>Servidor de archivos autoalojado</p></div>
+      <div><p>Guarda, comparte y sincroniza archivos desde el navegador o el cliente de escritorio de Nextcloud. Recupera archivos borrados y versiones anteriores. Los archivos quedan en discos locales o en almacenamiento compatible con S3.</p>
+        <p class="links"><a href="https://github.com/mbartsch/goFileServer">Código de goFileServer</a></p></div>
+      <div><code>docker build -t ncclone:local .</code><small>Construye la imagen del servidor. SQLite o PostgreSQL. AGPL&nbsp;3.0.</small></div>
+    </li>
+    <li>
+      <div><h3>DVB Bridge</h3><p>Sintonizador de TV en red</p></div>
+      <div><p>Convierte un sintonizador USB DVB-T/T2 en un sintonizador de red para Plex, reproductores IPTV y navegadores, con guía de programación. Un solo binario estático.</p>
+        <p class="links"><a href="https://mbartsch.github.io/dvbbridge/">Web de DVB Bridge</a><a href="https://github.com/mbartsch/dvbbridge">Código</a></p></div>
+      <div><code>http://HOST:5004/playlist.m3u</code><small>La dirección de la lista para reproductores IPTV. Linux. AGPL&nbsp;3.0.</small></div>
+    </li>
+    <li>
+      <div><h3>Tagalong</h3><p>Compañero de cámara para Android</p></div>
+      <div><p>Mantiene al día el reloj y la posición GPS de la cámara por Bluetooth, y descarga fotos por el Wi-Fi de la cámara. Alternativa no oficial a SnapBridge, sin afiliación con Nikon. La descarga de fotos aún no se ha verificado de principio a fin.</p>
+        <p class="links"><a href="https://mbartsch.github.io/tagalong/">Web de Tagalong</a><a href="https://github.com/mbartsch/tagalong">Código</a></p></div>
+      <div><code>Nikon D780</code><small>La única cámara probada hasta ahora. Android. Apache&nbsp;2.0.</small></div>
+    </li>
+  </ul>
+</section>
+
+<section class="work" id="work"><div class="wrap">
+  <h2>Desarrollo por encargo, en las áreas de nuestro propio software</h2>
+  <ul>
+    <li><h3>Herramientas para Kubernetes</h3><p>Herramientas internas y de escritorio para quienes operan tus clústeres. <a href="https://github.com/mbartsch/klotse">Klotse</a> muestra cómo lo hacemos.</p></li>
+    <li><h3>Aplicaciones nativas de escritorio</h3><p>Una sola aplicación para Windows, macOS y Linux, sin un motor de navegador dentro. <a href="https://github.com/mbartsch/KyroTerm">KyroTerm</a> está hecha así.</p></li>
+    <li><h3>Servidores y almacenamiento</h3><p>Servicios en Go, sincronización de archivos, almacenamiento compatible con S3 y PostgreSQL. <a href="https://github.com/mbartsch/goFileServer">goFileServer</a> usa las cuatro cosas.</p></li>
+    <li><h3>Dispositivos y protocolos</h3><p>Software para equipos cuyo programa original se queda corto. <a href="https://github.com/mbartsch/dvbbridge">DVB Bridge</a> se comunica con sintonizadores de TV y <a href="https://github.com/mbartsch/tagalong">Tagalong</a> con una cámara.</p></li>
+  </ul>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Cuéntanos qué necesitas</h2>
+  <p>Dinos qué debe hacer el software, dónde tiene que funcionar y para cuándo lo necesitas.</p>
+  <a class="mail" href="mailto:hello@kaliumsoft.dev">hello@kaliumsoft.dev</a>
+</div></section>
+</main>
+
+<footer>
+  <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
+  <div class="wrap"><img src="../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"><a href="https://github.com/kaliumsoft">GitHub</a><a href="../index.html" lang="en" hreflang="en">English</a></div>
+</footer>
+<script src="../flame.js"></script>
+</body>
+</html>
