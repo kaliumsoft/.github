@@ -15,7 +15,7 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent / "site" / "assets"
 INK, COBALT, LILAC, WHITE = "#17122B", "#2233A6", "#C9A4F4", "#FFFFFF"
-EMAIL, DOMAIN = "hello@kaliumsoft.dev", "kaliumsoft.dev"
+EMAIL, DOMAIN = "2714777+mbartsch@users.noreply.github.com", "kaliumsoft.dev"
 
 MARK = "M8 4h13v56H8z M21 38C22 22 43 23 47 2c13 19 5 33-11 36l22 22H41z"
 
