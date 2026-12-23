@@ -26,8 +26,8 @@
   <a class="brand" href="./">DVB Bridge</a>
   <nav aria-label="Main">
     <a href="#start">Install</a>
-    <a href="https://github.com/mbartsch/dvbbridge#readme">Documentation</a>
-    <a href="https://github.com/mbartsch/dvbbridge">GitHub</a>
+    <a href="https://github.com/kaliumsoft/dvbbridge#readme">Documentation</a>
+    <a href="https://github.com/kaliumsoft/dvbbridge">GitHub</a>
     <a href="../#software">All projects</a>
     <button id="theme" type="button" hidden><span class="to-light">Light mode</span><span class="to-dark">Dark mode</span></button>
   </nav>
@@ -40,7 +40,7 @@
     <p>DVB Bridge turns a USB DVB-T/T2 tuner on Linux into an HDHomeRun-compatible network tuner. Watch and record from Plex, an IPTV player or a browser.</p>
     <div class="actions">
       <a class="button" href="#start">Install</a>
-      <a class="button" href="https://github.com/mbartsch/dvbbridge">View the source</a>
+      <a class="button" href="https://github.com/kaliumsoft/dvbbridge">View the source</a>
     </div>
     <p>Tested on a Raspberry Pi 1 and with a Hauppauge WinTV-dualHD tuner.</p>
   </div>
@@ -85,16 +85,16 @@
     <h2>Install</h2>
     <p>You need a Linux host with a working DVB-T/T2 tuner. This installs DVB Bridge as a systemd service and starts it:</p>
 <pre tabindex="0"><code>mkdir dvbbridge &amp;&amp; cd dvbbridge
-curl -LO https://github.com/mbartsch/dvbbridge/releases/latest/download/dvbbridge-linux-amd64.tar.gz
+curl -LO https://github.com/kaliumsoft/dvbbridge/releases/latest/download/dvbbridge-linux-amd64.tar.gz
 tar xzf dvbbridge-linux-amd64.tar.gz
 sudo ./install.sh</code></pre>
     <p>On a 32-bit Raspberry Pi, use <code>dvbbridge-linux-armv6.tar.gz</code> instead.</p>
     <p>Open <code>http://HOST:5004</code> in a browser, with your own host’s address, and select <strong>Scan</strong>. Then add <code>HOST:5004</code> to Plex as a DVR tuner, with <code>http://HOST:5004/xmltv.xml</code> as the guide.</p>
     <p>Streams and Plex endpoints have no authentication, so run DVB Bridge on a trusted network.</p>
-    <p>The <a href="https://github.com/mbartsch/dvbbridge#readme">README</a> covers configuration, Raspberry Pi builds and troubleshooting.</p>
+    <p>The <a href="https://github.com/kaliumsoft/dvbbridge#readme">README</a> covers configuration, Raspberry Pi builds and troubleshooting.</p>
     <h2 id="build">Build from source</h2>
     <p>You need Go 1.24 or later, Make, curl, tar and Python 3.</p>
-<pre tabindex="0"><code>git clone https://github.com/mbartsch/dvbbridge.git
+<pre tabindex="0"><code>git clone https://github.com/kaliumsoft/dvbbridge.git
 cd dvbbridge
 make build
 ./dvbbridge -base-url http://192.168.1.10:5004</code></pre>
@@ -105,9 +105,9 @@ make build
   <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
   <div class="wrap">
     <div class="legal">
-      <p>Licensed under the <a href="https://github.com/mbartsch/dvbbridge/blob/master/LICENSE">GNU AGPL v3.0</a>. Not affiliated with Plex or HDHomeRun. Channel names and logos belong to their broadcasters.</p>
+      <p>Licensed under the <a href="https://github.com/kaliumsoft/dvbbridge/blob/master/LICENSE">GNU AGPL v3.0</a>. Not affiliated with Plex or HDHomeRun. Channel names and logos belong to their broadcasters.</p>
     </div>
-    <a class="home" href="../"><img src="../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacy.html">Privacy</a><a href="https://github.com/mbartsch/dvbbridge/issues">Report a problem</a>
+    <a class="home" href="../"><img src="../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacy.html">Privacy</a><a href="https://github.com/kaliumsoft/dvbbridge/issues">Report a problem</a>
   </div>
 </footer>
 <script src="../zoom.js"></script>

@@ -12,9 +12,9 @@ Kalium Software is one developer's hobby: native desktop apps and self-hosted se
 | [Klotse](https://github.com/kaliumsoft/klotse) | Kubernetes desktop manager | Windows, macOS, Linux | Apache 2.0 |
 | [KyroTerm](https://github.com/kaliumsoft/KyroTerm) | SSH, Telnet, serial and SFTP terminal workspace | Windows, macOS, Linux | AGPL 3.0 |
 | [goFileServer](https://github.com/kaliumsoft/goFileServer) | Self-hosted file server with sharing and sync | Docker, Linux | AGPL 3.0 |
-| [goFileServer Sync](https://github.com/mbartsch/gofileserverClient) | Desktop and command-line sync client for goFileServer | See the [project page](https://kaliumsoft.dev/gofileserverclient/) | AGPL 3.0 |
-| [DVB Bridge](https://github.com/mbartsch/dvbbridge) | Turns a USB DVB-T/T2 tuner into a network tuner | Linux | AGPL 3.0 |
-| [Tagalong](https://github.com/mbartsch/tagalong) | Camera companion, tested with the Nikon D780 only | Android | Apache 2.0 |
+| [goFileServer Sync](https://github.com/kaliumsoft/gofileserverClient) | Desktop and command-line sync client for goFileServer | Windows, macOS, Linux | AGPL 3.0 |
+| [DVB Bridge](https://github.com/kaliumsoft/dvbbridge) | Turns a USB DVB-T/T2 tuner into a network tuner | Linux | AGPL 3.0 |
+| [Tagalong](https://github.com/kaliumsoft/tagalong) | Camera companion, tested with the Nikon D780 only | Android | Apache 2.0 |
 
 Install guides and screenshots are on [kaliumsoft.dev](https://kaliumsoft.dev/), also [in Spanish](https://kaliumsoft.dev/es/).
 

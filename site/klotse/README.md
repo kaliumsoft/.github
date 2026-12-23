@@ -27,8 +27,8 @@ The Kalium Software **Website** workflow publishes this folder at https://kalium
 From a Klotse application checkout next to the `kaliumsoft` checkout, run:
 
 ```sh
-PYTHONPATH=src python scripts/capture_guide_screenshots.py --output ../kaliumsoft/site/klotse/screenshots
-PYTHONPATH=src python scripts/capture_guide_screenshots.py --output ../kaliumsoft/site/klotse/screenshots --theme Daylight
+PYTHONPATH=src python scripts/capture_guide_screenshots.py --output ../dot_github/site/klotse/screenshots
+PYTHONPATH=src python scripts/capture_guide_screenshots.py --output ../dot_github/site/klotse/screenshots --theme Daylight
 ```
 
 The script renders the main window, the Details YAML view, the Source… dialog, the Port forwards tab, the Metrics query window and the Add clusters from the cloud dialog, offscreen and with invented data. The cloud dialog uses a fake AWS CLI, so no cloud is contacted. The Daylight run writes to the `daylight/` subfolder. The older screenshots (`08`–`11`) are copies of the ones in the Klotse application checkout's `screens/` folder, which `scripts/capture_screenshots.py` produces.

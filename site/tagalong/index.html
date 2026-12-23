@@ -50,7 +50,7 @@
   <a class="brand" href="./">Tagalong</a>
   <nav aria-label="Main">
     <a href="#setup">Setup</a>
-    <a href="https://github.com/mbartsch/tagalong">GitHub</a>
+    <a href="https://github.com/kaliumsoft/tagalong">GitHub</a>
     <a href="../#software">All projects</a>
     <button id="theme" type="button" hidden><span class="to-light">Light mode</span><span class="to-dark">Dark mode</span></button>
   </nav>
@@ -62,8 +62,8 @@
     <h1>Your phone tells your D780 where and when it is</h1>
     <p>Tagalong is an open-source Android app that keeps the camera's clock and GPS current over Bluetooth, and copies photos off it over Wi-Fi. It does this without SnapBridge or a Nikon account.</p>
     <div class="actions">
-      <a class="button" href="https://github.com/mbartsch/tagalong/releases/latest">Download the APK</a>
-      <a class="button" href="https://github.com/mbartsch/tagalong">Read the source</a>
+      <a class="button" href="https://github.com/kaliumsoft/tagalong/releases/latest">Download the APK</a>
+      <a class="button" href="https://github.com/kaliumsoft/tagalong">Read the source</a>
     </div>
   </div>
   <figure>
@@ -120,7 +120,7 @@
       <li>Listing the card takes about 25 seconds for 650 photos.</li>
       <li>Android asks you to approve the camera's Wi-Fi network each time you join.</li>
     </ul>
-    <p>The <a href="https://github.com/mbartsch/tagalong#known-gaps">README</a> lists every known gap. Found another? <a href="https://github.com/mbartsch/tagalong/issues">Open an issue</a>.</p>
+    <p>The <a href="https://github.com/kaliumsoft/tagalong#known-gaps">README</a> lists every known gap. Found another? <a href="https://github.com/kaliumsoft/tagalong/issues">Open an issue</a>.</p>
   </section>
 </div>
 
@@ -128,7 +128,7 @@
     <h2>Install it</h2>
     <p>You need a phone with Android 10 or later, and a computer with <code>adb</code> to disable SnapBridge.</p>
     <ol class="steps">
-      <li><a href="https://github.com/mbartsch/tagalong/releases/latest">Download the APK</a> from the latest GitHub release and open it on your phone. Android asks you to allow installs from your browser or file manager.</li>
+      <li><a href="https://github.com/kaliumsoft/tagalong/releases/latest">Download the APK</a> from the latest GitHub release and open it on your phone. Android asks you to allow installs from your browser or file manager.</li>
       <li>Disable SnapBridge. It holds the Bluetooth link, so Tagalong cannot find the camera while it runs:
         <pre tabindex="0"><code>adb shell pm disable-user com.nikon.snapbridge.cmru</code></pre>
         To bring it back later, run <code data-copy>adb shell pm enable com.nikon.snapbridge.cmru</code>.</li>
@@ -136,7 +136,7 @@
       <li>On the camera, open SETUP, then Connect to smart device. In Tagalong, tap <strong>Pair camera (Bluetooth)</strong>.</li>
     </ol>
     <p>To build it yourself instead, install the Android SDK, connect your phone with USB debugging on, and run:</p>
-    <pre tabindex="0"><code>git clone https://github.com/mbartsch/tagalong.git
+    <pre tabindex="0"><code>git clone https://github.com/kaliumsoft/tagalong.git
 cd tagalong
 ./gradlew :app:installDebug</code></pre>
     <p>A build you make yourself has a different signing key. Uninstall one before you install the other.</p>
@@ -149,9 +149,9 @@ cd tagalong
   <div class="wrap">
     <div class="legal">
       <p>Tagalong is unofficial. It is not affiliated with, endorsed by or supported by Nikon Corporation. Nikon, SnapBridge and D780 are trademarks of Nikon Corporation.</p>
-      <p><a href="https://github.com/mbartsch/tagalong/blob/master/LICENSE">Apache-2.0 license</a>, provided without warranty. <a href="https://github.com/mbartsch/tagalong#legal-and-provenance">Legal and provenance</a></p>
+      <p><a href="https://github.com/kaliumsoft/tagalong/blob/master/LICENSE">Apache-2.0 license</a>, provided without warranty. <a href="https://github.com/kaliumsoft/tagalong#legal-and-provenance">Legal and provenance</a></p>
     </div>
-    <a class="home" href="../"><img src="../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacy.html">Privacy</a><a href="https://github.com/mbartsch/tagalong/issues">Report a problem</a>
+    <a class="home" href="../"><img src="../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacy.html">Privacy</a><a href="https://github.com/kaliumsoft/tagalong/issues">Report a problem</a>
   </div>
 </footer>
 </body>
