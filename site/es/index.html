@@ -18,6 +18,8 @@
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <script src="../prefs.js"></script>
 </head>
@@ -28,6 +30,7 @@
   <nav aria-label="Principal">
     <a href="#software">Software</a>
     <a href="#contact">Comentarios</a>
+    <a href="#about">Acerca de</a>
     <a href="../index.html" lang="en" hreflang="en">English</a>
     <button id="theme" type="button" hidden><span class="to-light">Modo claro</span><span class="to-dark">Modo oscuro</span></button>
   </nav>
@@ -81,31 +84,31 @@
     <li>
       <div><h3>Klotse</h3><p>Gestor de Kubernetes para escritorio</p></div>
       <div><p>Explora clústeres, cargas de trabajo y recursos personalizados, lee logs, abre terminales y escala o drena desde una sola ventana. Usa tu kubeconfig y no necesita ningún componente en el servidor. Versión temprana.</p>
-        <p class="links"><a href="../klotse/">Web de Klotse</a><a href="https://github.com/kaliumsoft/klotse">Código</a></p></div>
+        <p class="links"><a href="../klotse/">Web de Klotse</a><a href="../klotse/#install">Instalar</a><a href="https://github.com/kaliumsoft/klotse">Código</a></p></div>
       <div><code>Restarts &gt; 3</code><small>Filtra una lista de recursos y deja lo que no para de fallar. Windows, macOS y Linux. Apache&nbsp;2.0.</small></div>
     </li>
     <li>
       <div><h3>KyroTerm</h3><p>Terminal para equipos remotos</p></div>
       <div><p>Sesiones SSH, Telnet, serie y SFTP en pestañas y paneles divididos, con una biblioteca de equipos guardados. La interfaz es nativa, sin navegador incrustado.</p>
-        <p class="links"><a href="../kyroterm/">Web de KyroTerm</a><a href="https://github.com/kaliumsoft/KyroTerm">Código</a></p></div>
+        <p class="links"><a href="../kyroterm/">Web de KyroTerm</a><a href="../kyroterm/#get-started">Instalar</a><a href="https://github.com/kaliumsoft/KyroTerm">Código</a></p></div>
       <div><code>Ctrl+Shift+N</code><small>Conecta con un equipo (Cmd en macOS). Windows, macOS y Linux. AGPL&nbsp;3.0.</small></div>
     </li>
     <li>
       <div><h3>goFileServer</h3><p>Servidor de archivos autoalojado</p></div>
       <div><p>Guarda, comparte y sincroniza archivos desde el navegador o el cliente de escritorio de Nextcloud. Recupera archivos borrados y versiones anteriores. Los archivos quedan en discos locales o en almacenamiento compatible con S3.</p>
-        <p class="links"><a href="../gofileserver/">Web de goFileServer</a><a href="https://github.com/mbartsch/goFileServer">Código de goFileServer</a></p></div>
-      <div><code>docker build -t ncclone:local .</code><small>Construye la imagen del servidor. SQLite o PostgreSQL. AGPL&nbsp;3.0.</small></div>
+        <p class="links"><a href="../gofileserver/">Web de goFileServer</a><a href="../gofileserver/#install">Instalar</a><a href="https://github.com/mbartsch/goFileServer">Código</a><a href="../gofileserverclient/">Cliente de sincronización</a></p></div>
+      <div><code data-copy>docker pull ghcr.io/mbartsch/gofileserver</code><small>Descarga la imagen del servidor. SQLite o PostgreSQL. AGPL&nbsp;3.0.</small></div>
     </li>
     <li>
       <div><h3>DVB Bridge</h3><p>Sintonizador de TV en red</p></div>
       <div><p>Convierte un sintonizador USB DVB-T/T2 en un sintonizador de red para Plex, reproductores IPTV y navegadores, con guía de programación. Un solo binario estático.</p>
-        <p class="links"><a href="../dvbbridge/">Web de DVB Bridge</a><a href="https://github.com/mbartsch/dvbbridge">Código</a></p></div>
+        <p class="links"><a href="../dvbbridge/">Web de DVB Bridge</a><a href="../dvbbridge/#start">Instalar</a><a href="https://github.com/mbartsch/dvbbridge">Código</a></p></div>
       <div><code>http://HOST:5004/playlist.m3u</code><small>La dirección de la lista para reproductores IPTV. Linux. AGPL&nbsp;3.0.</small></div>
     </li>
     <li>
       <div><h3>Tagalong</h3><p>Compañero de cámara para Android</p></div>
       <div><p>Mantiene al día el reloj y la posición GPS de la cámara por Bluetooth, y descarga fotos por el Wi-Fi de la cámara. Alternativa no oficial a SnapBridge, sin afiliación con Nikon. La descarga de fotos aún no se ha verificado de principio a fin.</p>
-        <p class="links"><a href="../tagalong/">Web de Tagalong</a><a href="https://github.com/mbartsch/tagalong">Código</a></p></div>
+        <p class="links"><a href="../tagalong/">Web de Tagalong</a><a href="../tagalong/#setup">Instalar</a><a href="https://github.com/mbartsch/tagalong">Código</a></p></div>
       <div><code>Nikon D780</code><small>La única cámara probada hasta ahora. Android. Apache&nbsp;2.0.</small></div>
     </li>
   </ul>
@@ -118,10 +121,25 @@
     <li><a href="https://github.com/kaliumsoft/klotse/issues">Klotse</a></li>
     <li><a href="https://github.com/kaliumsoft/KyroTerm/issues">KyroTerm</a></li>
     <li><a href="https://github.com/mbartsch/goFileServer/issues">goFileServer</a></li>
+    <li><a href="https://github.com/mbartsch/gofileserverClient/issues">goFileServer Sync</a></li>
     <li><a href="https://github.com/mbartsch/dvbbridge/issues">DVB Bridge</a></li>
     <li><a href="https://github.com/mbartsch/tagalong/issues">Tagalong</a></li>
   </ul>
 </div></section>
+
+<section class="about wrap" id="about">
+  <h2>Acerca de</h2>
+  <div class="why">
+    <div><h3>Por qué Kalium</h3><p>Kalium es el nombre neolatino del potasio, y la razón de que su símbolo químico sea K. La K del logotipo es un asta recta y un solo trazo de llama.</p></div>
+    <div><h3>Por qué estos colores</h3><p>Vienen del ensayo a la llama, que identifica un elemento por el color que da a una llama. El potasio arde en lila, pero una traza de sodio lo oculta tras el amarillo. El vidrio de cobalto bloquea ese amarillo y aparece el lila.</p><p>Las franjas de abajo marcan la luz que emite el potasio, de 404,4 a 769,9&nbsp;nm.</p></div>
+  </div>
+  <ul class="swatches">
+    <li><span style="background:var(--lilac)"></span><strong>Lila</strong>La llama del potasio</li>
+    <li><span style="background:var(--cobalt)"></span><strong>Cobalto</strong>El vidrio que la hace visible</li>
+    <li><span style="background:var(--ink)"></span><strong>Tinta</strong>El texto, y el fondo en modo oscuro</li>
+    <li><span style="background:var(--mist)"></span><strong>Bruma</strong>El fondo en modo claro</li>
+  </ul>
+</section>
 </main>
 
 <footer>

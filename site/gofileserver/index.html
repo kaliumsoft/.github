@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>goFileServer — self-hosted file server</title>
+<title>goFileServer: a self-hosted file server</title>
 <meta name="description" content="Store, share and sync files on your own server with goFileServer, a browser interface and a WebDAV API.">
 <link rel="canonical" href="https://kaliumsoft.dev/gofileserver/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="goFileServer">
+<meta property="og:description" content="Store, share and sync files on your own server.">
+<meta property="og:url" content="https://kaliumsoft.dev/gofileserver/">
+<meta property="og:image" content="https://kaliumsoft.dev/assets/og-gofileserver.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0A1D">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../project.css">
 <script src="../prefs.js"></script>
@@ -17,21 +25,28 @@
 <header class="wrap">
   <a class="brand" href="./">goFileServer</a>
   <nav aria-label="Main">
+    <a href="#install">Install</a>
     <a href="https://github.com/mbartsch/goFileServer">GitHub</a>
+    <a href="../#software">All projects</a>
     <button id="theme" type="button" hidden><span class="to-light">Light mode</span><span class="to-dark">Dark mode</span></button>
   </nav>
 </header>
 
 <main id="main">
-<div class="hero solo wrap">
+<div class="hero wrap">
   <div>
     <h1>Self-hosted file server</h1>
     <p>Store, share and sync files on your own server. Access folders in a browser or sync them with a WebDAV client.</p>
     <div class="actions">
-      <a class="button" href="https://github.com/mbartsch/goFileServer#docker">Installation guide</a>
-      <a class="button" href="https://github.com/mbartsch/goFileServer/releases/latest">Latest release</a>
+      <a class="button" href="#install">Install</a>
+      <a class="button" href="https://github.com/mbartsch/goFileServer">View the source</a>
     </div>
   </div>
+  <ol class="steps">
+    <li><strong>Your storage</strong>Local disks or an S3-compatible bucket</li>
+    <li><strong>goFileServer</strong>One Docker image, with SQLite or PostgreSQL</li>
+    <li><strong>Your devices</strong>A browser, the Nextcloud desktop client or <a href="../gofileserverclient/">goFileServer Sync</a></li>
+  </ol>
 </div>
 
 <div class="plain wrap">
@@ -41,9 +56,24 @@
       <div class="card"><h3>Files and sharing</h3><p>Share files with other users or through public links. Recover deleted files and earlier versions from the web interface.</p></div>
       <div class="card"><h3>Storage</h3><p>Keep files on local disks or S3-compatible storage. Use SQLite or PostgreSQL for accounts and metadata.</p></div>
       <div class="card"><h3>Desktop sync</h3><p>Use the Nextcloud desktop client or <a href="../gofileserverclient/">goFileServer Sync</a> to keep folders in sync across computers.</p></div>
+      <div class="card"><h3>Users and sign-in</h3><p>Create accounts and group folders, or let people sign in with OpenID Connect.</p></div>
     </div>
   </section>
 </div>
+
+  <section class="band wrap" id="install">
+    <h2>Install</h2>
+    <p>You need Docker on an x86-64 machine. Replace the password, then run:</p>
+<pre tabindex="0"><code>docker run -d --name ncclone -p 127.0.0.1:8080:8080 \
+  -v ncclone-data:/data \
+  -e NCCLONE_BASE_URL=http://localhost:8080 \
+  -e NCCLONE_ADMIN_USER=admin \
+  -e NCCLONE_ADMIN_PASSWORD='replace-with-a-long-random-password' \
+  ghcr.io/mbartsch/gofileserver:latest</code></pre>
+    <p>Open <code>http://localhost:8080</code> and log in as <code>admin</code>. The program itself is called <code>ncclone</code>, and you see that name in the web interface.</p>
+    <p>The <code>ncclone-data</code> volume holds the database, files, versions and trash. Keep it when you replace the container.</p>
+    <p>To reach the server from other machines, put a TLS reverse proxy in front of it. The <a href="https://github.com/mbartsch/goFileServer#docker">installation guide</a> covers the proxy, PostgreSQL and OpenID Connect.</p>
+  </section>
 </main>
 
 <footer>

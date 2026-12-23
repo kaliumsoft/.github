@@ -31,5 +31,68 @@
     // auxclick covers opening the link in a new tab.
     for (const link of document.querySelectorAll("a[hreflang]")) for (const type of ["click", "auxclick"])
       link.addEventListener(type, () => { try { localStorage.setItem("lang", link.hreflang); } catch {} });
+
+    // Links to the top and bottom of the page. Each one hides while its end of the page is in view.
+    const footer = document.querySelector("footer");
+    footer.id = "bottom";
+    const jump = document.createElement("nav");
+    jump.className = "jump";
+    const [name, top, bottom] = root.lang === "es" ? ["Ir a", "Ir arriba", "Ir abajo"] : ["Jump to", "Go to top", "Go to bottom"];
+    jump.ariaLabel = name;
+    jump.innerHTML = [["top", top, "M12 19V5M5 12l7-7 7 7"], ["bottom", bottom, "M12 5v14M5 12l7 7 7-7"]].map(([id, label, d]) =>
+      `<a href="#${id}" title="${label}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></a>`).join("");
+    document.body.append(jump);
+    const ends = [document.querySelector("header"), footer];
+    const watch = new IntersectionObserver(seen => {
+      for (const end of seen) jump.children[ends.indexOf(end.target)].hidden = end.isIntersecting;
+    });
+    for (const end of ends) watch.observe(end);
+
+    // Marks the section being read in the list beside a long page.
+    const links = [...document.querySelectorAll(".side a")];
+    if (links.length) {
+      const mark = () => {
+        const end = scrollY + innerHeight >= root.scrollHeight - 2;
+        const now = end ? links.at(-1) : links.findLast(a => document.querySelector(a.hash).getBoundingClientRect().top < innerHeight / 4);
+        for (const a of links) a === now ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+      };
+      addEventListener("scroll", mark, { passive: true });
+      mark();
+    }
+
+    // A copy button on each code block, and on each command marked data-copy.
+    const [copyLabel, copied, failed] = root.lang === "es" ? ["Copiar", "Copiado", "No se ha podido copiar. Copia el texto seleccionado."]
+      : ["Copy", "Copied", "Copying failed. Copy the selected text instead."];
+    for (const code of document.querySelectorAll("pre>code,code[data-copy]")) {
+      const text = code.textContent;
+      const copy = document.createElement("button"), status = document.createElement("span");
+      copy.type = "button";
+      copy.className = "copy";
+      copy.title = copyLabel;
+      copy.setAttribute("aria-label", copyLabel);
+      copy.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"/><path d="M5 12l5 5 9-10"/></svg>';
+      status.className = "copy-status";
+      status.setAttribute("role", "status");
+      const box = code.closest("pre,.software code");
+      if (box) {
+        const block = document.createElement("div");
+        block.className = "code";
+        box.replaceWith(block);
+        block.append(box, copy, status);
+      } else {
+        code.append(copy);
+        code.after(status);
+      }
+      copy.addEventListener("click", async () => {
+        let done = true;
+        try { await navigator.clipboard.writeText(text); }
+        // No clipboard on plain HTTP pages, such as a preview on another computer.
+        catch { getSelection().selectAllChildren(code); done = document.execCommand("copy"); }
+        status.textContent = done ? copied : failed;
+        for (const e of [copy, status]) e.classList.toggle("done", done);
+        clearTimeout(copy.timer);
+        copy.timer = setTimeout(() => { status.textContent = ""; copy.classList.remove("done"); }, 2500);
+      });
+    }
   });
 }

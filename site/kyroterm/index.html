@@ -6,8 +6,16 @@
 <title>KyroTerm — native SSH, Telnet, Serial and SFTP terminal</title>
 <link rel="canonical" href="https://kaliumsoft.dev/kyroterm/">
 <meta name="description" content="KyroTerm is a native desktop terminal workspace written in Go: SSH, Telnet, Serial, SFTP and local shells in tabs and split panes, with a host library and 17 color schemes.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KyroTerm">
+<meta property="og:description" content="SSH, Telnet, serial and SFTP sessions next to local shells, in one native window.">
+<meta property="og:url" content="https://kaliumsoft.dev/kyroterm/">
+<meta property="og:image" content="https://kaliumsoft.dev/assets/og-kyroterm.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0A1D">
 <link rel="icon" href="assets/kyroterm.png" type="image/png">
+<link rel="preload" href="../assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../project.css">
 <link rel="stylesheet" href="style.css">
@@ -23,8 +31,9 @@
     <a href="#screens">Screenshots</a>
     <a href="#themes">Themes</a>
     <a href="#shortcuts">Shortcuts</a>
-    <a href="#get-started">Get started</a>
+    <a href="#get-started">Download</a>
     <a href="https://github.com/kaliumsoft/KyroTerm">GitHub</a>
+    <a href="../#software">All projects</a>
     <button id="theme" type="button" hidden><span class="to-light">Light mode</span><span class="to-dark">Dark mode</span></button>
   </nav>
 </header>
@@ -35,7 +44,7 @@
     <h1>All your servers in one window</h1>
     <p>KyroTerm opens SSH, Telnet, Serial and SFTP sessions next to local shells, in tabs and split panes. It is a native app with no webview, and its terminals render with libghostty-vt.</p>
     <div class="actions">
-      <a class="button" href="#get-started">Build from source</a>
+      <a class="button" href="#get-started">Download</a>
       <a class="button" href="#features">See what it does</a>
     </div>
     <p>Runs on Windows, macOS and Linux. Written in Go.</p>
@@ -95,48 +104,48 @@
 
       <div role="tabpanel" tabindex="0" id="shot-terminals" aria-labelledby="tab-terminals">
         <figure>
-        <input type="checkbox" id="z-terminals" class="zt" hidden><label class="zoom" for="z-terminals" title="Click to enlarge" aria-label="Enlarge: Two terminals side by side: an SSH session on a build server and a local shell"><img class="shot shot-dark" src="screenshots/terminals-dark.png" alt="Two terminals side by side: an SSH session on a build server and a local shell" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/terminals-light.png" alt="Two terminals side by side: an SSH session on a build server and a local shell" width="2160" height="1320" loading="lazy"></label>
-        <label class="lightbox" for="z-terminals"><img class="shot shot-dark" src="screenshots/terminals-dark.png" alt="Two terminals side by side: an SSH session on a build server and a local shell" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/terminals-light.png" alt="Two terminals side by side: an SSH session on a build server and a local shell" width="2160" height="1320" loading="lazy"></label>
+        <a class="zoom shot-dark" href="screenshots/terminals-dark.png" title="Click to enlarge"><img src="screenshots/terminals-dark.png" alt="Two terminals side by side: an SSH session on a build server and a local shell" width="2160" height="1320" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/terminals-light.png" title="Click to enlarge"><img src="screenshots/terminals-light.png" alt="Two terminals side by side: an SSH session on a build server and a local shell" width="2160" height="1320" loading="lazy"></a>
         <figcaption>An SSH session next to a local shell. Each tab shows whether its session is connected.</figcaption>
         </figure>
       </div>
 
       <div role="tabpanel" tabindex="0" id="shot-home" aria-labelledby="tab-home" hidden>
         <figure>
-        <input type="checkbox" id="z-home" class="zt" hidden><label class="zoom" for="z-home" title="Click to enlarge" aria-label="Enlarge: The home screen: saved hosts as cards, each with an icon for its operating system"><img class="shot shot-dark" src="screenshots/home-dark.png" alt="The home screen: saved hosts as cards, each with an icon for its operating system" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/home-light.png" alt="The home screen: saved hosts as cards, each with an icon for its operating system" width="2160" height="1320" loading="lazy"></label>
-        <label class="lightbox" for="z-home"><img class="shot shot-dark" src="screenshots/home-dark.png" alt="The home screen: saved hosts as cards, each with an icon for its operating system" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/home-light.png" alt="The home screen: saved hosts as cards, each with an icon for its operating system" width="2160" height="1320" loading="lazy"></label>
+        <a class="zoom shot-dark" href="screenshots/home-dark.png" title="Click to enlarge"><img src="screenshots/home-dark.png" alt="The home screen: saved hosts as cards, each with an icon for its operating system" width="2160" height="1320" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/home-light.png" title="Click to enlarge"><img src="screenshots/home-light.png" alt="The home screen: saved hosts as cards, each with an icon for its operating system" width="2160" height="1320" loading="lazy"></a>
         <figcaption>Every saved host is a card. The icon comes from the system the server reported at login.</figcaption>
         </figure>
       </div>
 
       <div role="tabpanel" tabindex="0" id="shot-connect" aria-labelledby="tab-connect" hidden>
         <figure>
-        <input type="checkbox" id="z-connect" class="zt" hidden><label class="zoom" for="z-connect" title="Click to enlarge" aria-label="Enlarge: The Connect dialog with protocol, host and port fields over two open terminals"><img class="shot shot-dark" src="screenshots/connect-dark.png" alt="The Connect dialog with protocol, host and port fields over two open terminals" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/connect-light.png" alt="The Connect dialog with protocol, host and port fields over two open terminals" width="2160" height="1320" loading="lazy"></label>
-        <label class="lightbox" for="z-connect"><img class="shot shot-dark" src="screenshots/connect-dark.png" alt="The Connect dialog with protocol, host and port fields over two open terminals" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/connect-light.png" alt="The Connect dialog with protocol, host and port fields over two open terminals" width="2160" height="1320" loading="lazy"></label>
+        <a class="zoom shot-dark" href="screenshots/connect-dark.png" title="Click to enlarge"><img src="screenshots/connect-dark.png" alt="The Connect dialog with protocol, host and port fields over two open terminals" width="2160" height="1320" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/connect-light.png" title="Click to enlarge"><img src="screenshots/connect-light.png" alt="The Connect dialog with protocol, host and port fields over two open terminals" width="2160" height="1320" loading="lazy"></a>
         <figcaption>Connect over SSH, Telnet or a serial port without saving the host first.</figcaption>
         </figure>
       </div>
 
       <div role="tabpanel" tabindex="0" id="shot-hostkey" aria-labelledby="tab-hostkey" hidden>
         <figure>
-        <input type="checkbox" id="z-hostkey" class="zt" hidden><label class="zoom" for="z-hostkey" title="Click to enlarge" aria-label="Enlarge: A dialog saying the host key is unknown, with the scanned key fingerprints and choices to trust them"><img class="shot shot-dark" src="screenshots/hostkey-dark.png" alt="A dialog saying the host key is unknown, with the scanned key fingerprints and choices to trust them" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/hostkey-light.png" alt="A dialog saying the host key is unknown, with the scanned key fingerprints and choices to trust them" width="2160" height="1320" loading="lazy"></label>
-        <label class="lightbox" for="z-hostkey"><img class="shot shot-dark" src="screenshots/hostkey-dark.png" alt="A dialog saying the host key is unknown, with the scanned key fingerprints and choices to trust them" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/hostkey-light.png" alt="A dialog saying the host key is unknown, with the scanned key fingerprints and choices to trust them" width="2160" height="1320" loading="lazy"></label>
+        <a class="zoom shot-dark" href="screenshots/hostkey-dark.png" title="Click to enlarge"><img src="screenshots/hostkey-dark.png" alt="A dialog saying the host key is unknown, with the scanned key fingerprints and choices to trust them" width="2160" height="1320" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/hostkey-light.png" title="Click to enlarge"><img src="screenshots/hostkey-light.png" alt="A dialog saying the host key is unknown, with the scanned key fingerprints and choices to trust them" width="2160" height="1320" loading="lazy"></a>
         <figcaption>An unknown or changed key stops the connection until you decide. KyroTerm keeps its own known hosts; your ~/.ssh/known_hosts is never edited.</figcaption>
         </figure>
       </div>
 
       <div role="tabpanel" tabindex="0" id="shot-sftp" aria-labelledby="tab-sftp" hidden>
         <figure>
-        <input type="checkbox" id="z-sftp" class="zt" hidden><label class="zoom" for="z-sftp" title="Click to enlarge" aria-label="Enlarge: The SFTP window: this computer in the left pane with two files marked, the build server in the right pane, and function-key buttons"><img class="shot shot-dark" src="screenshots/sftp-dark.png" alt="The SFTP window: this computer in the left pane with two files marked, the build server in the right pane, and function-key buttons" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/sftp-light.png" alt="The SFTP window: this computer in the left pane with two files marked, the build server in the right pane, and function-key buttons" width="2160" height="1320" loading="lazy"></label>
-        <label class="lightbox" for="z-sftp"><img class="shot shot-dark" src="screenshots/sftp-dark.png" alt="The SFTP window: this computer in the left pane with two files marked, the build server in the right pane, and function-key buttons" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/sftp-light.png" alt="The SFTP window: this computer in the left pane with two files marked, the build server in the right pane, and function-key buttons" width="2160" height="1320" loading="lazy"></label>
+        <a class="zoom shot-dark" href="screenshots/sftp-dark.png" title="Click to enlarge"><img src="screenshots/sftp-dark.png" alt="The SFTP window: this computer in the left pane with two files marked, the build server in the right pane, and function-key buttons" width="2160" height="1320" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/sftp-light.png" title="Click to enlarge"><img src="screenshots/sftp-light.png" alt="The SFTP window: this computer in the left pane with two files marked, the build server in the right pane, and function-key buttons" width="2160" height="1320" loading="lazy"></a>
         <figcaption>Two panes and function keys, as in Norton Commander. Copy, move and delete whole folders while your terminals stay usable.</figcaption>
         </figure>
       </div>
 
       <div role="tabpanel" tabindex="0" id="shot-settings" aria-labelledby="tab-settings" hidden>
         <figure>
-        <input type="checkbox" id="z-settings" class="zt" hidden><label class="zoom" for="z-settings" title="Click to enlarge" aria-label="Enlarge: The Settings window with the interface theme and previews of the 17 terminal themes"><img class="shot shot-dark" src="screenshots/settings-dark.png" alt="The Settings window with the interface theme and previews of the 17 terminal themes" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/settings-light.png" alt="The Settings window with the interface theme and previews of the 17 terminal themes" width="2160" height="1320" loading="lazy"></label>
-        <label class="lightbox" for="z-settings"><img class="shot shot-dark" src="screenshots/settings-dark.png" alt="The Settings window with the interface theme and previews of the 17 terminal themes" width="2160" height="1320" loading="lazy"><img class="shot shot-light" src="screenshots/settings-light.png" alt="The Settings window with the interface theme and previews of the 17 terminal themes" width="2160" height="1320" loading="lazy"></label>
+        <a class="zoom shot-dark" href="screenshots/settings-dark.png" title="Click to enlarge"><img src="screenshots/settings-dark.png" alt="The Settings window with the interface theme and previews of the 17 terminal themes" width="2160" height="1320" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/settings-light.png" title="Click to enlarge"><img src="screenshots/settings-light.png" alt="The Settings window with the interface theme and previews of the 17 terminal themes" width="2160" height="1320" loading="lazy"></a>
         <figcaption>Settings opens in its own window, and changes apply to open terminals as you make them.</figcaption>
         </figure>
       </div>
@@ -149,7 +158,7 @@
         <p>Settings opens in its own window. Pick a scheme, a font and a line height, and watch open terminals change as you go. Try one here.</p>
         <div class="swatches" role="radiogroup" aria-label="Terminal color scheme" id="swatches"></div>
       </div>
-      <figure class="theme-preview" role="group" aria-labelledby="theme-label">
+      <figure class="theme-preview" aria-labelledby="theme-label">
         <pre class="term focused"><span class="c2">admin@nas</span>:<span class="c4">~</span>$ ls
 <span class="c4">backups</span>  <span class="c4">media</span>  <span class="c6">notes.md</span>  <span class="c3">sync.sh</span>
 <span class="c2">admin@nas</span>:<span class="c4">~</span>$ ./sync.sh
@@ -177,7 +186,14 @@
 </div>
 
 <section class="band wrap" id="get-started">
-  <h2>Get started</h2>
+  <h2>Download</h2>
+  <p>These links always fetch the latest release. KyroTerm looks for a newer one when it starts, and asks before it downloads it. SSH and SFTP use your system’s OpenSSH client.</p>
+  <div class="cards">
+    <div class="card"><h3>Windows</h3><p><a href="https://github.com/kaliumsoft/KyroTerm/releases/latest/download/kyroterm-windows-amd64-setup.exe">Installer for x86-64</a>. Run it, then open KyroTerm from the Start menu.</p></div>
+    <div class="card"><h3>macOS</h3><p>Disk image for <a href="https://github.com/kaliumsoft/KyroTerm/releases/latest/download/kyroterm-macos-arm64.dmg">Apple Silicon</a> or <a href="https://github.com/kaliumsoft/KyroTerm/releases/latest/download/kyroterm-macos-amd64.dmg">Intel</a>. Drag KyroTerm into Applications. Apple has not notarised the images, so macOS may block the first start.</p></div>
+    <div class="card"><h3>Linux</h3><p><a href="https://github.com/kaliumsoft/KyroTerm/releases/latest/download/kyroterm-linux-amd64-install.sh">Install script for x86-64</a>, with the program inside. Run <code data-copy>sudo sh ./kyroterm-linux-amd64-install.sh</code>, or leave out <code>sudo</code> and add <code>--user</code> to install only for your account.</p></div>
+  </div>
+  <h2 id="build">Build from source</h2>
   <p>Clone <a href="https://github.com/kaliumsoft/KyroTerm">the repository</a> and build with Go 1.27.3 or later. The build uses MyGo v1.0.0-beta.14 and needs nothing else. A plain build downloads libghostty-vt on first start. To run offline, put the library next to the executable.</p>
   <ol class="steps">
     <li><h3>Build</h3>
@@ -201,5 +217,6 @@ kyroterm --foreground # keep the terminal attached</code></pre></li>
     <a class="home" href="../"><img src="../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacy.html">Privacy</a><a href="https://github.com/kaliumsoft/KyroTerm/issues">Report a problem</a>
   </div>
 </footer>
+<script src="../zoom.js"></script>
 </body>
 </html>

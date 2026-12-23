@@ -6,26 +6,35 @@
 <title>Klotse for developers</title>
 <link rel="canonical" href="https://kaliumsoft.dev/klotse/developers.html">
 <meta name="description" content="How to extend Klotse with plugins, and how to contribute to it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Klotse for developers">
+<meta property="og:description" content="How to extend Klotse with plugins, and how to contribute to it.">
+<meta property="og:url" content="https://kaliumsoft.dev/klotse/developers.html">
+<meta property="og:image" content="https://kaliumsoft.dev/assets/og-klotse.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0A1D">
 <link rel="icon" href="assets/klotse.png" type="image/png">
+<link rel="preload" href="../assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../project.css">
 <script src="../prefs.js"></script>
 </head>
 <body>
 
-<a class="skip" href="#top">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
   <a class="brand" href="index.html"><img src="assets/klotse.png" alt="" width="128" height="128">Klotse</a>
   <nav aria-label="Main">
     <a href="index.html">User guide</a>
     <a href="developers.html" aria-current="page">For developers</a>
     <a href="https://github.com/kaliumsoft/klotse">GitHub</a>
+    <a href="../#software">All projects</a>
     <button id="theme" type="button" hidden><span class="to-light">Light mode</span><span class="to-dark">Dark mode</span></button>
   </nav>
 </header>
 
-<main id="top">
+<main id="main">
   <div class="hero solo wrap">
     <div>
       <h1>Klotse for developers</h1>
@@ -63,7 +72,7 @@
 
   <section id="dev-run">
     <h2>Run from source</h2>
-    <pre><code># macOS / Linux: create .venv and install the requirements
+    <pre tabindex="0"><code># macOS / Linux: create .venv and install the requirements
 ./run.sh --install
 
 # Windows
@@ -77,13 +86,13 @@ PYTHONPATH=src QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest -q tests/tes
 PYTHONPATH=src QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest -q      # the full suite, about 10 minutes
 git diff --check</code></pre>
     <p><code>kubectl</code> must be on the PATH for drain and terminals. Tests use fake services and synthetic objects. They never change a real cluster and never touch the real user settings.</p>
-    <div class="note"><strong>Hooks</strong>Run <code>pre-commit install</code> once per clone. The hooks check for private keys, run bandit on <code>src</code> and <code>scripts</code>, and check whitespace. They refuse commits to <code>master</code>.</div>
+    <div class="note"><strong>Hooks</strong>Run <code data-copy>pre-commit install</code> once per clone. The hooks check for private keys, run bandit on <code>src</code> and <code>scripts</code>, and check whitespace. They refuse commits to <code>master</code>.</div>
   </section>
 
   <section id="dev-plugin">
     <h2>Write a plugin</h2>
     <p>A plugin is a Python module with a <code>Plugin</code> subclass, plus a JSON manifest beside it. The manifest lets Klotse list the plugin without importing its code. This example adds a zone column to the Nodes list and a "Copy zone" action:</p>
-    <pre><code>from klotse.plugins import Action, Column, Copy, Plugin
+    <pre tabindex="0"><code>from klotse.plugins import Action, Column, Copy, Plugin
 
 
 class NodeZone(Plugin):
@@ -107,7 +116,7 @@ class NodeZone(Plugin):
 
 plugin = NodeZone()   # Klotse looks for a module-level `plugin`, or a `register()` function</code></pre>
     <p>Save it as <code>node_zone.py</code>, with <code>node_zone.json</code> beside it:</p>
-    <pre><code>{
+    <pre tabindex="0"><code>{
   "manifest_version": 1,
   "id": "node-zone",
   "name": "Node zone",
@@ -141,7 +150,7 @@ plugin = NodeZone()   # Klotse looks for a module-level `plugin`, or a `register
       <li><strong>A pip package.</strong> Declare two entry points, <code>klotse.plugins</code> for the code and <code>klotse.plugin_manifests</code> for the JSON, then install it into the same environment as Klotse, for example <code>pipx inject klotse my-klotse-plugin</code>.</li>
       <li><strong>Bundled.</strong> Plugins the project ships itself, such as AWS, Google Cloud, Azure and Oracle Cloud, in <code>src/klotse_plugins/</code>.</li>
     </ol>
-    <pre><code>[project.entry-points."klotse.plugins"]
+    <pre tabindex="0"><code>[project.entry-points."klotse.plugins"]
 node-zone = "my_klotse_plugin:plugin"
 
 [project.entry-points."klotse.plugin_manifests"]
@@ -169,7 +178,7 @@ my_klotse_plugin = ["klotse_manifest.json"]</code></pre>
     <h3>Cluster sources (API 11)</h3>
     <p>A plugin that lists the clusters of an account declares a cluster source, and <em>File &gt; Add clusters from the cloud…</em> offers it. The plugin lists clusters and writes one cluster's credentials into a private temporary file. Klotse merges that entry into its own kubeconfig file. The plugin never edits the user's main kubeconfig.</p>
     <h3>Variables for commands and terminals (API 12)</h3>
-    <pre><code>def process_environment(self, context, settings):
+    <pre tabindex="0"><code>def process_environment(self, context, settings):
     return {"MY_CLOUD_PROFILE": settings["profile"], **parse_environment(settings["extra_environment"])}</code></pre>
     <p>Klotse calls this on the GUI thread each time a kubectl, helm or terminal process starts for the cluster. It must be fast, and must not use the network or read files. Names must match <code>[A-Za-z_][A-Za-z0-9_]*</code>, and values must be one line. Values are never logged or written to the change log.</p>
   </section>

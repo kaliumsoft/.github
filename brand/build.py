@@ -22,6 +22,16 @@ MARK = "M8 4h13v56H8z M21 38C22 22 43 23 47 2c13 19 5 33-11 36l22 22H41z"
 # Potassium emission lines: wavelength in nm, drawn width in nm. The wide ones are the strong ones.
 LINES = [(404.4, 5), (509, 1), (534, 1.5), (580.2, 2), (693, 1.5), (766.5, 2.6), (769.9, 5)]
 
+# The preview card of each project website, shown where its link is shared.
+PROJECTS = {
+    "dvbbridge": ("DVB Bridge", "Broadcast TV, on your network"),
+    "gofileserver": ("goFileServer", "Self-hosted file server"),
+    "gofileserverclient": ("goFileServer Sync", "Your goFileServer folders, on your computer"),
+    "klotse": ("Klotse", "Manage Kubernetes clusters from your desktop"),
+    "kyroterm": ("KyroTerm", "All your servers in one window"),
+    "tagalong": ("Tagalong", "GPS, clock sync and photos for the Nikon D780"),
+}
+
 
 def chrome():
     found = os.environ.get("CHROME") or next(iter(sorted(glob.glob(
@@ -143,6 +153,9 @@ def main():
 
     line = "Software that runs on your own machines"
     banner(SITE / "og.png", 1200, 630, f'Kalium Software<div style="color:{LILAC};margin-top:.35em;font-size:.62em;line-height:1.15">{line}</div>', 74, 700, -110, -30)
+    for slug, (name, what) in PROJECTS.items():
+        banner(SITE / f"og-{slug}.png", 1200, 630, f'{name}<div style="color:{LILAC};margin-top:.35em;font-size:.5em;line-height:1.15">{what}</div>'
+               '<div style="margin-top:1.6em;font:400 .36em Hanken;letter-spacing:0">Kalium Software</div>', 92, 700, -110, -30)
     banner(HERE / "social/x-header-1500x500.png", 1500, 500, line, 66, 640, 40, -60)
     banner(HERE / "social/linkedin-cover-1128x191.png", 1128, 191, line, 36, 300, 60, -50)
     big.resize((800, 800), Image.LANCZOS).save(HERE / "social/avatar-800.png")

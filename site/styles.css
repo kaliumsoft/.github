@@ -1,11 +1,14 @@
 @font-face{font-family:Familjen;src:url(assets/FamiljenGrotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Hanken;src:url(assets/HankenGrotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Arial, scaled to the metrics of our fonts, so the text does not move when they arrive. */
+@font-face{font-family:"Familjen fallback";src:local("Arial Bold"),local("Liberation Sans Bold");size-adjust:91.5%;ascent-override:112%;descent-override:24.6%;line-gap-override:0%}
+@font-face{font-family:"Hanken fallback";src:local("Arial"),local("Liberation Sans");size-adjust:101.7%;ascent-override:98.4%;descent-override:29.8%;line-gap-override:0%}
 :root{
   color-scheme:dark;
   --ink:#17122B;--cobalt:#2233A6;--lilac:#C9A4F4;--mist:#EFE4FC;
   --ground:var(--ink);--field:#0E0A1D;--text:var(--mist);--soft:#B8AFD1;--accent:var(--lilac);--on-accent:var(--ink);
   --code:#2B2348;--tint:#2B2348;--rule:#453B66;--deep:#0E0A1D;--burner:#8F86AD;--burner-collar:#5D5578;
-  --gutter:max(5vw,20px);--display:Familjen,"Arial Narrow",Arial,sans-serif;
+  --gutter:max(5vw,20px);--display:Familjen,"Familjen fallback",Arial,sans-serif;
   --mono:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
 }
 [data-theme=light]{
@@ -15,7 +18,7 @@
 }
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ground);color:var(--text);font:17px/1.55 Hanken,Arial,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--ground);color:var(--text);font:17px/1.55 Hanken,"Hanken fallback",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0;padding:0}
 ul{list-style:none}
 h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
@@ -23,6 +26,7 @@ h1{font-size:clamp(2.5rem,5.2vw,4.5rem)}
 h2{font-size:clamp(2rem,3.8vw,3.25rem)}
 a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
+::selection{background:var(--accent);color:var(--on-accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
 .skip{position:absolute;left:var(--gutter);top:-60px;background:var(--text);color:var(--ground);padding:12px 16px;z-index:9}
 .skip:focus{top:8px}
@@ -30,13 +34,18 @@ a:hover{text-decoration-thickness:2px}
 
 header,.hero{background:var(--field)}
 header{display:flex;align-items:center;flex-wrap:wrap;gap:4px 28px;padding-block:16px}
+header>a{display:flex;align-items:center;min-height:44px}
 header img{display:block;height:36px;width:auto}
+/* The logo files leave space left of the K. Pull it back to the text edge. */
+header img[src*="/logo"],footer img{margin-left:-4px}
 [data-theme=light] header img[src$="logo-lilac.svg"]{content:url(assets/logo.svg)}
 header nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-left:auto}
 header nav :is(a,button){display:flex;align-items:center;min-height:44px;color:var(--text);text-decoration:none}
 header nav :is(a,button):hover{text-decoration:underline}
 header nav button{padding:0;border:0;background:none;font:inherit;cursor:pointer}
-header nav button[hidden],[data-theme=light] .to-light,:root:not([data-theme=light]) .to-dark{display:none}
+/* Hidden until prefs.js runs. It keeps its space, so the links do not jump. */
+header nav button[hidden]{visibility:hidden}
+[data-theme=light] .to-light,:root:not([data-theme=light]) .to-dark{display:none}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(24px,4vw,64px)}
 .hero>div>p{font-size:1.2rem;max-width:34em;margin-top:24px}
@@ -55,7 +64,7 @@ figcaption label{display:block;color:var(--text);font-weight:600}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);cursor:pointer}
 
 .software{padding-block:clamp(56px,8vw,112px)}
-.software>p{max-width:38em;margin:16px 0 40px;font-size:1.1rem;color:var(--soft)}
+.software>p{max-width:34em;margin:16px 0 40px;font-size:1.1rem;color:var(--soft)}
 .software li{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(0,1.1fr);gap:16px clamp(24px,4vw,64px);padding-block:32px;border-top:2px solid var(--text)}
 .software h3{font-size:clamp(1.9rem,3vw,2.6rem)}
 .software h3+p{margin-top:8px;color:var(--soft)}
@@ -69,11 +78,45 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);cur
 .contact p a{color:#fff;font-weight:600}
 .trackers{display:flex;flex-wrap:wrap;gap:8px clamp(24px,4vw,56px);margin-top:32px}
 .trackers a{display:inline-flex;align-items:center;min-height:44px;font:600 clamp(1.5rem,2.6vw,2.2rem)/1.15 var(--display);letter-spacing:-.02em;color:var(--lilac)}
+.about{padding-block:clamp(56px,8vw,112px)}
+.about h3{font-size:1.4rem;line-height:1.15}
+.about p{max-width:34em;margin-top:12px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px clamp(24px,4vw,64px);margin-top:28px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-top:40px}
+.swatches li{font-size:.94rem;line-height:1.45;color:var(--soft)}
+.swatches span{display:block;height:72px;margin-bottom:12px;border:1px solid var(--rule);border-radius:4px}
+.swatches strong{display:block;font-weight:600;color:var(--text)}
+
+.contact ::selection,footer ::selection{background:var(--lilac);color:var(--ink)}
 .contact :focus-visible,footer :focus-visible{outline-color:#fff}
 
 article{padding-block:clamp(40px,6vw,80px)}
 article h2{font-size:1.6rem;margin-top:40px}
-article p{max-width:38em;margin-top:12px}
+article p{max-width:34em;margin-top:12px}
+
+/* Copy buttons, made by prefs.js. A block gets its own column for the button, which never covers the text. */
+.code{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start;margin:20px 0;background:var(--tint);border-radius:4px}
+.code>pre{margin:0}
+.software .code{margin:0;background:var(--code)}
+.copy{display:grid;place-items:center;width:44px;height:44px;margin-top:4px;padding:0;border:0;border-radius:4px;background:none;color:inherit;cursor:pointer}
+.copy:hover{color:var(--accent)}
+/* Inside a sentence the button sits over the padding of the command, so it never wraps to a line of its own. */
+code[data-copy]:has(.copy){padding-right:28px}
+code .copy{display:inline-grid;position:absolute;width:24px;height:24px;margin:1px 0 0 3px}
+.copy svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+code .copy svg{width:16px;height:16px}
+.copy.done path:first-child,.copy:not(.done) path:last-child{display:none}
+.code .copy-status:not(:empty){grid-column:1/-1;padding:0 16px 12px;font-size:.9rem}
+/* The tick shows success, so the word is for screen readers only. */
+.copy-status.done{position:absolute;width:1px;height:1px;padding:0!important;overflow:hidden;clip-path:inset(50%)}
+
+/* Top and bottom links, made by prefs.js. They sit in the page margin where it is wide enough. */
+.jump{position:fixed;z-index:8;top:calc(50% - 46px);right:clamp(4px,calc((var(--gutter) - 44px)/2),24px);display:grid;gap:4px}
+.jump a{display:grid;place-items:center;width:44px;height:44px;background:var(--tint);color:var(--text);border:1px solid var(--rule);border-radius:4px}
+.jump a:hover{background:var(--text);color:var(--ground)}
+.jump a[hidden]{visibility:hidden}
+.button:active,.jump a:active{transform:translateY(1px)}
+.jump svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 footer{background:var(--deep);color:#fff}
 .spectrum{display:block;width:100%;height:56px;fill:var(--lilac)}
@@ -88,8 +131,17 @@ footer :is(img,.home)+a{margin-left:auto}
   .software li{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){
-  header nav{margin-left:0;gap:0 20px}
+  /* The links would cover the buttons of the first screen here, so they wait until the header is gone. */
+  .jump:has(:first-child[hidden]){display:none}
+  /* The theme button sits beside the name, which leaves the rows below to the links. */
+  header{position:relative}
+  header img[src*="/logo"]{height:clamp(26px,8vw,30px)}
+  header nav{flex-basis:100%;margin-left:0;gap:0 15px}
+  header nav button{position:absolute;top:16px;right:var(--gutter)}
+  .button{padding:0 18px}
   figcaption{grid-template-columns:minmax(0,1fr)}
+  footer .wrap>:is(img,.home){flex-basis:100%}
+  footer img{width:auto;object-fit:contain;object-position:left}
   footer :is(img,.home)+a{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fire{animation:none}}

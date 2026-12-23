@@ -22,7 +22,9 @@ Each push to `main` that changes `site/` publishes it to GitHub Pages at https:/
 | KyroTerm | [kaliumsoft.dev/kyroterm/](https://kaliumsoft.dev/kyroterm/) | [`site/kyroterm/`](site/kyroterm/) |
 | Tagalong | [kaliumsoft.dev/tagalong/](https://kaliumsoft.dev/tagalong/) | [`site/tagalong/`](site/tagalong/) |
 
-All project pages share `site/styles.css` (colours, type, header, footer), `site/project.css` (hero, sections, cards, steps, code) and `site/prefs.js` (theme button). Keep only page-specific rules, such as drawn app windows, with a page.
+All project pages share `site/styles.css` (colours, type, header, footer), `site/project.css` (hero, sections, cards, steps, code) and `site/prefs.js` (theme button, links to the top and bottom, copy buttons, current section in long guides). Add `data-copy` to an inline `<code>` command to give it a copy button. Pages with screenshots also load `site/zoom.js`, which enlarges them. Keep only page-specific rules, such as drawn app windows, with a page.
+
+Each project page has a preview card, `site/assets/og-<folder>.png`, for shared links. Its text is in `PROJECTS` in `brand/build.py`. GitHub Pages serves `site/404.html` for missing addresses.
 
 Edit the project websites here. The **Website** workflow publishes them together.
 

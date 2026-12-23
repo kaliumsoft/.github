@@ -9,8 +9,13 @@
 <meta property="og:title" content="DVB Bridge">
 <meta property="og:description" content="Turn a USB DVB-T/T2 tuner on Linux into a network tuner for Plex, IPTV players and browsers.">
 <meta property="og:url" content="https://kaliumsoft.dev/dvbbridge/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kaliumsoft.dev/assets/og-dvbbridge.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0A1D">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../project.css">
 <script src="../prefs.js"></script>
@@ -20,9 +25,10 @@
 <header class="wrap">
   <a class="brand" href="./">DVB Bridge</a>
   <nav aria-label="Main">
-    <a href="#start">Get started</a>
+    <a href="#start">Install</a>
     <a href="https://github.com/mbartsch/dvbbridge#readme">Documentation</a>
     <a href="https://github.com/mbartsch/dvbbridge">GitHub</a>
+    <a href="../#software">All projects</a>
     <button id="theme" type="button" hidden><span class="to-light">Light mode</span><span class="to-dark">Dark mode</span></button>
   </nav>
 </header>
@@ -33,14 +39,15 @@
     <h1>Broadcast TV, on your network</h1>
     <p>DVB Bridge turns a USB DVB-T/T2 tuner on Linux into an HDHomeRun-compatible network tuner. Watch and record from Plex, an IPTV player or a browser.</p>
     <div class="actions">
-      <a class="button" href="#start">Build and run</a>
+      <a class="button" href="#start">Install</a>
       <a class="button" href="https://github.com/mbartsch/dvbbridge">View the source</a>
     </div>
+    <p>Tested on a Raspberry Pi 1 and with a Hauppauge WinTV-dualHD tuner.</p>
   </div>
   <ol class="steps">
-    <li><h3>Antenna and USB tuner</h3>DVB-T and DVB-T2, built for the Hauppauge WinTV-dualHD</li>
-    <li><h3>DVB Bridge</h3>One static Go binary, on x86-64 or a Raspberry Pi</li>
-    <li><h3>Your players</h3>Plex, VLC, Kodi, TiviMate or the built-in web player</li>
+    <li><strong>Antenna and USB tuner</strong>DVB-T and DVB-T2, built for the Hauppauge WinTV-dualHD</li>
+    <li><strong>DVB Bridge</strong>One static Go binary, on x86-64 or a Raspberry Pi</li>
+    <li><strong>Your players</strong>Plex, VLC, Kodi, TiviMate or the built-in web player</li>
   </ol>
 </div>
 
@@ -55,18 +62,42 @@
       <div class="card"><h3>Plays in a browser</h3><p>With ffmpeg installed, it can convert streams your browser cannot decode to H.264 and AAC.</p></div>
     </div>
   </section>
+
+  <section>
+    <h2>The web interface</h2>
+    <p>Scan, choose channels and watch the tuners from a browser. The pictures use data from a real antenna.</p>
+    <div class="cols">
+      <figure>
+        <a class="zoom shot-dark" href="screenshots/channels-dark.png" title="Click to enlarge"><img src="screenshots/channels-dark.png" alt="The channel list: a Scan button, 73 channels sent to Plex, and rows with a logo, a number, a multiplex and a Play button" width="2160" height="1368" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/channels-light.png" title="Click to enlarge"><img src="screenshots/channels-light.png" alt="The channel list: a Scan button, 73 channels sent to Plex, and rows with a logo, a number, a multiplex and a Play button" width="2160" height="1368" loading="lazy"></a>
+        <figcaption>The channel list after a scan. Tick the channels that Plex should get, or play one in the browser.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom shot-dark" href="screenshots/tuners-dark.png" title="Click to enlarge"><img src="screenshots/tuners-dark.png" alt="The tuner table: the first tuner plays DVB-T 666 MHz for one viewer with its signal readings, and the second is idle" width="2160" height="1368" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/tuners-light.png" title="Click to enlarge"><img src="screenshots/tuners-light.png" alt="The tuner table: the first tuner plays DVB-T 666 MHz for one viewer with its signal readings, and the second is idle" width="2160" height="1368" loading="lazy"></a>
+        <figcaption>Two tuners. One serves a live viewer and shows its signal readings. The other is free.</figcaption>
+      </figure>
+    </div>
+  </section>
 </div>
 
   <section class="band wrap" id="start">
-    <h2>Get started</h2>
-    <p>You need a Linux host with a working DVB-T/T2 tuner, Go 1.24 or later, Make, curl, tar and Python 3.</p>
+    <h2>Install</h2>
+    <p>You need a Linux host with a working DVB-T/T2 tuner. This installs DVB Bridge as a systemd service and starts it:</p>
+<pre tabindex="0"><code>mkdir dvbbridge &amp;&amp; cd dvbbridge
+curl -LO https://github.com/mbartsch/dvbbridge/releases/latest/download/dvbbridge-linux-amd64.tar.gz
+tar xzf dvbbridge-linux-amd64.tar.gz
+sudo ./install.sh</code></pre>
+    <p>On a 32-bit Raspberry Pi, use <code>dvbbridge-linux-armv6.tar.gz</code> instead.</p>
+    <p>Open <code>http://HOST:5004</code> in a browser, with your own host’s address, and select <strong>Scan</strong>. Then add <code>HOST:5004</code> to Plex as a DVR tuner, with <code>http://HOST:5004/xmltv.xml</code> as the guide.</p>
+    <p>Streams and Plex endpoints have no authentication, so run DVB Bridge on a trusted network.</p>
+    <p>The <a href="https://github.com/mbartsch/dvbbridge#readme">README</a> covers configuration, Raspberry Pi builds and troubleshooting.</p>
+    <h2 id="build">Build from source</h2>
+    <p>You need Go 1.24 or later, Make, curl, tar and Python 3.</p>
 <pre tabindex="0"><code>git clone https://github.com/mbartsch/dvbbridge.git
 cd dvbbridge
 make build
 ./dvbbridge -base-url http://192.168.1.10:5004</code></pre>
-    <p>Use your own host's address. Open it in a browser and select <strong>Scan</strong>. Then add <code>HOST:5004</code> to Plex as a DVR tuner, with <code>http://HOST:5004/xmltv.xml</code> as the guide.</p>
-    <p>Streams and Plex endpoints have no authentication, so run DVB Bridge on a trusted network.</p>
-    <p>The <a href="https://github.com/mbartsch/dvbbridge#readme">README</a> covers the systemd service, Raspberry Pi builds, configuration and troubleshooting.</p>
   </section>
 </main>
 
@@ -74,10 +105,11 @@ make build
   <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
   <div class="wrap">
     <div class="legal">
-      <p>Licensed under the <a href="https://github.com/mbartsch/dvbbridge/blob/master/LICENSE">GNU AGPL v3.0</a>. Not affiliated with Plex or HDHomeRun.</p>
+      <p>Licensed under the <a href="https://github.com/mbartsch/dvbbridge/blob/master/LICENSE">GNU AGPL v3.0</a>. Not affiliated with Plex or HDHomeRun. Channel names and logos belong to their broadcasters.</p>
     </div>
     <a class="home" href="../"><img src="../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacy.html">Privacy</a><a href="https://github.com/mbartsch/dvbbridge/issues">Report a problem</a>
   </div>
 </footer>
+<script src="../zoom.js"></script>
 </body>
 </html>

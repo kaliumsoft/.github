@@ -3,48 +3,59 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Klotse User Guide</title>
+<title>Klotse: a Kubernetes desktop manager</title>
 <link rel="canonical" href="https://kaliumsoft.dev/klotse/">
-<meta name="description" content="User guide for Klotse, a Kubernetes desktop manager for Windows, macOS and Linux.">
+<meta name="description" content="Klotse is a free Kubernetes desktop manager for Windows, macOS and Linux. Install it and read the illustrated user guide.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Klotse">
+<meta property="og:description" content="A Kubernetes desktop manager for Windows, macOS and Linux.">
+<meta property="og:url" content="https://kaliumsoft.dev/klotse/">
+<meta property="og:image" content="https://kaliumsoft.dev/assets/og-klotse.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E0A1D">
 <link rel="icon" href="assets/klotse.png" type="image/png">
+<link rel="preload" href="../assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css">
 <link rel="stylesheet" href="../project.css">
 <script src="../prefs.js"></script>
 </head>
 <body>
 
-<a class="skip" href="#top">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
   <a class="brand" href="index.html"><img src="assets/klotse.png" alt="" width="128" height="128">Klotse</a>
   <nav aria-label="Main">
     <a href="index.html" aria-current="page">User guide</a>
     <a href="developers.html">For developers</a>
     <a href="https://github.com/kaliumsoft/klotse">GitHub</a>
+    <a href="../#software">All projects</a>
     <button id="theme" type="button" hidden><span class="to-light">Light mode</span><span class="to-dark">Dark mode</span></button>
   </nav>
 </header>
 
-<main id="top">
+<main id="main">
   <div class="hero wrap">
     <div>
       <h1>Manage Kubernetes clusters from your desktop</h1>
       <p>Klotse runs on Windows, macOS and Linux. It uses the kubeconfig you already have and shows each cluster you open in its own tab. It needs no server component.</p>
       <p>This guide walks through the main windows, with pictures. The data in the screenshots is invented.</p>
       <div class="actions">
+        <a class="button" href="#install">Install Klotse</a>
         <a class="button" href="#start">Start the tour</a>
-        <a class="button" href="#help">Troubleshooting</a>
       </div>
     </div>
     <figure>
-      <input type="checkbox" id="z-1" class="zt" hidden><label class="zoom" for="z-1" title="Click to enlarge" aria-label="Enlarge: The Klotse main window: a cluster list on the left, the cluster overview in the middle and the details pane on the right."><img class="shot shot-dark" src="screenshots/main-window.png" alt="The Klotse main window: a cluster list on the left, the cluster overview in the middle and the details pane on the right." width="1280" height="800"><img class="shot shot-light" src="screenshots/daylight/main-window.png" alt="" width="1280" height="800" aria-hidden="true"></label><label class="lightbox" for="z-1"><img class="shot shot-dark" src="screenshots/main-window.png" alt="The Klotse main window: a cluster list on the left, the cluster overview in the middle and the details pane on the right."><img class="shot shot-light" src="screenshots/daylight/main-window.png" alt="" aria-hidden="true"></label>
-      <figcaption>The main window. Clusters are on the left, the open cluster is in the tabs, and the Details pane is on the right.</figcaption>
+      <a class="zoom shot-dark" href="screenshots/main-window.png" title="Click to enlarge"><img src="screenshots/main-window.png" alt="The Klotse main window: the cluster list on the left, and the overview of the open cluster beside it." width="1280" height="800" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/daylight/main-window.png" title="Click to enlarge"><img src="screenshots/daylight/main-window.png" alt="The Klotse main window: the cluster list on the left, and the overview of the open cluster beside it." width="1280" height="800" loading="lazy"></a>
+      <figcaption>The main window. Clusters are on the left, and each open cluster has a tab.</figcaption>
     </figure>
   </div>
 
 <div class="page wrap">
 <aside class="side">
   <nav aria-label="Guide sections">
+  <a href="#install">Install</a>
   <a href="#start">Start and connect</a>
   <a href="#clusters">Clusters and the navigator</a>
   <a href="#views">Views, tables and filters</a>
@@ -63,8 +74,19 @@
 <div>
 
 
+  <section id="install">
+    <h2>Install</h2>
+    <p>Klotse is an early release. It needs a kubeconfig with at least one context. Install <a href="https://kubernetes.io/docs/tasks/tools/">kubectl</a> separately.</p>
+    <div class="cards">
+      <div class="card"><h3>Windows</h3><p>Get the installer or the portable <code>.zip</code> from the <a href="https://github.com/kaliumsoft/klotse/releases/latest">latest release</a>. The packages are not signed, so Windows warns you on first start. Choose <em>More info</em>, then <em>Run anyway</em>.</p></div>
+      <div class="card"><h3>macOS</h3><p>Get the <code>.dmg</code> for Apple Silicon or Intel from the <a href="https://github.com/kaliumsoft/klotse/releases/latest">latest release</a> and move Klotse to Applications. Right-click it and choose <em>Open</em> the first time. The Intel build has not been run on an Intel Mac.</p></div>
+      <div class="card"><h3>Linux</h3><p>Run <code data-copy>pipx install klotse</code> with Python 3.10 or later. Then <code data-copy>klotse --install-desktop-entry</code> adds it to the application menu. There is no native package yet.</p></div>
+    </div>
+    <div class="note"><strong>If macOS says Klotse is damaged</strong>Apple has not notarised the app. Once it is in Applications, clear the download flag: <code data-copy>xattr -dr com.apple.quarantine /Applications/Klotse.app</code></div>
+  </section>
+
   <section id="start">
-    <h2>1. Start and connect</h2>
+    <h2>Start and connect</h2>
     <p>Nothing connects when Klotse starts. You choose which clusters to open.</p>
     <div class="split">
       <ol class="steps">
@@ -81,7 +103,7 @@
   </section>
 
   <section id="clusters">
-    <h2>2. Clusters and the navigator</h2>
+    <h2>Clusters and the navigator</h2>
     <p>The cluster list on the left keeps connected clusters at the top. Use it to find, group and rename clusters.</p>
     <div class="cards">
       <div class="card"><h3>Switch fast</h3><p>The drop-down above the list switches between open clusters. It shows each cluster's alias.</p></div>
@@ -93,11 +115,12 @@
   </section>
 
   <section id="views">
-    <h2>3. Views, tables and filters</h2>
+    <h2>Views, tables and filters</h2>
     <p>Every kind of object has a view: pods, deployments, nodes, services, secrets, events and more.</p>
     <div class="split flip">
       <figure>
-        <input type="checkbox" id="z-2" class="zt" hidden><label class="zoom" for="z-2" title="Click to enlarge" aria-label="Enlarge: Pod table filtered with an expression."><img class="shot shot-dark" src="screenshots/08-pods-filter-expression.png" alt="Pod table filtered with an expression." width="1180" height="280" loading="lazy"><img class="shot shot-light" src="screenshots/daylight/08-pods-filter-expression.png" alt="" width="1180" height="280" loading="lazy" aria-hidden="true"></label><label class="lightbox" for="z-2"><img class="shot shot-dark" src="screenshots/08-pods-filter-expression.png" alt="Pod table filtered with an expression."><img class="shot shot-light" src="screenshots/daylight/08-pods-filter-expression.png" alt="" aria-hidden="true"></label>
+        <a class="zoom shot-dark" href="screenshots/08-pods-filter-expression.png" title="Click to enlarge"><img src="screenshots/08-pods-filter-expression.png" alt="Pod table filtered with an expression." width="1180" height="280" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/daylight/08-pods-filter-expression.png" title="Click to enlarge"><img src="screenshots/daylight/08-pods-filter-expression.png" alt="Pod table filtered with an expression." width="1180" height="280" loading="lazy"></a>
         <figcaption>A filter expression such as <code>Restarts &gt; 3 and kind = pod*</code>. A bad expression filters nothing and says why.</figcaption>
       </figure>
       <ul class="clean">
@@ -112,11 +135,12 @@
   </section>
 
   <section id="details">
-    <h2>4. The Details pane</h2>
+    <h2>The Details pane</h2>
     <p>Select an object and its details open on the right. You can switch between four views, and every kind has the YAML view, even kinds with no summary.</p>
     <div class="split">
       <figure>
-        <input type="checkbox" id="z-3" class="zt" hidden><label class="zoom" for="z-3" title="Click to enlarge" aria-label="Enlarge: Details pane showing a Deployment as YAML."><img class="shot shot-dark" src="screenshots/details-yaml.png" alt="Details pane showing a Deployment as YAML." width="620" height="560" loading="lazy"><img class="shot shot-light" src="screenshots/daylight/details-yaml.png" alt="" width="620" height="560" loading="lazy" aria-hidden="true"></label><label class="lightbox" for="z-3"><img class="shot shot-dark" src="screenshots/details-yaml.png" alt="Details pane showing a Deployment as YAML."><img class="shot shot-light" src="screenshots/daylight/details-yaml.png" alt="" aria-hidden="true"></label>
+        <a class="zoom shot-dark" href="screenshots/details-yaml.png" title="Click to enlarge"><img src="screenshots/details-yaml.png" alt="Details pane showing a Deployment as YAML." width="620" height="560" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/daylight/details-yaml.png" title="Click to enlarge"><img src="screenshots/daylight/details-yaml.png" alt="Details pane showing a Deployment as YAML." width="620" height="560" loading="lazy"></a>
         <figcaption>The YAML view of a Deployment. Search it, copy it or wrap its lines.</figcaption>
       </figure>
       <div>
@@ -132,7 +156,7 @@
   </section>
 
   <section id="changes">
-    <h2>5. Changing things safely</h2>
+    <h2>Changing things safely</h2>
     <p>Klotse asks before it changes anything, and it checks each change with the cluster first.</p>
     <div class="cards">
       <div class="card"><h3>Review before saving</h3><p>Edit as a form or as YAML. <em>Review changes</em> shows the diff, after a server dry run.</p></div>
@@ -145,7 +169,7 @@
   </section>
 
   <section id="pods">
-    <h2>6. Pods, logs and terminals</h2>
+    <h2>Pods, logs and terminals</h2>
     <ul class="clean">
       <li><strong>Logs</strong> for a container, with wrap, timestamps and the previous instance.</li>
       <li><strong>Logs of all pods…</strong> follows every pod of a workload in one tab (up to 40 streams).</li>
@@ -156,11 +180,12 @@
   </section>
 
   <section id="usage">
-    <h2>7. Usage history and metrics</h2>
+    <h2>Usage history and metrics</h2>
     <p>See CPU and memory for a pod, node or workload, and ask Prometheus or VictoriaMetrics questions, without opening a graph tool.</p>
     <div class="split">
       <figure>
-        <input type="checkbox" id="z-4" class="zt" hidden><label class="zoom" for="z-4" title="Click to enlarge" aria-label="Enlarge: Usage history chart of CPU and memory with request and limit lines."><img class="shot shot-dark" src="screenshots/09-usage-history.png" alt="Usage history chart of CPU and memory with request and limit lines." width="1000" height="660" loading="lazy"><img class="shot shot-light" src="screenshots/daylight/09-usage-history.png" alt="" width="1000" height="660" loading="lazy" aria-hidden="true"></label><label class="lightbox" for="z-4"><img class="shot shot-dark" src="screenshots/09-usage-history.png" alt="Usage history chart of CPU and memory with request and limit lines."><img class="shot shot-light" src="screenshots/daylight/09-usage-history.png" alt="" aria-hidden="true"></label>
+        <a class="zoom shot-dark" href="screenshots/09-usage-history.png" title="Click to enlarge"><img src="screenshots/09-usage-history.png" alt="Usage history chart of CPU and memory with request and limit lines." width="1000" height="660" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/daylight/09-usage-history.png" title="Click to enlarge"><img src="screenshots/daylight/09-usage-history.png" alt="Usage history chart of CPU and memory with request and limit lines." width="1000" height="660" loading="lazy"></a>
         <figcaption>Usage history. With only metrics-server, the chart starts when the window opens and is not kept after you close it.</figcaption>
       </figure>
       <div>
@@ -179,18 +204,20 @@
       </div>
     </div>
     <figure class="narrow">
-      <input type="checkbox" id="z-5" class="zt" hidden><label class="zoom" for="z-5" title="Click to enlarge" aria-label="Enlarge: Metrics query window: presets, a results table with time, latest value and series, and a graph."><img class="shot shot-dark" src="screenshots/metrics-query.png" alt="Metrics query window: presets, a results table with time, latest value and series, and a graph." width="900" height="760" loading="lazy"><img class="shot shot-light" src="screenshots/daylight/metrics-query.png" alt="" width="900" height="760" loading="lazy" aria-hidden="true"></label><label class="lightbox" for="z-5"><img class="shot shot-dark" src="screenshots/metrics-query.png" alt="Metrics query window: presets, a results table with time, latest value and series, and a graph."><img class="shot shot-light" src="screenshots/daylight/metrics-query.png" alt="" aria-hidden="true"></label>
+      <a class="zoom shot-dark" href="screenshots/metrics-query.png" title="Click to enlarge"><img src="screenshots/metrics-query.png" alt="Metrics query window: presets, a results table with time, latest value and series, and a graph." width="900" height="760" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/daylight/metrics-query.png" title="Click to enlarge"><img src="screenshots/daylight/metrics-query.png" alt="Metrics query window: presets, a results table with time, latest value and series, and a graph." width="900" height="760" loading="lazy"></a>
       <figcaption>The Metrics query window. Each run adds rows; the graph draws the query over the range you choose.</figcaption>
     </figure>
     <div class="note"><strong>metrics-server is limited</strong>It gives current CPU and memory for pods and nodes. It cannot run queries, and it has no network or replica data. Those come from Prometheus or VictoriaMetrics.</div>
   </section>
 
   <section id="forwards">
-    <h2>8. Port forwards</h2>
+    <h2>Port forwards</h2>
     <p>Port forwards open a pod or service on this computer. They listen on 127.0.0.1 only.</p>
     <div class="split flip">
       <figure>
-        <input type="checkbox" id="z-6" class="zt" hidden><label class="zoom" for="z-6" title="Click to enlarge" aria-label="Enlarge: Port forwards list with a running service forward, a running pod forward and a stopped forward."><img class="shot shot-dark" src="screenshots/port-forwards.png" alt="Port forwards list with a running service forward, a running pod forward and a stopped forward." width="900" height="340" loading="lazy"><img class="shot shot-light" src="screenshots/daylight/port-forwards.png" alt="" width="900" height="340" loading="lazy" aria-hidden="true"></label><label class="lightbox" for="z-6"><img class="shot shot-dark" src="screenshots/port-forwards.png" alt="Port forwards list with a running service forward, a running pod forward and a stopped forward."><img class="shot shot-light" src="screenshots/daylight/port-forwards.png" alt="" aria-hidden="true"></label>
+        <a class="zoom shot-dark" href="screenshots/port-forwards.png" title="Click to enlarge"><img src="screenshots/port-forwards.png" alt="Port forwards list with a running service forward, a running pod forward and a stopped forward." width="900" height="340" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/daylight/port-forwards.png" title="Click to enlarge"><img src="screenshots/daylight/port-forwards.png" alt="Port forwards list with a running service forward, a running pod forward and a stopped forward." width="900" height="340" loading="lazy"></a>
         <figcaption>The Port forwards tab: state, address, and who started each forward.</figcaption>
       </figure>
       <ul class="clean">
@@ -203,11 +230,12 @@
   </section>
 
   <section id="insights">
-    <h2>9. Insights</h2>
+    <h2>Insights</h2>
     <p>These windows only read. They change nothing in the cluster.</p>
     <div class="split">
       <figure>
-        <input type="checkbox" id="z-7" class="zt" hidden><label class="zoom" for="z-7" title="Click to enlarge" aria-label="Enlarge: Health check window listing findings by severity."><img class="shot shot-dark" src="screenshots/10-health-check.png" alt="Health check window listing findings by severity." width="1380" height="460" loading="lazy"><img class="shot shot-light" src="screenshots/daylight/10-health-check.png" alt="" width="1380" height="460" loading="lazy" aria-hidden="true"></label><label class="lightbox" for="z-7"><img class="shot shot-dark" src="screenshots/10-health-check.png" alt="Health check window listing findings by severity."><img class="shot shot-light" src="screenshots/daylight/10-health-check.png" alt="" aria-hidden="true"></label>
+        <a class="zoom shot-dark" href="screenshots/10-health-check.png" title="Click to enlarge"><img src="screenshots/10-health-check.png" alt="Health check window listing findings by severity." width="1380" height="460" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/daylight/10-health-check.png" title="Click to enlarge"><img src="screenshots/daylight/10-health-check.png" alt="Health check window listing findings by severity." width="1380" height="460" loading="lazy"></a>
         <figcaption>Health check: crash loops, missing limits, <code>latest</code> tags and more. Each finding is advice, not a verdict.</figcaption>
       </figure>
       <div class="cards">
@@ -220,12 +248,11 @@
   </section>
 
   <section id="palette">
-    <h2>10. Command palette and shortcuts</h2>
+    <h2>Command palette and shortcuts</h2>
     <p>Press <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>Cmd</kbd>+<kbd>K</kbd> on a Mac) and type a few letters. The palette finds views, namespaces, clusters and every enabled menu action.</p>
     <figure class="narrow">
-      <input type="checkbox" id="z-palette" class="zt" hidden>
-      <label class="zoom" for="z-palette" title="Click to enlarge" aria-label="Enlarge: The command palette, with pod typed in the search box and the matching views listed."><img class="shot shot-dark" src="screenshots/command-palette.png" alt="The command palette with pod typed in the search box and the matching views listed." width="640" height="420" loading="lazy"><img class="shot shot-light" src="screenshots/daylight/command-palette.png" alt="" width="640" height="420" loading="lazy" aria-hidden="true"></label>
-      <label class="lightbox" for="z-palette"><img class="shot shot-dark" src="screenshots/command-palette.png" alt="The command palette with pod typed in the search box and the matching views listed."><img class="shot shot-light" src="screenshots/daylight/command-palette.png" alt="" aria-hidden="true"></label>
+      <a class="zoom shot-dark" href="screenshots/command-palette.png" title="Click to enlarge"><img src="screenshots/command-palette.png" alt="The command palette with pod typed in the search box and the matching views listed." width="640" height="420" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/daylight/command-palette.png" title="Click to enlarge"><img src="screenshots/daylight/command-palette.png" alt="The command palette with pod typed in the search box and the matching views listed." width="640" height="420" loading="lazy"></a>
       <figcaption>Type <code>pod</code> and the views that match it are listed. Enter opens the top one.</figcaption>
     </figure>
     <ul class="clean">
@@ -236,7 +263,7 @@
   </section>
 
   <section id="settings">
-    <h2>11. Preferences</h2>
+    <h2>Preferences</h2>
     <p>Open <em>Edit &gt; Preferences</em>. Settings are stored in your user settings folder, and <em>Open config folder</em> shows where.</p>
     <div class="cards">
       <div class="card"><h3>General</h3><p>Kubeconfig, usage-history SSL and certificate defaults, metrics-query autocomplete, and a timing log for slow loads.</p></div>
@@ -246,12 +273,13 @@
   </section>
 
   <section id="multicloud">
-    <h2>12. Multi-cloud</h2>
+    <h2>Multi-cloud</h2>
     <div class="note warn"><strong>Work in progress</strong>Multi-cloud arrived in version 0.5. Its cluster listing has not been tested against real AWS, Google Cloud, Oracle Cloud, Azure or Teleport accounts, and the details may still change.</div>
     <p>Klotse can list the clusters of a cloud account and add them to your kubeconfig. Cloud plugins add a few things for nodes: their cloud details, console links and sign-in. Every plugin is off until you turn it on in <em>Edit &gt; Preferences &gt; Plugins</em>.</p>
     <div class="split">
       <figure>
-        <input type="checkbox" id="z-8" class="zt" hidden><label class="zoom" for="z-8" title="Click to enlarge" aria-label="Enlarge: Add clusters from the cloud: a list of invented EKS cluster names with two ticked, and the Add selected clusters button."><img class="shot shot-dark" src="screenshots/cloud-clusters.png" alt="Add clusters from the cloud: a list of invented EKS cluster names with two ticked, and the Add selected clusters button." width="640" height="520" loading="lazy"><img class="shot shot-light" src="screenshots/daylight/cloud-clusters.png" alt="" width="640" height="520" loading="lazy" aria-hidden="true"></label><label class="lightbox" for="z-8"><img class="shot shot-dark" src="screenshots/cloud-clusters.png" alt="Add clusters from the cloud: a list of invented EKS cluster names with two ticked, and the Add selected clusters button."><img class="shot shot-light" src="screenshots/daylight/cloud-clusters.png" alt="" aria-hidden="true"></label>
+        <a class="zoom shot-dark" href="screenshots/cloud-clusters.png" title="Click to enlarge"><img src="screenshots/cloud-clusters.png" alt="Add clusters from the cloud: a list of invented EKS cluster names with two ticked, and the Add selected clusters button." width="640" height="520" loading="lazy"></a>
+        <a class="zoom shot-light" href="screenshots/daylight/cloud-clusters.png" title="Click to enlarge"><img src="screenshots/daylight/cloud-clusters.png" alt="Add clusters from the cloud: a list of invented EKS cluster names with two ticked, and the Add selected clusters button." width="640" height="520" loading="lazy"></a>
         <figcaption>File &gt; Add clusters from the cloud… lists the clusters of an enabled plugin. Tick the ones you want. The names here are invented.</figcaption>
       </figure>
       <div>
@@ -275,7 +303,7 @@
   </section>
 
   <section id="help">
-    <h2>13. Help and troubleshooting</h2>
+    <h2>Help and troubleshooting</h2>
     <details open>
       <summary>A cluster will not connect</summary>
       <p>Check that the kubeconfig context works in kubectl, and that the authentication helper it names is installed. The error says which step failed, and <em>Retry</em> tries again.</p>
@@ -312,6 +340,7 @@
   <a class="home" href="../"><img src="../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacy.html">Privacy</a><a href="https://github.com/kaliumsoft/klotse/issues">Report a problem</a>
   </div>
 </footer>
+<script src="../zoom.js"></script>
 
 </body>
 </html>
