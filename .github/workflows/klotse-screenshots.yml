@@ -1,0 +1,39 @@
+name: Klotse screenshots
+on:
+  pull_request:
+    paths:
+      - "site/klotse/**"
+      - ".github/workflows/klotse-screenshots.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Check guide screenshots and dimensions
+        working-directory: site/klotse
+        shell: python
+        run: |
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from struct import unpack
+
+          class Guide(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  src = attrs.get("src", "")
+                  if tag != "img" or not src.startswith("screenshots/"):
+                      return
+                  data = Path(src).read_bytes()
+                  if not data.startswith(b"\x89PNG\r\n\x1a\n"):
+                      raise ValueError(f"Invalid PNG {src}")
+                  size = unpack(">II", data[16:24])
+                  if "width" in attrs and size != (int(attrs["width"]), int(attrs["height"])):
+                      raise ValueError(f"Wrong dimensions for {src}, expected {size}")
+
+          Guide().feed(Path("index.html").read_text())
