@@ -1,6 +1,7 @@
 # Kalium Software: brand and website
 
 - `site/`: the static web root for kaliumsoft.dev. The company site is in English (`index.html`) and Spanish (`es/index.html`). Project sites live in the subfolders below. No build step is required.
+- `profile/README.md`: the public profile page of the organization on GitHub.
 - `brand/guidelines.html`: logo, colour, type and voice rules.
 - `brand/logo`, `brand/stationery`, `brand/social`: finished files.
 - `brand/build.py`: regenerates those files and the images and fonts in `site/assets`.
