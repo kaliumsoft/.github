@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>goFileServer Sync: desktop sync client for goFileServer</title>
-<meta name="description" content="Open-source Linux and Windows client that keeps local folders in sync with a goFileServer account, both ways. Conflicting edits are kept on both sides until you decide.">
+<meta name="description" content="Open-source client for Windows, macOS and Linux that keeps local folders in sync with a goFileServer account, both ways. Conflicting edits are kept on both sides until you decide.">
 <link rel="canonical" href="https://kaliumsoft.dev/gofileserverclient/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="goFileServer Sync">
-<meta property="og:description" content="Two-way folder sync for goFileServer, on Linux and Windows.">
+<meta property="og:description" content="Two-way folder sync for goFileServer, on Windows, macOS and Linux.">
 <meta property="og:url" content="https://kaliumsoft.dev/gofileserverclient/">
 <meta property="og:image" content="https://kaliumsoft.dev/assets/og-gofileserverclient.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -52,8 +52,9 @@
     <div class="actions">
       <a class="button" href="https://github.com/mbartsch/gofileserverClient/releases/latest/download/gofileserver-sync-linux-amd64.tar.gz">Download for Linux</a>
       <a class="button" href="https://github.com/mbartsch/gofileserverClient/releases/latest/download/gofileserver-sync-windows-amd64.zip">Download for Windows</a>
+      <a class="button" href="https://github.com/mbartsch/gofileserverClient/releases/latest/download/gofileserver-sync-macos-universal.tar.gz">Download for macOS</a>
     </div>
-    <p><small>Early release, 64-bit x86. Keep a backup of anything you sync.</small></p>
+    <p><small>Early release. Linux and Windows: 64-bit x86. Keep a backup of anything you sync.</small></p>
   </div>
   <figure>
     <div class="app">
@@ -85,6 +86,8 @@
 gofileserver-sync accounts
 gofileserver-sync add-mapping ACCOUNT_ID Documents/Projects ~/Projects
 gofileserver-sync sync --verbose --progress</code></pre>
+    <p>On macOS, the program is inside the app:</p>
+    <pre tabindex="0"><code>"/Applications/GoFileServer Sync.app/Contents/MacOS/GoFileServer Sync" sync</code></pre>
   </section>
 </div>
 
@@ -103,8 +106,17 @@ tar xzf gofileserver-sync-linux-amd64.tar.gz
         <p>Unzip and run <code>gofileserver-sync.exe</code>. It needs the <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Runtime</a>, which Windows 11 includes.</p>
         <p>The program is not code-signed, so Windows may warn you the first time.</p>
       </div>
+      <div>
+        <h3>macOS 13 and later</h3>
+        <p>Unpack the archive and move GoFileServer Sync to Applications. One app covers Apple Silicon and Intel, but it has not been run on an Intel Mac.</p>
+        <p>Apple has not notarised the app, so macOS blocks the first start. Choose <em>Done</em>, then <em>Open Anyway</em> in System Settings under Privacy &amp; Security. Allow local network access if your server is in your network.</p>
+      </div>
+      <div>
+        <h3>Connect your account</h3>
+        <p>Create an app password on your server, then add the account in Settings. Use HTTPS: plain HTTP sends your password and files unencrypted.</p>
+        <p>Checksums and changes are on the <a href="https://github.com/mbartsch/gofileserverClient/releases/latest">release page</a>.</p>
+      </div>
     </div>
-    <p>Create an app password on your server, then add the account in Settings. Use HTTPS: plain HTTP sends your password and files unencrypted. Checksums are on the <a href="https://github.com/mbartsch/gofileserverClient/releases/latest">release page</a>.</p>
   </section>
 
 </main>
