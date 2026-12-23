@@ -26,7 +26,7 @@
   <a class="brand" href="./">goFileServer</a>
   <nav aria-label="Main">
     <a href="#install">Install</a>
-    <a href="https://github.com/mbartsch/goFileServer">GitHub</a>
+    <a href="https://github.com/kaliumsoft/goFileServer">GitHub</a>
     <a href="../#software">All projects</a>
     <button id="theme" type="button" hidden><span class="to-light">Light mode</span><span class="to-dark">Dark mode</span></button>
   </nav>
@@ -39,12 +39,12 @@
     <p>Store, share and sync files on your own server. Access folders in a browser or sync them with a WebDAV client.</p>
     <div class="actions">
       <a class="button" href="#install">Install</a>
-      <a class="button" href="https://github.com/mbartsch/goFileServer">View the source</a>
+      <a class="button" href="https://github.com/kaliumsoft/goFileServer">View the source</a>
     </div>
   </div>
   <ol class="steps">
     <li><strong>Your storage</strong>Local disks or an S3-compatible bucket</li>
-    <li><strong>goFileServer</strong>One Docker image, with SQLite or PostgreSQL</li>
+    <li><strong>goFileServer</strong>A Docker image or one Linux program, with SQLite or PostgreSQL</li>
     <li><strong>Your devices</strong>A browser, the Nextcloud desktop client or <a href="../gofileserverclient/">goFileServer Sync</a></li>
   </ol>
 </div>
@@ -63,6 +63,7 @@
 
   <section class="band wrap" id="install">
     <h2>Install</h2>
+    <h3>With Docker</h3>
     <p>You need Docker on an x86-64 machine. Replace the password, then run:</p>
 <pre tabindex="0"><code>docker run -d --name ncclone -p 127.0.0.1:8080:8080 \
   -v ncclone-data:/data \
@@ -72,7 +73,20 @@
   ghcr.io/mbartsch/gofileserver:latest</code></pre>
     <p>Open <code>http://localhost:8080</code> and log in as <code>admin</code>. The program itself is called <code>ncclone</code>, and you see that name in the web interface.</p>
     <p>The <code>ncclone-data</code> volume holds the database, files, versions and trash. Keep it when you replace the container.</p>
-    <p>To reach the server from other machines, put a TLS reverse proxy in front of it. The <a href="https://github.com/mbartsch/goFileServer#docker">installation guide</a> covers the proxy, PostgreSQL and OpenID Connect.</p>
+    <h3>Without Docker</h3>
+    <p>Download the Linux archive for amd64 or arm64 from the <a href="https://github.com/kaliumsoft/goFileServer/releases/latest">latest release</a>. The arm64 build has not been tested on a device yet. Replace the password, then run:</p>
+<pre tabindex="0"><code>tar xzf ncclone_*_linux_amd64.tar.gz
+cd ncclone_*_linux_amd64
+cat &gt; config.yaml &lt;&lt;'EOF'
+listen: "127.0.0.1:8080"
+base_url: "http://localhost:8080"
+EOF
+NCCLONE_ADMIN_USER=admin \
+NCCLONE_ADMIN_PASSWORD='replace-with-a-long-random-password' \
+  ./ncclone -config config.yaml server start</code></pre>
+    <p>Open the same address. The database and files are in the <code>data</code> folder next to the program. The admin settings are only used on the first start.</p>
+    <h3>Access from other machines</h3>
+    <p>To reach the server from other machines, put a TLS reverse proxy in front of it. The <a href="https://github.com/kaliumsoft/goFileServer#docker">installation guide</a> covers the proxy, PostgreSQL and OpenID Connect.</p>
   </section>
 </main>
 
@@ -80,9 +94,9 @@
   <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
   <div class="wrap">
     <div class="legal">
-      <p>goFileServer is free software under the <a href="https://github.com/mbartsch/goFileServer/blob/master/LICENSE">AGPL-3.0</a>.</p>
+      <p>goFileServer is free software under the <a href="https://github.com/kaliumsoft/goFileServer/blob/master/LICENSE">AGPL-3.0</a>.</p>
     </div>
-    <a class="home" href="../"><img src="../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacy.html">Privacy</a><a href="https://github.com/mbartsch/goFileServer/issues">Report a problem</a>
+    <a class="home" href="../"><img src="../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacy.html">Privacy</a><a href="https://github.com/kaliumsoft/goFileServer/issues">Report a problem</a>
   </div>
 </footer>
 </body>
