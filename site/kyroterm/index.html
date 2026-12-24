@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KyroTerm — native SSH, Telnet, Serial and SFTP terminal</title>
+<title>KyroTerm | native SSH, Telnet, Serial and SFTP terminal</title>
 <link rel="canonical" href="https://kaliumsoft.dev/kyroterm/">
 <meta name="description" content="KyroTerm is a native desktop terminal workspace written in Go: SSH, Telnet, Serial, SFTP and local shells in tabs and split panes, with a host library and 17 color schemes.">
 <meta property="og:type" content="website">
@@ -49,28 +49,9 @@
     </div>
     <p>Runs on Windows, macOS and Linux. Written in Go.</p>
   </div>
-  <figure class="window" aria-label="KyroTerm window with two terminals side by side">
-    <div class="titlebar">
-      <div class="tab active"><span class="dot live"></span>build-server<span class="x" aria-hidden="true">×</span></div>
-      <div class="tab"><span class="dot live"></span>Local shell<span class="x" aria-hidden="true">×</span></div>
-      <div class="tab"><span class="dot"></span>router<span class="x" aria-hidden="true">×</span></div>
-      <span class="plus" aria-hidden="true">+</span>
-      <span class="spacer"></span>
-      <span class="winbtn" aria-hidden="true">—</span><span class="winbtn" aria-hidden="true">□</span><span class="winbtn" aria-hidden="true">×</span>
-    </div>
-    <div class="panes">
-          <pre class="term focused"><span class="c2">admin@build</span>:<span class="c4">~</span>$ uptime
- 14:02:11 up 41 days, load 0.42
-<span class="c2">admin@build</span>:<span class="c4">~</span>$ systemctl status nginx
-<span class="c2">●</span> nginx.service
-   Active: <span class="c2">active (running)</span>
-<span class="c2">admin@build</span>:<span class="c4">~</span>$ <span class="cursor"> </span></pre>
-          <pre class="term"><span class="c6">PS C:\dev\kyroterm&gt;</span> go test ./...
-<span class="c2">ok</span>   kyroterm   4.812s
-<span class="c6">PS C:\dev\kyroterm&gt;</span> git status -s
-<span class="c3">?? website/</span>
-<span class="c6">PS C:\dev\kyroterm&gt;</span></pre>
-    </div>
+  <figure>
+    <a class="zoom shot-dark" href="screenshots/terminals-dark.png" title="Click to enlarge"><img src="screenshots/terminals-dark.png" alt="Two terminals side by side: an SSH session on a build server and a local shell" width="2160" height="1320"></a>
+    <a class="zoom shot-light" href="screenshots/terminals-light.png" title="Click to enlarge"><img src="screenshots/terminals-light.png" alt="Two terminals side by side: an SSH session on a build server and a local shell" width="2160" height="1320"></a>
   </figure>
 </div>
 
@@ -79,14 +60,14 @@
     <h2>What it does</h2>
     <p>Sessions, files and saved hosts in one native window.</p>
     <div class="cards">
-      <div class="card"><h3>A real native window</h3><p>Built with MyGo in native UI mode. Its own title bar, tabs with a status dot for each session, and a menu bar with shortcuts. Double-click the empty tab bar for a new local shell. The About box has a Check for updates button, build details for bug reports, and the license.</p></div>
-      <div class="card"><h3>SSH, Telnet, Serial, SFTP</h3><p>SSH, port forwarding and SFTP run on the system OpenSSH client. SFTP stays connected while you browse, keeps many transfers in flight on slow links, and keeps file permissions. Start it from a session tab's menu. Serial ports and local shells use the operating system directly.</p></div>
-      <div class="card"><h3>Split panes</h3><p>Split side by side or top and bottom, then drag the divider. Undock a session into a window of its own and dock it back later.</p></div>
-      <div class="card"><h3>A library of saved hosts</h3><p>Hosts, keys, identities, port forwards, snippets, known hosts and session logs. Import OpenSSH config, PuTTY sessions or Termius data.</p></div>
-      <div class="card"><h3>Strict host keys</h3><p>An unknown or changed host key stops the connection. KyroTerm scans the keys and shows their fingerprints, and you choose whether to trust them.</p></div>
-      <div class="card"><h3>Post-quantum key exchange</h3><p>With OpenSSH 9.0 or later on both ends, SSH and SFTP sessions use a hybrid post-quantum key exchange by default. It protects traffic recorded today from being decrypted by a future quantum computer. Login and host keys still use classical signatures.</p></div>
-      <div class="card"><h3>Knows your servers</h3><p>Each host gets an icon for its system, read from the login banner. It recognizes Ubuntu, Debian, Proxmox, TrueNAS, OpenWrt, FreeBSD and 20 more. It runs no commands on the server.</p></div>
-      <div class="card"><h3>Secrets in your keychain</h3><p>Passwords live in the operating system's credential store: Windows Credential Manager, the macOS Keychain (cgo builds), or Secret Service through <code>secret-tool</code> on Linux.</p></div>
+      <details class="feature"><summary><h3>A real native window</h3></summary><p>Built with MyGo in native UI mode. Its own title bar, tabs with a status dot for each session, and a menu bar with shortcuts. Double-click the empty tab bar for a new local shell. The About box has a Check for updates button, build details for bug reports, and the license.</p></details>
+      <details class="feature"><summary><h3>SSH, Telnet, Serial, SFTP</h3></summary><p>SSH, port forwarding and SFTP run on the system OpenSSH client. SFTP stays connected while you browse, keeps many transfers in flight on slow links, and keeps file permissions. Start it from a session tab's menu. Serial ports and local shells use the operating system directly.</p></details>
+      <details class="feature"><summary><h3>Split panes</h3></summary><p>Split side by side or top and bottom, then drag the divider. Undock a session into a window of its own and dock it back later.</p></details>
+      <details class="feature"><summary><h3>A library of saved hosts</h3></summary><p>Hosts, keys, identities, port forwards, snippets, known hosts and session logs. Import OpenSSH config, PuTTY sessions or Termius data.</p></details>
+      <details class="feature"><summary><h3>Strict host keys</h3></summary><p>An unknown or changed host key stops the connection. KyroTerm scans the keys and shows their fingerprints, and you choose whether to trust them.</p></details>
+      <details class="feature"><summary><h3>Post-quantum key exchange</h3></summary><p>With OpenSSH 9.0 or later on both ends, SSH and SFTP sessions use a hybrid post-quantum key exchange by default. It protects traffic recorded today from being decrypted by a future quantum computer. Login and host keys still use classical signatures.</p></details>
+      <details class="feature"><summary><h3>Knows your servers</h3></summary><p>Each host gets an icon for its system, read from the login banner. It recognizes Ubuntu, Debian, Proxmox, TrueNAS, OpenWrt, FreeBSD and 20 more. It runs no commands on the server.</p></details>
+      <details class="feature"><summary><h3>Secrets in your keychain</h3></summary><p>Passwords live in the operating system's credential store: Windows Credential Manager, the macOS Keychain (cgo builds), or Secret Service through <code>secret-tool</code> on Linux.</p></details>
     </div>
   </section>
 

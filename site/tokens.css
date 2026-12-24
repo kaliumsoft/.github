@@ -1,0 +1,17 @@
+/* Hallmark · shape: Marquee Hero · genre: modern-minimal · theme: Cobalt (deal 1/3, seed 698247dc) · job: try · draw: 56f9d5
+ * hero: Stage · nav: links · footer: spectrum · imagery: product · signature: movable cobalt glass
+ * axes: light/grotesk-sans/cool · posture: restrained · v2.0.0 */
+/* Critique: three simultaneous reading columns obscured the project actions. Give commands their own row. */
+:root{
+  --paper:#f9f8ff;
+  --white:#fff;
+  --band-rule:#6673d0;
+  --scrim:rgb(23 18 43/.92);
+  --scan:rgb(0 0 0/.22);
+  --shade:rgb(0 0 0/.4);
+  --yellow:#ffae1f;--gold:#ffcb52;--cream:#fff0bf;
+  --violet:#e0c9fb;--ice:#f0e4fe;--glass-metal:#101a66;--glass-collar:#1a2788;
+  --space:clamp(72px,9vw,144px);
+  --column:clamp(32px,6vw,88px);
+  --body:Hanken,"Hanken fallback",Arial,sans-serif;
+}

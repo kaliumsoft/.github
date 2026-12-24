@@ -31,10 +31,10 @@ function apply([name, bg, fg, ansi]) {
   const c = ansi.split(" ");
   preview.style.setProperty("--t-bg", "#" + bg);
   preview.style.setProperty("--t-fg", "#" + fg);
-  preview.style.setProperty("--t-c2", "#" + c[2]);
-  preview.style.setProperty("--t-c3", "#" + c[3]);
+  preview.style.setProperty("--t-c2", name === "Default Light" ? "var(--preview-2)" : "#" + c[2]);
+  preview.style.setProperty("--t-c3", name === "Default Light" ? "var(--preview-3)" : "#" + c[3]);
   preview.style.setProperty("--t-c4", "#" + (c[4] === bg ? c[12] : c[4])); // CRT DOS: blue on blue
-  preview.style.setProperty("--t-c6", "#" + c[6]);
+  preview.style.setProperty("--t-c6", name === "Default Light" ? "var(--preview-6)" : "#" + c[6]);
   preview.classList.toggle("crt", name in crt);
   preview.style.setProperty("--crt", crt[name] ?? "");
   label.textContent = name;

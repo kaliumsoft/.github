@@ -39,8 +39,8 @@
 <main id="main">
 <section class="hero wrap">
   <div>
-    <h1>Software que funciona en tus propias máquinas</h1>
-    <p>Kalium Software es la afición de una sola persona: aplicaciones nativas de escritorio y servidores autoalojados, gratuitos y de código abierto.</p>
+    <h1>Software para tus propias máquinas</h1>
+    <p>Aplicaciones nativas y servidores de código abierto, gratuitos y bajo tu control.</p>
     <div class="actions"><a class="button" href="#software">Ver el software</a><a class="button" href="#contact">Enviar comentarios</a></div>
   </div>
   <figure>
@@ -60,10 +60,10 @@
           <path fill="none" stroke="var(--metal)" stroke-width="13" d="M200 616C130 600 120 650 0 620"/>
         </g>
       </defs>
-      <use href="#scene" style="--outer:#FFAE1F;--middle:#FFCB52;--inner:#FFF0BF;--metal:var(--burner);--collar:var(--burner-collar)"/>
+      <use href="#scene" class="sodium"/>
       <g clip-path="url(#lens)">
         <path fill="#2233A6" d="M0 0h600v660H0z"/>
-        <use href="#scene" style="--outer:#E0C9FB;--middle:#F0E4FE;--inner:#FFFFFF;--metal:#101A66;--collar:#1A2788"/>
+        <use href="#scene" class="potassium"/>
       </g>
       <g id="pane" transform="translate(282 60)">
         <rect width="260" height="380" rx="8" fill="#fff" fill-opacity="0"/>
@@ -71,7 +71,6 @@
       </g>
     </svg>
     <figcaption>
-      <span>Una traza de sodio tiñe la llama de amarillo. El vidrio de cobalto filtra ese amarillo y aparece el lila del potasio. Kalium es el nombre neolatino del potasio.</span>
       <span><label for="glass">Mueve el vidrio</label><input id="glass" type="range" min="0" max="340" value="282"></span>
     </figcaption>
   </figure>
@@ -83,31 +82,31 @@
   <ul>
     <li>
       <div><h3>Klotse</h3><p>Gestor de Kubernetes para escritorio</p></div>
-      <div><p>Explora clústeres, cargas de trabajo y recursos personalizados, lee logs, abre terminales y escala o drena desde una sola ventana. Usa tu kubeconfig y no necesita ningún componente en el servidor. Versión temprana.</p>
+      <div><p>Explora clústeres, cargas y recursos personalizados. Lee logs, abre terminales, escala y drena en una ventana. Usa tu kubeconfig sin instalar un servidor. Versión temprana.</p>
         <p class="links"><a href="../klotse/">Web de Klotse</a><a href="../klotse/#install">Instalar</a><a href="https://github.com/kaliumsoft/klotse">Código</a></p></div>
       <div><code>Restarts &gt; 3</code><small>Filtra una lista de recursos y deja lo que no para de fallar. Windows, macOS y Linux. Apache&nbsp;2.0.</small></div>
     </li>
     <li>
       <div><h3>KyroTerm</h3><p>Terminal para equipos remotos</p></div>
-      <div><p>Sesiones SSH, Telnet, serie y SFTP en pestañas y paneles divididos, con una biblioteca de equipos guardados. La interfaz es nativa, sin navegador incrustado.</p>
+      <div><p>Abre equipos guardados en pestañas o paneles divididos por SSH, Telnet, serie o SFTP. Interfaz nativa sin navegador integrado.</p>
         <p class="links"><a href="../kyroterm/">Web de KyroTerm</a><a href="../kyroterm/#get-started">Instalar</a><a href="https://github.com/kaliumsoft/KyroTerm">Código</a></p></div>
       <div><code>Ctrl+Shift+N</code><small>Conecta con un equipo (Cmd en macOS). Windows, macOS y Linux. AGPL&nbsp;3.0.</small></div>
     </li>
     <li>
       <div><h3>goFileServer</h3><p>Servidor de archivos autoalojado</p></div>
-      <div><p>Guarda, comparte y sincroniza archivos desde el navegador o el cliente de escritorio de Nextcloud. Recupera archivos borrados y versiones anteriores. Los archivos quedan en discos locales o en almacenamiento compatible con S3.</p>
+      <div><p>Guarda, comparte y sincroniza archivos con el navegador o Nextcloud de escritorio. Recupera archivos borrados y versiones anteriores en discos locales o almacenamiento compatible con S3.</p>
         <p class="links"><a href="../gofileserver/">Web de goFileServer</a><a href="../gofileserver/#install">Instalar</a><a href="https://github.com/kaliumsoft/goFileServer">Código</a><a href="../gofileserverclient/">Cliente de sincronización</a></p></div>
       <div><code data-copy>docker pull ghcr.io/kaliumsoft/gofileserver</code><small>Descarga la imagen del servidor. SQLite o PostgreSQL. AGPL&nbsp;3.0.</small></div>
     </li>
     <li>
       <div><h3>DVB Bridge</h3><p>Sintonizador de TV en red</p></div>
-      <div><p>Convierte un sintonizador USB DVB-T/T2 en un sintonizador de red para Plex, reproductores IPTV y navegadores, con guía de programación. Un solo binario estático.</p>
+      <div><p>Comparte un sintonizador USB DVB-T/T2 y su guía por red con Plex, reproductores IPTV y navegadores. Un binario estático.</p>
         <p class="links"><a href="../dvbbridge/">Web de DVB Bridge</a><a href="../dvbbridge/#start">Instalar</a><a href="https://github.com/kaliumsoft/dvbbridge">Código</a></p></div>
       <div><code>http://HOST:5004/playlist.m3u</code><small>La dirección de la lista para reproductores IPTV. Linux. AGPL&nbsp;3.0.</small></div>
     </li>
     <li>
       <div><h3>Tagalong</h3><p>Compañero de cámara para Android</p></div>
-      <div><p>Mantiene al día el reloj y la posición GPS de la cámara por Bluetooth, y descarga fotos por el Wi-Fi de la cámara. Alternativa no oficial a SnapBridge, sin afiliación con Nikon. La descarga de fotos aún no se ha verificado de principio a fin.</p>
+      <div><p>Sincroniza hora y GPS por Bluetooth. Descarga fotos por wifi de la cámara. Alternativa no oficial a SnapBridge, sin afiliación con Nikon. Descarga aún sin verificar de principio a fin.</p>
         <p class="links"><a href="../tagalong/">Web de Tagalong</a><a href="../tagalong/#setup">Instalar</a><a href="https://github.com/kaliumsoft/tagalong">Código</a></p></div>
       <div><code>Nikon D780</code><small>La única cámara probada hasta ahora. Android. Apache&nbsp;2.0.</small></div>
     </li>
@@ -128,10 +127,11 @@
 </div></section>
 
 <section class="about wrap" id="about">
-  <h2>Acerca de</h2>
+  <h2>Acerca de Kalium</h2>
+  <p>Kalium Software es el proyecto personal de un solo desarrollador.</p>
   <div class="why">
-    <div><h3>Por qué Kalium</h3><p>Kalium es el nombre neolatino del potasio, y la razón de que su símbolo químico sea K. La K del logotipo es un asta recta y un solo trazo de llama.</p></div>
-    <div><h3>Por qué estos colores</h3><p>Vienen del ensayo a la llama, que identifica un elemento por el color que da a una llama. El potasio arde en lila, pero una traza de sodio lo oculta tras el amarillo. El vidrio de cobalto bloquea ese amarillo y aparece el lila.</p><p>Las franjas de abajo marcan la luz que emite el potasio, de 404,4 a 769,9&nbsp;nm.</p></div>
+    <div><h3>El nombre</h3><p>El símbolo K del potasio viene de su nombre neolatino, Kalium. En el logotipo, una llama y un trazo vertical forman la K.</p></div>
+    <div><h3>Los colores</h3><p>El ensayo a la llama identifica elementos por su color. El amarillo del sodio oculta el lila del potasio. El vidrio de cobalto filtra el amarillo.</p><p>Las franjas del pie muestran la luz que emite el potasio entre 404,4 y 769,9&nbsp;nm.</p></div>
   </div>
   <ul class="swatches">
     <li><span style="background:var(--lilac)"></span><strong>Lila</strong>La llama del potasio</li>

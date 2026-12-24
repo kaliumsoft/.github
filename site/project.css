@@ -1,3 +1,7 @@
+/* Hallmark · shape: Marquee Hero · genre: modern-minimal · theme: Cobalt (deal 1/3, seed 698247dc) · job: try · draw: 56f9d5
+ * hero: Stage · nav: links · footer: spectrum · imagery: product · signature: movable cobalt glass
+ * axes: light/grotesk-sans/cool · posture: restrained · v2.0.0 */
+/* Critique: three simultaneous reading columns obscured the project actions. Give commands their own row. */
 /* Shared by every project page, on top of styles.css. Page-specific rules stay with the page. */
 h3{font-size:1.4rem;line-height:1.15}
 em{font-style:normal;font-weight:600}
@@ -24,7 +28,7 @@ figcaption{display:block;margin-top:12px;padding:0;color:var(--soft)}
 .page,.plain{padding-block:clamp(32px,5vw,64px) clamp(56px,8vw,112px)}
 .page{display:grid;grid-template-columns:210px minmax(0,1fr);gap:0 clamp(32px,5vw,72px)}
 .side{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow-y:auto}
-.side a{display:block;padding:6px 0;line-height:1.3;color:var(--text);text-decoration:none}
+.side a{display:block;padding:8px 0;line-height:1.3;color:var(--text);text-decoration:none}
 .side a:hover,.side a[aria-current]{text-decoration:underline}
 .side a[aria-current]{color:var(--accent)}
 section{padding-block:28px clamp(48px,6vw,80px);border-top:2px solid var(--text)}
@@ -44,7 +48,7 @@ section h3{margin-top:28px}
 .clean li:first-child{margin-top:0}
 .steps{counter-reset:step;margin-top:20px;max-width:37em;padding:0;list-style:none}
 .split>.steps,.hero>.steps{margin-top:0}
-.steps li{counter-increment:step;position:relative;padding:14px 0 14px 44px;border-top:1px solid var(--rule)}
+.steps li{counter-increment:step;position:relative;padding:16px 0 16px 44px;border-top:1px solid var(--rule)}
 .steps h3{margin-top:0}
 .hero .steps strong{display:block;font:600 1.4rem/1.15 var(--display);letter-spacing:-.02em}
 .steps li::before{content:counter(step);position:absolute;left:0;top:10px;font:600 1.6rem/1.2 var(--display);color:var(--accent)}
@@ -52,40 +56,40 @@ section h3{margin-top:28px}
 /* Wider cards for five or more, so no row ends with a single one. */
 .cards:has(>:nth-child(5)){--card:300px}
 .cards:has(>:nth-child(7)){--card:270px}
-.card{padding-top:14px;border-top:1px solid var(--rule)}
+.card{padding-top:16px;border-top:1px solid var(--rule)}
 .card h3{margin:0}
 .card p{margin-top:8px;color:var(--soft)}
 dl{margin:24px 0 0}
-dt{padding-top:14px;border-top:1px solid var(--rule);font-weight:600}
+dt{padding-top:16px;border-top:1px solid var(--rule);font-weight:600}
 dd{margin:4px 0 16px;color:var(--soft)}
-.note{max-width:37em;margin-top:28px;padding:18px 20px;background:var(--tint);border-radius:4px}
-.note strong{display:block;font:600 1.25rem/1.2 var(--display);margin-bottom:6px}
+.note{max-width:37em;margin-top:28px;padding:20px 20px;background:var(--tint);border-radius:4px}
+.note strong{display:block;font:600 1.25rem/1.2 var(--display);margin-bottom:8px}
 .note.warn{background:var(--lilac);color:var(--ink)}
 .note code{background:none;padding:0}
 .page>div>.note:first-child{margin:0 0 40px}
 details{border-top:1px solid var(--rule);max-width:34em}
 section h2+details{margin-top:24px}
-summary{cursor:pointer;padding:14px 0;font-weight:600}
-details p{padding-bottom:18px;color:var(--soft)}
+summary{cursor:pointer;padding:16px 0;font-weight:600}
+details p{padding-bottom:20px;color:var(--soft)}
 .ref-scroll{overflow-x:auto;margin-top:20px}
 .ref{border-collapse:collapse;width:100%;min-width:460px;font-size:.96rem}
-.ref th,.ref td{padding:10px 20px 10px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.ref th,.ref td{padding:12px 20px 12px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
 .ref th{font-weight:600;border-bottom:2px solid var(--text)}
 
 /* Screenshots: one per theme. zoom.js opens them in a dialog. */
 [data-theme=light] .shot-dark,:root:not([data-theme=light]) .shot-light{display:none}
 .zoom{display:block;cursor:zoom-in}
-.lightbox{width:100%;height:100%;max-width:none;max-height:none;padding:16px;border:0;background:rgb(23 18 43/.92);cursor:zoom-out}
+.lightbox{width:100%;height:100%;max-width:none;max-height:none;padding:16px;border:0;background:var(--scrim);cursor:zoom-out}
 .lightbox[open]{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;place-items:center}
 .lightbox::backdrop{background:none}
-.lightbox :focus-visible{outline-color:#fff}
+.lightbox :focus-visible{outline-color:var(--white)}
 .lightbox .button{justify-self:end;font:inherit;font-weight:600;cursor:pointer}
 .lightbox img{max-width:100%;max-height:100%}
 
 /* The closing cobalt field: how to get the project running. */
 .band h2~h2{margin-top:clamp(48px,6vw,80px)}
 .band ::selection{background:var(--lilac);color:var(--ink)}
-section.band{--text:#fff;--soft:#fff;--accent:var(--lilac);--tint:var(--ink);--rule:#6673D0;padding-block:clamp(56px,8vw,112px);border:0;background:var(--cobalt);color:#fff}
+section.band{--text:var(--white);--soft:var(--white);--accent:var(--lilac);--tint:var(--ink);--rule:var(--band-rule);padding-block:clamp(56px,8vw,112px);border:0;background:var(--cobalt);color:var(--white)}
 
 footer .legal{flex-basis:100%;font-size:.94rem}
 footer .legal p{max-width:36em;margin-bottom:12px}
@@ -96,5 +100,93 @@ footer .legal a{display:inline}
   .split,.split.flip,.cols,.page{grid-template-columns:minmax(0,1fr)}
   .side{position:static;max-height:none;margin-bottom:40px}
   .side nav{columns:2;column-gap:24px}
-  .side a{padding:10px 0;break-inside:avoid}
+  .side a{padding:12px 0;break-inside:avoid}
+}
+
+summary:active{color:var(--accent)}
+
+/* Guides and reference pages */
+.hero.solo h1{max-width:18ch}
+.hero.solo>div>p{max-width:54ch}
+.hero .steps li{padding-block:24px}
+.hero .steps li::before{top:20px}
+.page,.plain{padding-block:var(--space)}
+.page{column-gap:var(--column)}
+.side{font-size:1rem;border-inline-start:1px solid var(--rule);padding-inline-start:20px}
+.side a{padding-block:8px;color:var(--soft)}
+section{padding-block:clamp(48px,5vw,80px) var(--space);border-top:1px solid var(--rule)}
+section h2{max-width:24ch}
+section h3{font-size:1.625rem;margin-top:48px}
+section>p,.split p,.cols p{margin-top:24px;max-width:54ch}
+.split,.cols{margin-top:48px;gap:40px var(--column)}
+figure img{border-radius:8px}
+figcaption{font-size:1rem;margin-top:20px;max-width:60ch}
+.cards,.cards:has(>:nth-child(5)),.cards:has(>:nth-child(7)){
+  grid-template-columns:minmax(0,1fr);gap:0;margin-top:48px
+}
+.card{padding-block:32px}
+.card p{max-width:42ch;margin-top:16px}
+.steps li{padding-block:24px}
+.steps li::before{top:20px}
+.clean li{margin-top:24px}
+dt,summary{padding-block:24px}
+dd{margin:0 0 32px;max-width:54ch}
+.ref th,.ref td{padding-block:20px}
+section.band{padding-block:var(--space)}
+@media(min-width:861px){
+  section>.cards>.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px var(--column)}
+  section>.cards>.card>:not(h3){grid-column:2;margin-top:0}
+  .split:has(figure){grid-template-columns:minmax(0,1fr)}
+  .split.flip:has(figure)>figure{order:1}
+  .split:has(figure) img{max-width:1000px}
+}
+
+/* Give installation choices and reference material a reading column. */
+.cols{grid-template-columns:minmax(0,1fr);row-gap:64px}
+.cols>div+div{padding-top:48px;border-top:1px solid var(--rule)}
+.cols p,.band>p,.clean,.steps{max-width:46ch}
+.band h3{margin-top:72px}
+.band p{line-height:1.8;max-width:38ch}
+.band .cols{row-gap:80px}
+.band .cols>div+div{padding-top:64px}
+.band .steps li{padding-block:40px}
+.band .steps li::before{top:36px}
+.band pre,.page pre{line-height:1.8;font-size:1rem;padding:24px}
+.page .code{margin-block:40px}
+.page .note{padding:28px;max-width:48ch}
+.page .split:not(:has(figure)){grid-template-columns:minmax(0,1fr)}
+.band .code{margin-block:48px}
+.steps li{padding-block:32px}
+.steps li::before{top:28px}
+.clean li{margin-top:40px}
+.clean li>strong:first-child{display:block;margin-bottom:12px}
+.card{padding-block:48px}
+.plain .card p{max-width:36ch;line-height:1.75}
+.feature{max-width:none}
+details:not([open])>p{display:none}
+.feature summary{padding-block:32px;color:var(--accent)}
+.feature h3{display:inline;margin:0 0 0 12px;color:var(--text)}
+.feature p{max-width:48ch;padding-bottom:40px}
+.feature summary:hover h3{text-decoration:underline}
+.ref td{padding-block:32px;line-height:1.75}
+.side nav{column-count:1}
+.side a{font-size:.9375rem}
+.page .clean,.page .steps{max-width:42ch;line-height:1.8}
+.page section>h3{margin-top:72px;border-top:1px solid var(--rule);padding-top:48px}
+.page section>p,.page .split p{max-width:44ch;line-height:1.8}
+.page .steps li strong:first-child{display:block;margin-bottom:12px}
+.page .split:not(:has(figure)){row-gap:64px}
+.page .ref td{max-width:40ch}
+.page .ref td:first-child{overflow-wrap:anywhere}
+@media(max-width:860px){
+  .side{padding:0;border:0}
+  .side a{padding-block:12px;border-bottom:1px solid var(--rule)}
+}
+@media(min-width:861px){
+  .hero.wrap:not(.solo){min-height:min(84svh,840px);padding-block:64px}
+  .hero .actions:has(>:nth-child(3)){align-items:flex-start;flex-direction:column;gap:4px}
+  .hero .actions:has(>:nth-child(3)) .button{min-height:44px}
+  .cols>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--column);align-items:start}
+  .cols>div>:not(h2,h3){grid-column:2}
+  .cols>div>:is(h2,h3)+*{margin-top:0}
 }

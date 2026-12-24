@@ -20,9 +20,9 @@
 <link rel="stylesheet" href="../project.css">
 <style>
 /* The folder list shows the app, so it keeps the app's colours (ui/style.css). */
-.app { --surface: #111a25; --app-text: #e8edf5; --muted: #91a0b3; --border: #2a3749; --conflict: #f0b5a5; }
-[data-theme=light] .app { --surface: #fff; --app-text: #17202b; --muted: #5b6878; --border: #d5dde6; --conflict: #a23e2b; }
-.app { background: var(--surface); color: var(--app-text); font-family: system-ui, "Segoe UI", sans-serif; border: 1px solid var(--border); border-radius: 8px; padding: 0 1.25rem; font-size: .9rem; }
+:root { --app-font: system-ui, "Segoe UI", sans-serif; --surface: #111a25; --app-text: #e8edf5; --muted: #91a0b3; --border: #2a3749; --conflict: #f0b5a5; }
+:root[data-theme=light] { --surface: #fff; --app-text: #17202b; --muted: #5b6878; --border: #d5dde6; --conflict: #a23e2b; }
+.app { background: var(--surface); color: var(--app-text); font-family: var(--app-font); border: 1px solid var(--border); border-radius: 8px; padding: 0 1.25rem; font-size: .9rem; }
 .app > div { padding-block: 1rem; }
 .app > div + div { border-top: 1px solid var(--border); }
 .app b, .app span { display: block; overflow-wrap: anywhere; }

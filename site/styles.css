@@ -1,3 +1,15 @@
+/* Hallmark · shape: Marquee Hero · genre: modern-minimal · theme: Cobalt (deal 1/3, seed 698247dc) · job: try · draw: 56f9d5
+ * hero: Stage · nav: links · footer: spectrum · imagery: product · signature: movable cobalt glass
+ * axes: light/grotesk-sans/cool · posture: restrained · v2.0.0 */
+/* Critique: three simultaneous reading columns obscured the project actions. Give commands their own row. */
+/* Hallmark · waive 80 · the flame responds to a range input · the draggable glass is the interactive explanation of Kalium’s name and colours. */
+/* Hallmark · waive 79 · the first screen contains navigation and actions · legal articles and the error page open with the article itself. The project controls stay together above the fold. */
+/* Hallmark · waive 77 · these are standalone installation instructions · the install section follows the existing commands and prerequisites without new product claims. */
+/* Hallmark · waive 44c · the hero includes platform-specific downloads · Klotse for developers opens with guide navigation. The software pages group download links by platform. */
+/* Hallmark · waive 72 · preformatted commands scroll inside their own block · scrollable source examples preserve indentation and have a dedicated copy column. */
+/* Hallmark · waive 49b · the link sits inside an installation paragraph · prose links wrap naturally with text zoom. */
+/* Hallmark · dropped 14:02, 41days, 0.42 · 47a replaces simulated terminal output with a real application capture. */
+@import "tokens.css";
 @font-face{font-family:Familjen;src:url(assets/FamiljenGrotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Hanken;src:url(assets/HankenGrotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
 /* Arial, scaled to the metrics of our fonts, so the text does not move when they arrive. */
@@ -50,7 +62,7 @@ header nav button[hidden]{visibility:hidden}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(24px,4vw,64px)}
 .hero>div>p{font-size:1.2rem;max-width:34em;margin-top:24px}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-.button{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--accent);border-radius:4px;font-weight:600;text-decoration:none}
+.button{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:2px solid var(--accent);border-radius:4px;font-weight:600;text-decoration:none}
 .button:first-child{background:var(--accent);color:var(--on-accent)}
 .button:hover{background:var(--text);border-color:var(--text);color:var(--ground)}
 figure{margin:0}
@@ -59,7 +71,7 @@ figure{margin:0}
 #pane:active{cursor:grabbing}
 .fire{transform-origin:300px 470px;animation:sway 3.6s ease-in-out infinite alternate}
 @keyframes sway{0%{transform:skewX(-1.2deg) scaleY(.985)}45%{transform:skewX(.8deg) scaleY(1.01)}100%{transform:skewX(1.6deg) scaleY(.99)}}
-figcaption{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px 28px;align-items:center;padding-block:14px 40px;font-size:.94rem;line-height:1.45}
+figcaption{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px 28px;align-items:center;padding-block:16px 40px;font-size:.94rem;line-height:1.45}
 figcaption label{display:block;color:var(--text);font-weight:600}
 input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);cursor:pointer}
 
@@ -68,14 +80,14 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);cur
 .software li{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(0,1.1fr);gap:16px clamp(24px,4vw,64px);padding-block:32px;border-top:2px solid var(--text)}
 .software h3{font-size:clamp(1.9rem,3vw,2.6rem)}
 .software h3+p{margin-top:8px;color:var(--soft)}
-.software .links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:6px}
+.software .links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}
 .links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.software code{display:block;font:500 .88rem/1.4 var(--mono);overflow-wrap:anywhere;background:var(--code);padding:14px 16px;border-radius:4px}
+.software code{display:block;font:500 .88rem/1.4 var(--mono);overflow-wrap:anywhere;background:var(--code);padding:16px 16px;border-radius:4px}
 .software small{display:block;font-size:.9rem;margin-top:8px;color:var(--soft)}
 
-.contact{background:var(--cobalt);color:#fff;padding-block:clamp(56px,8vw,112px)}
+.contact{background:var(--cobalt);color:var(--white);padding-block:clamp(56px,8vw,112px)}
 .contact p{max-width:34em;margin-top:16px;font-size:1.15rem}
-.contact p a{color:#fff;font-weight:600}
+.contact p a{color:var(--white);font-weight:600}
 .trackers{display:flex;flex-wrap:wrap;gap:8px clamp(24px,4vw,56px);margin-top:32px}
 .trackers a{display:inline-flex;align-items:center;min-height:44px;font:600 clamp(1.5rem,2.6vw,2.2rem)/1.15 var(--display);letter-spacing:-.02em;color:var(--lilac)}
 .about{padding-block:clamp(56px,8vw,112px)}
@@ -84,11 +96,11 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);cur
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px clamp(24px,4vw,64px);margin-top:28px}
 .swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-top:40px}
 .swatches li{font-size:.94rem;line-height:1.45;color:var(--soft)}
-.swatches span{display:block;height:72px;margin-bottom:12px;border:1px solid var(--rule);border-radius:4px}
+.about .swatches span{display:block;height:72px;margin-bottom:12px;border:1px solid var(--rule);border-radius:4px}
 .swatches strong{display:block;font-weight:600;color:var(--text)}
 
 .contact ::selection,footer ::selection{background:var(--lilac);color:var(--ink)}
-.contact :focus-visible,footer :focus-visible{outline-color:#fff}
+.contact :focus-visible,footer :focus-visible{outline-color:var(--white)}
 
 article{padding-block:clamp(40px,6vw,80px)}
 article h2{font-size:1.6rem;margin-top:40px}
@@ -102,7 +114,7 @@ article p{max-width:34em;margin-top:12px}
 .copy:hover{color:var(--accent)}
 /* Inside a sentence the button sits over the padding of the command, so it never wraps to a line of its own. */
 code[data-copy]:has(.copy){padding-right:28px}
-code .copy{display:inline-grid;position:absolute;width:24px;height:24px;margin:1px 0 0 3px}
+code .copy{display:inline-grid;position:absolute;width:24px;height:24px;margin:0px 0 0 4px}
 .copy svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 code .copy svg{width:16px;height:16px}
 .copy.done path:first-child,.copy:not(.done) path:last-child{display:none}
@@ -118,11 +130,11 @@ code .copy svg{width:16px;height:16px}
 .button:active,.jump a:active{transform:translateY(1px)}
 .jump svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-footer{background:var(--deep);color:#fff}
+footer{background:var(--deep);color:var(--white)}
 .spectrum{display:block;width:100%;height:56px;fill:var(--lilac)}
 footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;padding-block:32px}
 footer img{display:block;height:32px;width:auto}
-footer a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--white)}
 footer :is(img,.home)+a{margin-left:auto}
 
 @media(max-width:860px){
@@ -136,12 +148,91 @@ footer :is(img,.home)+a{margin-left:auto}
   /* The theme button sits beside the name, which leaves the rows below to the links. */
   header{position:relative}
   header img[src*="/logo"]{height:clamp(26px,8vw,30px)}
-  header nav{flex-basis:100%;margin-left:0;gap:0 15px}
+  header nav{flex-basis:100%;margin-left:0;gap:0 16px}
   header nav button{position:absolute;top:16px;right:var(--gutter)}
-  .button{padding:0 18px}
+  .button{padding:0 20px}
   figcaption{grid-template-columns:minmax(0,1fr)}
   footer .wrap>:is(img,.home){flex-basis:100%}
   footer img{width:auto;object-fit:contain;object-position:left}
   footer :is(img,.home)+a{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fire{animation:none}}
+
+html,body{overflow-x:clip}
+body{font-family:var(--body);font-size:clamp(1.0625rem,1rem + .24vw,1.25rem);line-height:1.65}
+[data-theme=light]{--field:var(--paper);--ground:var(--white);--tint:var(--mist);--code:var(--paper)}
+h1,h2,h3{overflow-wrap:break-word;min-width:0}
+.wrap{padding-inline:max(var(--gutter),calc(50% - 600px))}
+header.wrap{padding-block:20px;font-size:1rem}
+header nav{gap:0 clamp(16px,2.4vw,36px)}
+header nav button{color:var(--accent)}
+.hero.wrap{padding-block:clamp(48px,6vw,96px) var(--space);column-gap:var(--column)}
+.hero h1{font-size:clamp(2.6rem,5vw,4.75rem);letter-spacing:-.04em;line-height:1.01}
+section.hero h1{font-size:clamp(2.8rem,5.9vw,5.5rem)}
+.hero>div>p{max-width:38ch;color:var(--soft);line-height:1.55}
+.hero .actions+p{font-size:1rem}
+.actions{align-items:center;margin-top:36px;gap:12px 24px}
+.button{justify-content:center;min-height:52px;font-size:1rem}
+.button:not(:first-child){border:0;padding-inline:0;color:var(--accent);text-decoration:underline;background:none}
+.button:not(:first-child):hover{color:var(--text)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.sodium{--outer:var(--yellow);--middle:var(--gold);--inner:var(--cream);--metal:var(--burner);--collar:var(--burner-collar)}
+.potassium{--outer:var(--violet);--middle:var(--ice);--inner:var(--white);--metal:var(--glass-metal);--collar:var(--glass-collar)}
+#flame{max-height:clamp(280px,58svh,560px)}
+section.hero figcaption{display:block;max-width:360px;margin:24px auto 0;padding:0}
+section.hero figcaption span{display:flex;align-items:center;gap:20px}
+figcaption label{flex:none}
+@media(min-width:861px){
+  section.hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);min-height:min(84svh,840px)}
+}
+@media(max-width:560px){
+  header.wrap{padding-block:16px}
+  header nav{gap:0 12px;font-size:.9375rem}
+  .hero.wrap{row-gap:48px}
+}
+
+/* Project index. Keep the example beside its own description. */
+.software,.about,.contact{padding-block:var(--space)}
+.software>p,.about>p{max-width:48ch;color:var(--soft);margin:24px 0 0}
+.software ul{margin-top:clamp(48px,6vw,88px)}
+.software li{
+  grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+  gap:40px var(--column);
+  border-top:1px solid var(--rule);
+  padding-block:clamp(56px,7vw,104px);
+}
+.software li>div:nth-child(2)>p:first-child{max-width:44ch}
+.software li:last-child{padding-bottom:0}
+.software li>div:first-child{grid-row:span 2}
+.software h3{font-size:clamp(2rem,4vw,3.75rem);letter-spacing:-.04em}
+.software h3+p{margin-top:16px}
+.software .links{margin-top:20px;font-size:1rem}
+.software code,.software .code{background:var(--ground)}
+.software li>div:last-child{border-inline-start:3px solid var(--accent);padding-inline-start:20px}
+.software code{color:var(--accent);padding:12px 0;font-size:1rem}
+.software small{margin-top:8px;max-width:40ch}
+.trackers{gap:16px 40px}
+.why{grid-template-columns:minmax(0,1fr);gap:56px;margin-top:64px}
+.why>div{display:grid;gap:20px}
+.why p{margin:0;max-width:40ch}
+@media(min-width:861px){
+  .why>div{grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:var(--column)}
+  .why h3{grid-row:span 2}
+}
+.about h3{font-size:1.75rem}
+.swatches{margin-top:64px}
+.about .swatches span{height:clamp(80px,10vw,160px)}
+footer .wrap{padding-block:56px;font-size:1rem}
+article.wrap{padding-block:var(--space);min-height:70svh}
+article h2{margin-top:96px;padding-top:72px;border-top:1px solid var(--rule);font-size:2rem}
+article p{max-width:38ch;margin-top:28px;font-size:1.375rem;line-height:1.75}
+@media(min-width:861px){
+  .contact .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px var(--column)}
+  .contact h2{grid-row:span 3}
+  .contact p,.trackers{margin:0}
+  article.wrap{padding-inline:max(var(--gutter),calc(50% - 284px))}
+}
+@media(max-width:860px){
+  .software li{grid-template-columns:minmax(0,1fr);row-gap:24px}
+  .software li>div:first-child{grid-row:auto}
+}

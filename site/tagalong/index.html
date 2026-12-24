@@ -20,15 +20,15 @@
 <link rel="stylesheet" href="../project.css">
 <style>
 /* The phone screen shows the app, so it keeps the app's colours (Theme.kt). */
-.screen {
+:root { --app-font: Roboto, system-ui, sans-serif;
   --primary: #6ea8fe; --on-primary: #0b1b33; --app-bg: #0e1116; --surface: #161b22; --variant: #1f2630;
   --app-text: #e6edf3; --app-soft: #a9b4c2; --app-line: #2c3440; --ok: #7ee2a8;
 }
-[data-theme=light] .screen {
+:root[data-theme=light] {
   --primary: #1f5fd6; --on-primary: #fff; --app-bg: #f6f8fa; --surface: #fff; --variant: #eef1f5;
   --app-text: #111827; --app-soft: #4b5563; --app-line: #d5dbe3; --ok: #137a43;
 }
-.screen { font-family: Roboto, system-ui, sans-serif; background: var(--app-bg); color: var(--app-text); border-radius: 28px; padding: 1.25rem 1rem; max-width: 22rem; margin-inline: auto; font-size: .875rem; line-height: 1.4; display: grid; gap: .75rem; }
+.screen { font-family: var(--app-font); background: var(--app-bg); color: var(--app-text); border-radius: 28px; padding: 1.25rem 1rem; max-width: 22rem; margin-inline: auto; font-size: .875rem; line-height: 1.4; display: grid; gap: .75rem; }
 .screen b { font-weight: 500; font-size: 1rem; }
 .screen .title { font-size: 1.4rem; }
 .screen small { display: block; color: var(--app-soft); font-size: .78rem; }
@@ -59,7 +59,7 @@
 <main id="main">
 <div class="hero wrap">
   <div>
-    <h1>Your phone tells your D780 where and when it is</h1>
+    <h1>Sync your D780 with your phone</h1>
     <p>Tagalong is an open-source Android app that keeps the camera's clock and GPS current over Bluetooth, and copies photos off it over Wi-Fi. It does this without SnapBridge or a Nikon account.</p>
     <div class="actions">
       <a class="button" href="https://github.com/kaliumsoft/tagalong/releases/latest">Download the APK</a>

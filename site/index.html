@@ -39,8 +39,8 @@
 <main id="main">
 <section class="hero wrap">
   <div>
-    <h1>Software that runs on your own machines</h1>
-    <p>Kalium Software is one developer’s hobby: native desktop apps and self-hosted servers, free and open source.</p>
+    <h1>Software for your own machines</h1>
+    <p>Free, open-source native desktop apps and servers you host yourself.</p>
     <div class="actions"><a class="button" href="#software">See the software</a><a class="button" href="#contact">Send feedback</a></div>
   </div>
   <figure>
@@ -60,10 +60,10 @@
           <path fill="none" stroke="var(--metal)" stroke-width="13" d="M200 616C130 600 120 650 0 620"/>
         </g>
       </defs>
-      <use href="#scene" style="--outer:#FFAE1F;--middle:#FFCB52;--inner:#FFF0BF;--metal:var(--burner);--collar:var(--burner-collar)"/>
+      <use href="#scene" class="sodium"/>
       <g clip-path="url(#lens)">
         <path fill="#2233A6" d="M0 0h600v660H0z"/>
-        <use href="#scene" style="--outer:#E0C9FB;--middle:#F0E4FE;--inner:#FFFFFF;--metal:#101A66;--collar:#1A2788"/>
+        <use href="#scene" class="potassium"/>
       </g>
       <g id="pane" transform="translate(282 60)">
         <rect width="260" height="380" rx="8" fill="#fff" fill-opacity="0"/>
@@ -71,7 +71,6 @@
       </g>
     </svg>
     <figcaption>
-      <span>A trace of sodium turns a flame yellow. Cobalt glass filters the yellow out, and potassium’s lilac shows. Kalium is the Neo-Latin name for potassium.</span>
       <span><label for="glass">Move the glass</label><input id="glass" type="range" min="0" max="340" value="282"></span>
     </figcaption>
   </figure>
@@ -83,31 +82,31 @@
   <ul>
     <li>
       <div><h3>Klotse</h3><p>Kubernetes desktop manager</p></div>
-      <div><p>Browse clusters, workloads and custom resources, read logs, open shells, and scale or drain from one window. It uses your existing kubeconfig and needs no server component. Early release.</p>
+      <div><p>Explore clusters, workloads and custom resources. Read logs, open shells, scale and drain in one window. Uses your kubeconfig without a server component. Early release.</p>
         <p class="links"><a href="klotse/">Klotse website</a><a href="klotse/#install">Install</a><a href="https://github.com/kaliumsoft/klotse">Source</a></p></div>
       <div><code>Restarts &gt; 3</code><small>Filters a resource list to what keeps crashing. Windows, macOS and Linux. Apache&nbsp;2.0.</small></div>
     </li>
     <li>
       <div><h3>KyroTerm</h3><p>Remote terminal workspace</p></div>
-      <div><p>SSH, Telnet, serial and SFTP sessions in tabs and split panes, with a library of saved hosts. The interface is native, with no web view inside.</p>
+      <div><p>Open saved hosts in tabs or split panes over SSH, Telnet, serial or SFTP. Native interface without a web view.</p>
         <p class="links"><a href="kyroterm/">KyroTerm website</a><a href="kyroterm/#get-started">Install</a><a href="https://github.com/kaliumsoft/KyroTerm">Source</a></p></div>
       <div><code>Ctrl+Shift+N</code><small>Connects to a host (Cmd on macOS). Windows, macOS and Linux. AGPL&nbsp;3.0.</small></div>
     </li>
     <li>
       <div><h3>goFileServer</h3><p>Self-hosted file server</p></div>
-      <div><p>Store, share and sync files from a browser or the Nextcloud desktop client. Restore deleted files and earlier versions. Files stay on local disks or S3-compatible storage.</p>
+      <div><p>Store, share and sync files via browser or Nextcloud desktop. Restore deleted files and earlier versions from local disks or S3-compatible storage.</p>
         <p class="links"><a href="gofileserver/">goFileServer website</a><a href="gofileserver/#install">Install</a><a href="https://github.com/kaliumsoft/goFileServer">Source</a><a href="gofileserverclient/">Sync client</a></p></div>
       <div><code data-copy>docker pull ghcr.io/kaliumsoft/gofileserver</code><small>Gets the server image. SQLite or PostgreSQL. AGPL&nbsp;3.0.</small></div>
     </li>
     <li>
       <div><h3>DVB Bridge</h3><p>Network TV tuner</p></div>
-      <div><p>Turns a USB DVB-T/T2 tuner into a network tuner for Plex, IPTV players and browsers, with a programme guide. One static binary.</p>
+      <div><p>Share a USB DVB-T/T2 tuner and programme guide over your network with Plex, IPTV players and browsers. One static binary.</p>
         <p class="links"><a href="dvbbridge/">DVB Bridge website</a><a href="dvbbridge/#start">Install</a><a href="https://github.com/kaliumsoft/dvbbridge">Source</a></p></div>
       <div><code>http://HOST:5004/playlist.m3u</code><small>The playlist address for IPTV players. Linux. AGPL&nbsp;3.0.</small></div>
     </li>
     <li>
       <div><h3>Tagalong</h3><p>Camera companion for Android</p></div>
-      <div><p>Keeps the camera’s clock and GPS position current over Bluetooth, and downloads photos over the camera’s Wi-Fi. An unofficial alternative to SnapBridge, not affiliated with Nikon. Saving photos has not yet been verified end to end.</p>
+      <div><p>Sync camera time and GPS over Bluetooth. Download photos over camera Wi-Fi. Unofficial SnapBridge alternative, unaffiliated with Nikon. Photo downloads remain unverified end to end.</p>
         <p class="links"><a href="tagalong/">Tagalong website</a><a href="tagalong/#setup">Install</a><a href="https://github.com/kaliumsoft/tagalong">Source</a></p></div>
       <div><code>Nikon D780</code><small>The only camera tested so far. Android. Apache&nbsp;2.0.</small></div>
     </li>
@@ -128,10 +127,11 @@
 </div></section>
 
 <section class="about wrap" id="about">
-  <h2>About</h2>
+  <h2>About Kalium</h2>
+  <p>Kalium Software is one developer’s hobby.</p>
   <div class="why">
-    <div><h3>Why Kalium</h3><p>Kalium is the Neo-Latin name for potassium, and the reason its chemical symbol is K. The K in the logo is a straight stem and one flame stroke.</p></div>
-    <div><h3>Why these colours</h3><p>They come from the flame test, which identifies an element by the colour it gives a flame. Potassium burns lilac, but a trace of sodium hides that behind yellow. Cobalt glass blocks the yellow, and the lilac shows.</p><p>The stripes below mark the light potassium gives off, from 404.4 to 769.9&nbsp;nm.</p></div>
+    <div><h3>The name</h3><p>Potassium takes its symbol K from its Neo-Latin name, Kalium. A flame and a straight stem form the K in our logo.</p></div>
+    <div><h3>The colours</h3><p>A flame test identifies elements by colour. Sodium’s yellow hides potassium’s lilac. Cobalt glass filters out the yellow.</p><p>The stripes below show the light potassium emits from 404.4 to 769.9&nbsp;nm.</p></div>
   </div>
   <ul class="swatches">
     <li><span style="background:var(--lilac)"></span><strong>Lilac</strong>The flame of potassium</li>

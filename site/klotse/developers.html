@@ -175,12 +175,16 @@ my_klotse_plugin = ["klotse_manifest.json"]</code></pre>
       <tr><td><code>ResourceInfo</code></td><td><code>name</code>, <code>namespace</code>, <code>raw</code> (the full manifest, read-only), <code>key</code>, <code>uid</code>.</td></tr>
       <tr><td><code>parse_environment(text)</code></td><td>Turns <code>NAME=value</code> lines into a dict for <code>process_environment()</code>.</td></tr>
     </table></div>
-    <h3>Cluster sources (API 11)</h3>
+    <details class="feature">
+      <summary><h3>Cluster sources (API 11)</h3></summary>
     <p>A plugin that lists the clusters of an account declares a cluster source, and <em>File &gt; Add clusters from the cloud…</em> offers it. The plugin lists clusters and writes one cluster's credentials into a private temporary file. Klotse merges that entry into its own kubeconfig file. The plugin never edits the user's main kubeconfig.</p>
-    <h3>Variables for commands and terminals (API 12)</h3>
+    </details>
+    <details class="feature">
+      <summary><h3>Variables for commands and terminals (API 12)</h3></summary>
     <pre tabindex="0"><code>def process_environment(self, context, settings):
     return {"MY_CLOUD_PROFILE": settings["profile"], **parse_environment(settings["extra_environment"])}</code></pre>
     <p>Klotse calls this on the GUI thread each time a kubectl, helm or terminal process starts for the cluster. It must be fast, and must not use the network or read files. Names must match <code>[A-Za-z_][A-Za-z0-9_]*</code>, and values must be one line. Values are never logged or written to the change log.</p>
+    </details>
   </section>
 
   <section id="dev-versions">
