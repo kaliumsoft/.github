@@ -3,6 +3,7 @@
   const box = document.createElement("dialog");
   box.className = "lightbox";
   box.innerHTML = '<button type="button" class="button">Close</button><img alt="">';
+  if (document.documentElement.lang === "es") box.querySelector("button").textContent = "Cerrar";
   const big = box.querySelector("img");
   document.body.append(box);
   box.addEventListener("click", () => box.close());

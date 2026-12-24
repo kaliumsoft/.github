@@ -236,3 +236,20 @@ article p{max-width:38ch;margin-top:28px;font-size:1.375rem;line-height:1.75}
   .software li{grid-template-columns:minmax(0,1fr);row-gap:24px}
   .software li>div:first-child{grid-row:auto}
 }
+
+/* Screenshots: one per theme. zoom.js opens them in a dialog. */
+[data-theme=light] .shot-dark,:root:not([data-theme=light]) .shot-light{display:none}
+.zoom{display:block;cursor:zoom-in}
+.lightbox{width:100%;height:100%;max-width:none;max-height:none;padding:16px;border:0;background:var(--scrim);cursor:zoom-out}
+.lightbox[open]{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;place-items:center}
+.lightbox::backdrop{background:none}
+.lightbox :focus-visible{outline-color:var(--white)}
+.lightbox .button{justify-self:end;font:inherit;font-weight:600;cursor:pointer}
+.lightbox img{max-width:100%;max-height:100%}
+
+.software .zoom{margin-top:24px;width:min(100%,320px);max-width:fit-content}
+.software .zoom img{display:block;width:auto;max-width:100%;height:auto;max-height:208px;border:1px solid var(--rule);border-radius:8px}
+.software .zoom:hover img{border-color:var(--accent)}
+@media(max-width:560px){
+  .software .zoom{width:min(320px,calc(100% - 36px))}
+}
