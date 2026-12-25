@@ -29,6 +29,7 @@ PROJECTS = {
     "gofileserverclient": ("goFileServer Sync", "Your goFileServer folders, on your computer"),
     "klotse": ("Klotse", "Manage Kubernetes clusters from your desktop"),
     "kyroterm": ("KyroTerm", "All your servers in one window"),
+    "plex2ceol": ("plex2ceol", "Plex music on your Denon CEOL"),
     "tagalong": ("Tagalong", "GPS, clock sync and photos for the Nikon D780"),
 }
 

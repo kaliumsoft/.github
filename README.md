@@ -21,6 +21,7 @@ Each push to `main` that changes `site/` publishes it to GitHub Pages at https:/
 | goFileServer Sync | [kaliumsoft.dev/gofileserverclient/](https://kaliumsoft.dev/gofileserverclient/) | [`site/gofileserverclient/`](site/gofileserverclient/) |
 | Klotse | [kaliumsoft.dev/klotse/](https://kaliumsoft.dev/klotse/) | [`site/klotse/`](site/klotse/) |
 | KyroTerm | [kaliumsoft.dev/kyroterm/](https://kaliumsoft.dev/kyroterm/) | [`site/kyroterm/`](site/kyroterm/) |
+| plex2ceol | [kaliumsoft.dev/plex2ceol/](https://kaliumsoft.dev/plex2ceol/) | [`site/plex2ceol/`](site/plex2ceol/) |
 | Tagalong | [kaliumsoft.dev/tagalong/](https://kaliumsoft.dev/tagalong/) | [`site/tagalong/`](site/tagalong/) |
 
 All project pages share `site/styles.css` (colours, type, header, footer), `site/project.css` (hero, sections, cards, steps, code) and `site/prefs.js` (theme button, links to the top and bottom, copy buttons, current section in long guides). Add `data-copy` to an inline `<code>` command to give it a copy button. Pages with screenshots also load `site/zoom.js`, which enlarges them. Keep only page-specific rules, such as drawn app windows, with a page.
