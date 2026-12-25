@@ -10,7 +10,7 @@ Kalium Software is one developer's hobby: native desktop apps and self-hosted se
 | Project | What it is | Runs on | Licence |
 | --- | --- | --- | --- |
 | [Klotse](https://github.com/kaliumsoft/klotse) | Kubernetes desktop manager | Windows, macOS, Linux | Apache 2.0 |
-| [KyroTerm](https://github.com/kaliumsoft/KyroTerm) | SSH, Telnet, serial and SFTP terminal workspace | Windows, macOS, Linux | AGPL 3.0 |
+| [KaliumTerm](https://github.com/kaliumsoft/KaliumTerm) | SSH, Telnet, serial and SFTP terminal workspace | Windows, macOS, Linux | AGPL 3.0 |
 | [goFileServer](https://github.com/kaliumsoft/goFileServer) | Self-hosted file server with sharing and sync | Docker, Linux | AGPL 3.0 |
 | [goFileServer Sync](https://github.com/kaliumsoft/gofileserverClient) | Desktop and command-line sync client for goFileServer | Windows, macOS, Linux | AGPL 3.0 |
 | [DVB Bridge](https://github.com/kaliumsoft/dvbbridge) | Turns a USB DVB-T/T2 tuner into a network tuner | Linux | AGPL 3.0 |

@@ -1,4 +1,4 @@
-/* KyroTerm page only: scheme picker and shortcuts. The rest is in ../styles.css and ../project.css. */
+/* KaliumTerm page only: scheme picker and shortcuts. The rest is in ../styles.css and ../project.css. */
 :root {
   --preview-2: #11663a; --preview-3: #7a4a0e; --preview-6: #1a5f8e;
   --surface: #221B3D; --border: var(--rule); --muted: var(--soft);
@@ -15,7 +15,7 @@
 
 }
 
-/* Light page theme. The terminal switches to KyroTerm's Default Light
+/* Light page theme. The terminal switches to KaliumTerm's Default Light
    scheme, with darker greens and yellows so the text stays readable. */
 :root[data-theme="light"] {
   --surface: #ffffff;
