@@ -17,7 +17,7 @@
 @font-face{font-family:"Hanken fallback";src:local("Arial"),local("Liberation Sans");size-adjust:101.7%;ascent-override:98.4%;descent-override:29.8%;line-gap-override:0%}
 :root{
   color-scheme:dark;
-  --ink:#17122B;--cobalt:#2233A6;--lilac:#C9A4F4;--mist:#EFE4FC;
+  --ink:#17122B;--cobalt:#0047AB;--lilac:#C9A4F4;--mist:#EFE4FC;
   --ground:var(--ink);--field:#0E0A1D;--text:var(--mist);--soft:#B8AFD1;--accent:var(--lilac);--on-accent:var(--ink);
   --code:#2B2348;--tint:#2B2348;--rule:#453B66;--deep:#0E0A1D;--burner:#8F86AD;--burner-collar:#5D5578;
   --gutter:max(5vw,20px);--display:Familjen,"Familjen fallback",Arial,sans-serif;
