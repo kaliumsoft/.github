@@ -47,21 +47,35 @@
       arrow.title = label + ". " + hint;
       arrow.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
       const page = () => window.scrollBy(0, direction * root.clientHeight);
-      let timer, held = false;
+      let timer, suppressClick = false;
       const cancel = () => {
         clearTimeout(timer);
         timer = undefined;
       };
-      const start = () => {
+      const start = (touch = false) => {
         cancel();
-        held = false;
+        suppressClick = false;
         timer = setTimeout(() => {
-          held = true;
-          window.scrollTo(0, direction < 0 ? 0 : root.scrollHeight);
+          suppressClick = true;
+          window.scrollTo({ top: direction < 0 ? 0 : root.scrollHeight, behavior: touch ? "instant" : "auto" });
         }, 500);
       };
       arrow.addEventListener("pointerdown", event => {
-        if (event.isPrimary && event.button === 0) start();
+        if (event.isPrimary && event.button === 0) start(event.pointerType === "touch");
+      });
+      // Touch pointers stay captured even after sliding outside the button.
+      arrow.addEventListener("pointermove", event => {
+        if (event.pointerType !== "touch" || !event.isPrimary || timer === undefined) return;
+        const rect = arrow.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right ||
+            event.clientY < rect.top || event.clientY > rect.bottom) {
+          cancel();
+          suppressClick = true;
+        }
+      });
+      arrow.addEventListener("contextmenu", event => event.preventDefault());
+      arrow.addEventListener("touchend", event => {
+        if (suppressClick && event.cancelable) event.preventDefault();
       });
       for (const event of ["pointerup", "pointerleave", "pointercancel", "blur"]) {
         arrow.addEventListener(event, cancel);
@@ -69,7 +83,7 @@
       window.addEventListener("blur", cancel);
       arrow.addEventListener("click", event => {
         // A pointer release after a hold can still generate a click.
-        if (!held || event.detail === 0) page();
+        if (!suppressClick || event.detail === 0) page();
       });
       arrow.addEventListener("keydown", event => {
         if (event.key !== " " && event.key !== "Enter") return;
@@ -79,7 +93,7 @@
       arrow.addEventListener("keyup", event => {
         if (event.key !== " " && event.key !== "Enter") return;
         event.preventDefault();
-        if (timer !== undefined && !held) page();
+        if (timer !== undefined && !suppressClick) page();
         cancel();
       });
       jump.append(arrow);
