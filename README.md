@@ -4,6 +4,7 @@
 - `profile/README.md`: the public profile page of the organization on GitHub.
 - `brand/guidelines.html`: logo, colour, type and voice rules.
 - `brand/logo`, `brand/stationery`, `brand/social`: finished files.
+- `brand/themes/`: Windows personalization, Chrome and Windows Terminal themes, ZIP downloads and installation instructions.
 - `brand/build.py`: regenerates those files and the images and fonts in `site/assets`.
 
 Preview the site:
