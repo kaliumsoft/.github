@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalium Software</title>
+<meta name="description" content="Kalium Software is a hobby project: native desktop apps and self-hosted servers, free and open source.">
+<link rel="canonical" href="https://kaliumsoft.dev/">
+<link rel="alternate" hreflang="en" href="https://kaliumsoft.dev/">
+<link rel="alternate" hreflang="es" href="https://kaliumsoft.dev/es/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kalium Software">
+<meta property="og:description" content="Free, open-source desktop apps and self-hosted servers, made as a hobby.">
+<meta property="og:url" content="https://kaliumsoft.dev/">
+<meta property="og:image" content="https://kaliumsoft.dev/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0A1D">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="/prefs.js" data-es="es/index.html"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap">
+  <a href="index.html"><img src="/assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a>
+  <nav aria-label="Main">
+    <a href="#software">Software</a>
+    <a href="#contact">Feedback</a>
+    <a href="#about">About</a>
+    <a href="es/index.html" lang="es" hreflang="es">Español</a>
+    <button id="theme" type="button" hidden><span class="to-light">Light mode</span><span class="to-dark">Dark mode</span></button>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero wrap">
+  <div>
+    <h1>Software for your own machines</h1>
+    <p>Free, open-source native desktop apps and servers you host yourself.</p>
+    <div class="actions"><a class="button" href="#software">See the software</a><a class="button" href="#contact">Send feedback</a></div>
+  </div>
+  <figure>
+    <svg id="flame" viewBox="0 0 600 660" role="img" aria-label="A burner flame that is yellow to the naked eye and lilac behind a pane of cobalt glass">
+      <defs>
+        <clipPath id="lens"><rect id="lens-rect" x="282" y="60" width="260" height="380" rx="8"/></clipPath>
+        <g id="scene">
+          <g class="fire">
+            <path fill="var(--outer)" d="M262 470C176 408 168 316 218 238C250 188 304 128 296 22C392 92 448 202 428 318C418 384 384 436 338 470z"/>
+            <path fill="var(--middle)" d="M270 470C214 418 208 348 246 288C272 246 306 208 306 134C366 196 396 268 384 344C376 396 356 440 330 470z"/>
+            <path fill="var(--inner)" d="M280 470C254 430 254 386 276 346C288 324 300 308 303 280C334 318 344 362 338 402C334 430 328 452 320 470z"/>
+          </g>
+          <path fill="none" stroke="var(--metal)" stroke-width="5" stroke-linecap="round" d="M600 246L338 300a12 12 0 1 1-4-10"/>
+          <path fill="var(--metal)" d="M256 468h88v14h-10v118h70q22 0 22 24v12H174v-12q0-24 22-24h70V482h-10z"/>
+          <path fill="var(--collar)" d="M258 530h84v36h-84z"/>
+          <circle cx="300" cy="548" r="9" fill="var(--metal)"/>
+          <path fill="none" stroke="var(--metal)" stroke-width="13" d="M200 616C130 600 120 650 0 620"/>
+        </g>
+      </defs>
+      <use href="#scene" class="sodium"/>
+      <g clip-path="url(#lens)">
+        <path fill="#2233A6" d="M0 0h600v660H0z"/>
+        <use href="#scene" class="potassium"/>
+      </g>
+      <g id="pane" transform="translate(282 60)">
+        <rect width="260" height="380" rx="8" fill="#fff" fill-opacity="0"/>
+        <path d="M8 1.500h244q6.500 0 6.500 6.500v364q0 6.500-6.500 6.500" fill="none" stroke="#8E9BEB" stroke-width="3"/>
+      </g>
+    </svg>
+    <figcaption>
+      <span><label for="glass">Move the glass</label><input id="glass" type="range" min="0" max="340" value="282"></span>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="software wrap" id="software">
+  <h2>Six projects</h2>
+  <p>The source is on GitHub. Each project installs on hardware you control.</p>
+  <ul>
+    <li>
+      <div><h3>Klotse</h3><p>Kubernetes desktop manager</p>
+        <a class="zoom shot-dark" href="/klotse/screenshots/main-window.png" title="Enlarge image"><img src="/klotse/screenshots/main-window.png" alt="Klotse cluster overview" width="1280" height="800" loading="lazy"></a>
+        <a class="zoom shot-light" href="/klotse/screenshots/daylight/main-window.png" title="Enlarge image"><img src="/klotse/screenshots/daylight/main-window.png" alt="Klotse cluster overview" width="1280" height="800" loading="lazy"></a>
+      </div>
+      <div><p>Explore clusters, workloads and custom resources. Read logs, open shells, scale and drain in one window. Uses your kubeconfig without a server component. Early release.</p>
+        <p class="links"><a href="/klotse/">Klotse website</a><a href="/klotse/#install">Install</a><a href="https://github.com/kaliumsoft/klotse">Source</a></p></div>
+      <div><code>Restarts &gt; 3</code><small>Filters a resource list to what keeps crashing. Windows, macOS and Linux. Apache&nbsp;2.0.</small></div>
+    </li>
+    <li>
+      <div><h3>KyroTerm</h3><p>Remote terminal workspace</p>
+        <a class="zoom shot-dark" href="/kyroterm/screenshots/terminals-dark.png" title="Enlarge image"><img src="/kyroterm/screenshots/terminals-dark.png" alt="SSH and local terminals side by side in KyroTerm" width="2160" height="1320" loading="lazy"></a>
+        <a class="zoom shot-light" href="/kyroterm/screenshots/terminals-light.png" title="Enlarge image"><img src="/kyroterm/screenshots/terminals-light.png" alt="SSH and local terminals side by side in KyroTerm" width="2160" height="1320" loading="lazy"></a>
+      </div>
+      <div><p>Open saved hosts in tabs or split panes over SSH, Telnet, serial or SFTP. Native interface without a web view.</p>
+        <p class="links"><a href="/kyroterm/">KyroTerm website</a><a href="/kyroterm/#get-started">Install</a><a href="https://github.com/kaliumsoft/KyroTerm">Source</a></p></div>
+      <div><code>Ctrl+Shift+N</code><small>Connects to a host (Cmd on macOS). Windows, macOS and Linux. AGPL&nbsp;3.0.</small></div>
+    </li>
+    <li>
+      <div><h3>goFileServer</h3><p>Self-hosted file server</p>
+        <a class="zoom shot-dark" href="/assets/previews/gofileserver-dark.webp" title="Enlarge image"><img src="/assets/previews/gofileserver-dark.webp" alt="Folders in the goFileServer browser" width="1280" height="800" loading="lazy"></a>
+        <a class="zoom shot-light" href="/assets/previews/gofileserver-light.webp" title="Enlarge image"><img src="/assets/previews/gofileserver-light.webp" alt="Folders in the goFileServer browser" width="1280" height="800" loading="lazy"></a>
+      </div>
+      <div><p>Store, share and sync files via browser or Nextcloud desktop. Restore deleted files and earlier versions from local disks or S3-compatible storage.</p>
+        <p class="links"><a href="/gofileserver/">goFileServer website</a><a href="/gofileserver/#install">Install</a><a href="https://github.com/kaliumsoft/goFileServer">Source</a><a href="/gofileserverclient/">Sync client</a></p></div>
+      <div><code data-copy>docker pull ghcr.io/kaliumsoft/gofileserver</code><small>Gets the server image. SQLite or PostgreSQL. AGPL&nbsp;3.0.</small></div>
+    </li>
+    <li>
+      <div><h3>DVB Bridge</h3><p>Network TV tuner</p>
+        <a class="zoom shot-dark" href="/dvbbridge/screenshots/channels-dark.png" title="Enlarge image"><img src="/dvbbridge/screenshots/channels-dark.png" alt="DVB Bridge channel list" width="2160" height="1368" loading="lazy"></a>
+        <a class="zoom shot-light" href="/dvbbridge/screenshots/channels-light.png" title="Enlarge image"><img src="/dvbbridge/screenshots/channels-light.png" alt="DVB Bridge channel list" width="2160" height="1368" loading="lazy"></a>
+      </div>
+      <div><p>Share a USB DVB-T/T2 tuner and programme guide over your network with Plex, IPTV players and browsers. One static binary.</p>
+        <p class="links"><a href="/dvbbridge/">DVB Bridge website</a><a href="/dvbbridge/#start">Install</a><a href="https://github.com/kaliumsoft/dvbbridge">Source</a></p></div>
+      <div><code>http://HOST:5004/playlist.m3u</code><small>The playlist address for IPTV players. Linux. AGPL&nbsp;3.0.</small></div>
+    </li>
+    <li>
+      <div><h3>Tagalong</h3><p>Camera companion for Android</p>
+        <a class="zoom shot-dark" href="/assets/previews/tagalong-dark.webp" title="Enlarge image"><img src="/assets/previews/tagalong-dark.webp" alt="Illustration of Tagalong syncing with a D780" width="704" height="914" loading="lazy"></a>
+        <a class="zoom shot-light" href="/assets/previews/tagalong-light.webp" title="Enlarge image"><img src="/assets/previews/tagalong-light.webp" alt="Illustration of Tagalong syncing with a D780" width="704" height="914" loading="lazy"></a>
+        <small>Illustration with sample data</small>
+      </div>
+      <div><p>Sync camera time and GPS over Bluetooth. Download photos over camera Wi-Fi. Unofficial SnapBridge alternative, unaffiliated with Nikon. Photo downloads remain unverified end to end.</p>
+        <p class="links"><a href="/tagalong/">Tagalong website</a><a href="/tagalong/#setup">Install</a><a href="https://github.com/kaliumsoft/tagalong">Source</a></p></div>
+      <div><code>Nikon D780</code><small>The only camera tested so far. Android. Apache&nbsp;2.0.</small></div>
+    </li>
+    <li>
+      <div><h3>plex2ceol</h3><p>Plex music on your Denon CEOL</p>
+        <a class="zoom shot-dark" href="/plex2ceol/screenshots/queue-dark.png" title="Enlarge image"><img src="/plex2ceol/screenshots/queue-dark.png" alt="plex2ceol queue with playback controls" width="1440" height="960" loading="lazy"></a>
+        <a class="zoom shot-light" href="/plex2ceol/screenshots/queue-light.png" title="Enlarge image"><img src="/plex2ceol/screenshots/queue-light.png" alt="plex2ceol queue with playback controls" width="1440" height="960" loading="lazy"></a>
+        <small>App screenshot with sample data</small></div>
+      <div><p>Browse Plex albums, artists and playlists from your browser. Reorder the queue, shuffle tracks and repeat playback. The queue and history survive a restart.</p><p class="links"><a href="/plex2ceol/">plex2ceol website</a><a href="/plex2ceol/#start">Install</a><a href="https://github.com/kaliumsoft/plex2ceol">Source</a></p></div>
+      <div><code>docker compose up -d --build</code><small>Docker and a Plex server on your local network.</small></div>
+    </li>
+  </ul>
+</section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Questions and feedback</h2>
+  <p>For anything general, <a href="https://github.com/kaliumsoft/.github/issues">open an issue on GitHub</a>. For a bug or an idea about one project, use its own tracker below. Issues are public, so leave out personal details.</p>
+  <ul class="trackers">
+    <li><a href="https://github.com/kaliumsoft/plex2ceol/issues">plex2ceol</a></li>
+    <li><a href="https://github.com/kaliumsoft/klotse/issues">Klotse</a></li>
+    <li><a href="https://github.com/kaliumsoft/KyroTerm/issues">KyroTerm</a></li>
+    <li><a href="https://github.com/kaliumsoft/goFileServer/issues">goFileServer</a></li>
+    <li><a href="https://github.com/kaliumsoft/gofileserverClient/issues">goFileServer Sync</a></li>
+    <li><a href="https://github.com/kaliumsoft/dvbbridge/issues">DVB Bridge</a></li>
+    <li><a href="https://github.com/kaliumsoft/tagalong/issues">Tagalong</a></li>
+  </ul>
+</div></section>
+
+<section class="about wrap" id="about">
+  <h2>About Kalium</h2>
+  <p>Kalium Software is one developer’s hobby.</p>
+  <div class="why">
+    <div><h3>The name</h3><p>Potassium takes its symbol K from its Neo-Latin name, Kalium. A flame and a straight stem form the K in our logo.</p></div>
+    <div><h3>The colours</h3><p>A flame test identifies elements by colour. Sodium’s yellow hides potassium’s lilac. Cobalt glass filters out the yellow.</p><p>The stripes below show the light potassium emits from 404.4 to 769.9&nbsp;nm.</p></div>
+  </div>
+  <ul class="swatches">
+    <li><span style="background:var(--lilac)"></span><strong>Lilac</strong>The flame of potassium</li>
+    <li><span style="background:var(--cobalt)"></span><strong>Cobalt</strong>The glass that makes it visible</li>
+    <li><span style="background:var(--ink)"></span><strong>Ink</strong>Text, and the ground in dark mode</li>
+    <li><span style="background:var(--mist)"></span><strong>Mist</strong>The ground in light mode</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
+  <div class="wrap"><img src="/assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"><a href="/privacy.html">Privacy</a><a href="https://github.com/kaliumsoft">GitHub</a><a href="es/index.html" lang="es" hreflang="es">Español</a></div>
+</footer>
+<script src="/flame.js"></script>
+<script src="/zoom.js"></script>
+</body>
+</html>

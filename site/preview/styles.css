@@ -1,0 +1,253 @@
+/* Hallmark · shape: Marquee Hero · genre: modern-minimal · theme: Cobalt (deal 1/3, seed 698247dc) · job: try · draw: 56f9d5
+ * hero: Stage · nav: links · footer: spectrum · imagery: product · signature: movable cobalt glass
+ * axes: light/grotesk-sans/cool · posture: restrained · v2.0.0 */
+/* Critique: three simultaneous reading columns obscured the project actions. Give commands their own row. */
+/* Hallmark · waive 80 · the flame responds to a range input · the draggable glass is the interactive explanation of Kalium’s name and colours. */
+/* Hallmark · waive 79 · the first screen contains navigation and actions · legal articles and the error page open with the article itself. The project controls stay together above the fold. */
+/* Hallmark · waive 77 · these are standalone installation instructions · the install section follows the existing commands and prerequisites without new product claims. */
+/* Hallmark · waive 44c · the hero includes platform-specific downloads · Klotse for developers opens with guide navigation. The software pages group download links by platform. */
+/* Hallmark · waive 72 · preformatted commands scroll inside their own block · scrollable source examples preserve indentation and have a dedicated copy column. */
+/* Hallmark · waive 49b · the link sits inside an installation paragraph · prose links wrap naturally with text zoom. */
+/* Hallmark · dropped 14:02, 41days, 0.42 · 47a replaces simulated terminal output with a real application capture. */
+@import "/tokens.css";
+@font-face{font-family:Familjen;src:url(/assets/FamiljenGrotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:Hanken;src:url(/assets/HankenGrotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+/* Arial, scaled to the metrics of our fonts, so the text does not move when they arrive. */
+@font-face{font-family:"Familjen fallback";src:local("Arial Bold"),local("Liberation Sans Bold");size-adjust:91.5%;ascent-override:112%;descent-override:24.6%;line-gap-override:0%}
+@font-face{font-family:"Hanken fallback";src:local("Arial"),local("Liberation Sans");size-adjust:101.7%;ascent-override:98.4%;descent-override:29.8%;line-gap-override:0%}
+:root{
+  color-scheme:dark;
+  --ink:#17122B;--cobalt:#2233A6;--lilac:#C9A4F4;--mist:#EFE4FC;
+  --ground:var(--ink);--field:#0E0A1D;--text:var(--mist);--soft:#B8AFD1;--accent:var(--lilac);--on-accent:var(--ink);
+  --code:#2B2348;--tint:#2B2348;--rule:#453B66;--deep:#0E0A1D;--burner:#8F86AD;--burner-collar:#5D5578;
+  --gutter:max(5vw,20px);--display:Familjen,"Familjen fallback",Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Code",Menlo,Consolas,monospace;
+}
+[data-theme=light]{
+  color-scheme:light;
+  --ground:var(--mist);--field:var(--lilac);--text:var(--ink);--soft:#544E6B;--accent:var(--cobalt);--on-accent:#fff;
+  --code:var(--lilac);--tint:#E0CDF7;--rule:#CDB9E6;--deep:var(--ink);--burner:var(--ink);--burner-collar:#544E6B;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--text);font:17px/1.55 Hanken,"Hanken fallback",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.5rem,5.2vw,4.5rem)}
+h2{font-size:clamp(2rem,3.8vw,3.25rem)}
+a{color:var(--accent);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+::selection{background:var(--accent);color:var(--on-accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:var(--gutter);top:-60px;background:var(--text);color:var(--ground);padding:12px 16px;z-index:9}
+.skip:focus{top:8px}
+.wrap{padding-inline:max(var(--gutter),calc(50vw - 640px))}
+
+header,.hero{background:var(--field)}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:4px 28px;padding-block:16px}
+header>a{display:flex;align-items:center;min-height:44px}
+header img{display:block;height:36px;width:auto}
+/* The logo files leave space left of the K. Pull it back to the text edge. */
+header img[src*="/logo"],footer img{margin-left:-4px}
+[data-theme=light] header img[src$="logo-lilac.svg"]{content:url(/assets/logo.svg)}
+header nav{display:flex;flex-wrap:wrap;gap:0 24px;margin-left:auto}
+header nav :is(a,button){display:flex;align-items:center;min-height:44px;color:var(--text);text-decoration:none}
+header nav :is(a,button):hover{text-decoration:underline}
+header nav button{padding:0;border:0;background:none;font:inherit;cursor:pointer}
+/* Hidden until prefs.js runs. It keeps its space, so the links do not jump. */
+header nav button[hidden]{visibility:hidden}
+[data-theme=light] .to-light,:root:not([data-theme=light]) .to-dark{display:none}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(24px,4vw,64px)}
+.hero>div>p{font-size:1.2rem;max-width:34em;margin-top:24px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.button{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border:2px solid var(--accent);border-radius:4px;font-weight:600;text-decoration:none}
+.button:first-child{background:var(--accent);color:var(--on-accent)}
+.button:hover{background:var(--text);border-color:var(--text);color:var(--ground)}
+figure{margin:0}
+#flame{display:block;width:100%;height:auto;max-height:min(68vh,660px)}
+#pane{cursor:grab;touch-action:pan-y}
+#pane:active{cursor:grabbing}
+.fire{transform-origin:300px 470px;animation:sway 3.6s ease-in-out infinite alternate}
+@keyframes sway{0%{transform:skewX(-1.2deg) scaleY(.985)}45%{transform:skewX(.8deg) scaleY(1.01)}100%{transform:skewX(1.6deg) scaleY(.99)}}
+figcaption{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px 28px;align-items:center;padding-block:16px 40px;font-size:.94rem;line-height:1.45}
+figcaption label{display:block;color:var(--text);font-weight:600}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);cursor:pointer}
+
+.software{padding-block:clamp(56px,8vw,112px)}
+.software>p{max-width:34em;margin:16px 0 40px;font-size:1.1rem;color:var(--soft)}
+.software h3+p{margin-top:8px;color:var(--soft)}
+.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.software small{display:block;font-size:.9rem;margin-top:8px;color:var(--soft)}
+
+.contact{background:var(--cobalt);color:var(--white);padding-block:clamp(56px,8vw,112px)}
+.contact p{max-width:34em;margin-top:16px;font-size:1.15rem}
+.contact p a{color:var(--white);font-weight:600}
+.trackers{display:flex;flex-wrap:wrap;gap:8px clamp(24px,4vw,56px);margin-top:32px}
+.trackers a{display:inline-flex;align-items:center;min-height:44px;font:600 clamp(1.5rem,2.6vw,2.2rem)/1.15 var(--display);letter-spacing:-.02em;color:var(--lilac)}
+.about{padding-block:clamp(56px,8vw,112px)}
+.about h3{font-size:1.4rem;line-height:1.15}
+.about p{max-width:34em;margin-top:12px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px clamp(24px,4vw,64px);margin-top:28px}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-top:40px}
+.swatches li{font-size:.94rem;line-height:1.45;color:var(--soft)}
+.about .swatches span{display:block;height:72px;margin-bottom:12px;border:1px solid var(--rule);border-radius:4px}
+.swatches strong{display:block;font-weight:600;color:var(--text)}
+
+.contact ::selection,footer ::selection{background:var(--lilac);color:var(--ink)}
+.contact :focus-visible,footer :focus-visible{outline-color:var(--white)}
+
+article{padding-block:clamp(40px,6vw,80px)}
+article h2{font-size:1.6rem;margin-top:40px}
+article p{max-width:34em;margin-top:12px}
+
+/* Copy buttons, made by prefs.js. A block gets its own column for the button, which never covers the text. */
+.code{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start;margin:20px 0;background:var(--tint);border-radius:4px}
+.code>pre{margin:0}
+.copy{display:grid;place-items:center;width:44px;height:44px;margin-top:4px;padding:0;border:0;border-radius:4px;background:none;color:inherit;cursor:pointer}
+.copy:hover{color:var(--accent)}
+/* Inside a sentence the button sits over the padding of the command, so it never wraps to a line of its own. */
+code[data-copy]:has(.copy){padding-right:28px}
+code .copy{display:inline-grid;position:absolute;width:24px;height:24px;margin:0px 0 0 4px}
+.copy svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+code .copy svg{width:16px;height:16px}
+.copy.done path:first-child,.copy:not(.done) path:last-child{display:none}
+.code .copy-status:not(:empty){grid-column:1/-1;padding:0 16px 12px;font-size:.9rem}
+/* The tick shows success, so the word is for screen readers only. */
+.copy-status.done{position:absolute;width:1px;height:1px;padding:0!important;overflow:hidden;clip-path:inset(50%)}
+
+/* Top and bottom links, made by prefs.js. They sit in the page margin where it is wide enough. */
+.jump{position:fixed;z-index:8;top:calc(50% - 46px);right:clamp(4px,calc((var(--gutter) - 44px)/2),24px);display:grid;gap:4px}
+.jump a{display:grid;place-items:center;width:44px;height:44px;background:var(--tint);color:var(--text);border:1px solid var(--rule);border-radius:4px}
+.jump a:hover{background:var(--text);color:var(--ground)}
+.jump a[hidden]{visibility:hidden}
+.button:active,.jump a:active{transform:translateY(1px)}
+.jump svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+footer{background:var(--deep);color:var(--white)}
+.spectrum{display:block;width:100%;height:56px;fill:var(--lilac)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;padding-block:32px}
+footer img{display:block;height:32px;width:auto}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--white)}
+footer :is(img,.home)+a{margin-left:auto}
+
+@media(max-width:860px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:20px}
+  #flame{max-height:58vh}
+}
+@media(max-width:560px){
+  /* The links would cover the buttons of the first screen here, so they wait until the header is gone. */
+  .jump:has(:first-child[hidden]){display:none}
+  /* The theme button sits beside the name, which leaves the rows below to the links. */
+  header{position:relative}
+  header img[src*="/logo"]{height:clamp(26px,8vw,30px)}
+  header nav{flex-basis:100%;margin-left:0;gap:0 16px}
+  header nav button{position:absolute;top:16px;right:var(--gutter)}
+  .button{padding:0 20px}
+  figcaption{grid-template-columns:minmax(0,1fr)}
+  footer .wrap>:is(img,.home){flex-basis:100%}
+  footer img{width:auto;object-fit:contain;object-position:left}
+  footer :is(img,.home)+a{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fire{animation:none}}
+
+html,body{overflow-x:clip}
+body{font-family:var(--body);font-size:clamp(1.0625rem,1rem + .24vw,1.25rem);line-height:1.65}
+[data-theme=light]{--field:var(--paper);--ground:var(--white);--tint:var(--mist);--code:var(--paper)}
+h1,h2,h3{overflow-wrap:break-word;min-width:0}
+.wrap{padding-inline:max(var(--gutter),calc(50% - 600px))}
+header.wrap{padding-block:20px;font-size:1rem}
+header nav{gap:0 clamp(16px,2.4vw,36px)}
+header nav button{color:var(--accent)}
+.hero.wrap{padding-block:clamp(48px,6vw,96px) var(--space);column-gap:var(--column)}
+.hero h1{font-size:clamp(2.6rem,5vw,4.75rem);letter-spacing:-.04em;line-height:1.01}
+section.hero h1{font-size:clamp(2.8rem,5.9vw,5.5rem)}
+.hero>div>p{max-width:38ch;color:var(--soft);line-height:1.55}
+.hero .actions+p{font-size:1rem}
+.actions{align-items:center;margin-top:36px;gap:12px 24px}
+.button{justify-content:center;min-height:52px;font-size:1rem}
+.button:not(:first-child){border:0;padding-inline:0;color:var(--accent);text-decoration:underline;background:none}
+.button:not(:first-child):hover{color:var(--text)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.sodium{--outer:var(--yellow);--middle:var(--gold);--inner:var(--cream);--metal:var(--burner);--collar:var(--burner-collar)}
+.potassium{--outer:var(--violet);--middle:var(--ice);--inner:var(--white);--metal:var(--glass-metal);--collar:var(--glass-collar)}
+#flame{max-height:clamp(280px,58svh,560px)}
+section.hero figcaption{display:block;max-width:360px;margin:24px auto 0;padding:0}
+section.hero figcaption span{display:flex;align-items:center;gap:20px}
+figcaption label{flex:none}
+@media(min-width:861px){
+  section.hero{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);min-height:min(84svh,840px)}
+}
+@media(max-width:560px){
+  header.wrap{padding-block:16px}
+  header nav{gap:0 12px;font-size:.9375rem}
+  .hero.wrap{row-gap:48px}
+}
+
+/* Project index. Align previews, descriptions and examples across each pair. */
+.software,.about,.contact{padding-block:var(--space)}
+.software>p,.about>p{max-width:48ch;color:var(--soft);margin:24px 0 0}
+.software ul{display:grid;gap:20px;margin-top:40px}
+.software li{
+  display:grid;
+  gap:20px;
+  padding:clamp(20px,2.4vw,32px);
+  background:var(--field);
+  border:1px solid var(--rule);
+  border-radius:16px;
+  font-size:1.0625rem;
+  line-height:1.55;
+}
+.software h3{font-size:clamp(2rem,3vw,2.75rem);letter-spacing:-.04em}
+.software .links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px;font-size:1rem}
+.software li>div:last-child{border-top:1px solid var(--rule);padding-top:16px}
+.software code{display:block;color:var(--accent);font:500 .94rem/1.5 var(--mono);overflow-wrap:anywhere}
+.software .code{align-items:center;margin:0;background:none}
+.software .copy{margin:0}
+@media(min-width:760px){
+  .software ul{grid-template-columns:repeat(2,1fr)}
+  .software li{grid-row:span 3;grid-template-rows:subgrid}
+}
+@media(min-width:1040px){
+  .software ul{grid-template-columns:repeat(12,1fr)}
+  .software li{grid-column:span 6}
+  .software li:first-child,.software li:last-child{grid-column:span 7}
+  .software li:nth-child(2),.software li:nth-last-child(2){grid-column:span 5}
+}
+.trackers{gap:16px 40px}
+.why{grid-template-columns:minmax(0,1fr);gap:56px;margin-top:64px}
+.why>div{display:grid;gap:20px}
+.why p{margin:0;max-width:40ch}
+@media(min-width:861px){
+  .why>div{grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:var(--column)}
+  .why h3{grid-row:span 2}
+}
+.about h3{font-size:1.75rem}
+.swatches{margin-top:64px}
+.about .swatches span{height:clamp(80px,10vw,160px)}
+footer .wrap{padding-block:56px;font-size:1rem}
+article.wrap{padding-block:var(--space);min-height:70svh}
+article h2{margin-top:96px;padding-top:72px;border-top:1px solid var(--rule);font-size:2rem}
+article p{max-width:38ch;margin-top:28px;font-size:1.375rem;line-height:1.75}
+@media(min-width:861px){
+  .contact .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px var(--column)}
+  .contact h2{grid-row:span 3}
+  .contact p,.trackers{margin:0}
+  article.wrap{padding-inline:max(var(--gutter),calc(50% - 284px))}
+}
+
+/* Screenshots: one per theme. zoom.js opens them in a dialog. */
+[data-theme=light] .shot-dark,:root:not([data-theme=light]) .shot-light{display:none}
+.zoom{display:block;cursor:zoom-in}
+.lightbox{width:100%;height:100%;max-width:none;max-height:none;padding:16px;border:0;background:var(--scrim);cursor:zoom-out}
+.lightbox[open]{display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;place-items:center}
+.lightbox::backdrop{background:none}
+.lightbox :focus-visible{outline-color:var(--white)}
+.lightbox .button{justify-self:end;font:inherit;font-weight:600;cursor:pointer}
+.lightbox img{max-width:100%;max-height:100%}
+
+.software .zoom{margin:20px auto 0;width:fit-content;max-width:100%}
+.software .zoom img{display:block;width:auto;max-width:100%;height:auto;max-height:clamp(200px,21vw,292px);border:1px solid var(--rule);border-radius:8px}
+.software .zoom:hover img{border-color:var(--accent)}
+.software .zoom~small{text-align:center}
