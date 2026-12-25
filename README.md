@@ -21,7 +21,7 @@ Each push to `main` that changes `site/` publishes it to GitHub Pages at https:/
 | goFileServer | [kaliumsoft.dev/gofileserver/](https://kaliumsoft.dev/gofileserver/) | [`site/gofileserver/`](site/gofileserver/) |
 | goFileServer Sync | [kaliumsoft.dev/gofileserverclient/](https://kaliumsoft.dev/gofileserverclient/) | [`site/gofileserverclient/`](site/gofileserverclient/) |
 | Klotse | [kaliumsoft.dev/klotse/](https://kaliumsoft.dev/klotse/) | [`site/klotse/`](site/klotse/) |
-| KyroTerm | [kaliumsoft.dev/kyroterm/](https://kaliumsoft.dev/kyroterm/) | [`site/kyroterm/`](site/kyroterm/) |
+| KaliumTerm | [kaliumsoft.dev/kaliumterm/](https://kaliumsoft.dev/kaliumterm/) | [`site/kaliumterm/`](site/kaliumterm/) |
 | plex2ceol | [kaliumsoft.dev/plex2ceol/](https://kaliumsoft.dev/plex2ceol/) | [`site/plex2ceol/`](site/plex2ceol/) |
 | Tagalong | [kaliumsoft.dev/tagalong/](https://kaliumsoft.dev/tagalong/) | [`site/tagalong/`](site/tagalong/) |
 
