@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Kalium — Ink & Lilac",
+  "version": "1.0.0",
+  "description": "Kalium Software's ink, cobalt and lilac palette, with a dark toolbar and readable tabs.",
+  "theme": {
+    "colors": {
+      "frame": [34, 51, 166],
+      "frame_inactive": [23, 18, 43],
+      "toolbar": [23, 18, 43],
+      "tab_text": [239, 228, 252],
+      "tab_background_text": [255, 255, 255],
+      "bookmark_text": [239, 228, 252],
+      "toolbar_button_icon": [201, 164, 244],
+      "omnibox_background": [14, 10, 29],
+      "omnibox_text": [239, 228, 252],
+      "ntp_background": [23, 18, 43],
+      "ntp_text": [239, 228, 252],
+      "ntp_link": [201, 164, 244],
+      "ntp_header": [201, 164, 244]
+    },
+    "properties": {
+      "ntp_logo_alternate": 1
+    }
+  }
+}

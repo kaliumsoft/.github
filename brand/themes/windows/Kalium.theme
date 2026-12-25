@@ -1,0 +1,22 @@
+[Theme]
+DisplayName=Kalium - Ink & Lilac
+
+[Control Panel\Desktop]
+Wallpaper=%LOCALAPPDATA%\Microsoft\Windows\Themes\Kalium\wallpaper.png
+TileWallpaper=0
+WallpaperStyle=0
+
+[Control Panel\Colors]
+Background=23 18 43
+
+[VisualStyles]
+Path=%SystemRoot%\resources\themes\Aero\Aero.msstyles
+ColorStyle=NormalColor
+Size=NormalSize
+AutoColorization=0
+ColorizationColor=0xFFC9A4F4
+SystemMode=Dark
+AppMode=Dark
+
+[MasterThemeSelector]
+MTSM=DABJDKT

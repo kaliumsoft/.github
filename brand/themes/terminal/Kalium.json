@@ -1,0 +1,23 @@
+{
+  "name": "Kalium - Ink & Lilac",
+  "background": "#17122B",
+  "foreground": "#EFE4FC",
+  "cursorColor": "#C9A4F4",
+  "selectionBackground": "#2233A6",
+  "black": "#544E6B",
+  "red": "#F08FA3",
+  "green": "#9DD6AF",
+  "yellow": "#E6CD91",
+  "blue": "#9BAAFF",
+  "purple": "#C9A4F4",
+  "cyan": "#91D4DD",
+  "white": "#D3C9E6",
+  "brightBlack": "#9286AD",
+  "brightRed": "#FFADC0",
+  "brightGreen": "#B8ECC8",
+  "brightYellow": "#F5E0AE",
+  "brightBlue": "#BBC5FF",
+  "brightPurple": "#E0CDF7",
+  "brightCyan": "#B5EDF3",
+  "brightWhite": "#FFFFFF"
+}
