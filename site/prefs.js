@@ -32,16 +32,56 @@
     for (const link of document.querySelectorAll("a[hreflang]")) for (const type of ["click", "auxclick"])
       link.addEventListener(type, () => { try { localStorage.setItem("lang", link.hreflang); } catch {} });
 
-    // Scroll one screen without changing the address or browser history.
+    // Tap for one screen, hold for the beginning or end of the document.
     const jump = document.createElement("div");
     jump.className = "jump";
     const [up, down] = root.lang === "es" ? ["Subir una página", "Bajar una página"] : ["Page up", "Page down"];
     for (const [direction, label, path] of [[-1, up, "M12 19V5M5 12l7-7 7 7"], [1, down, "M12 5v14M5 12l7 7 7-7"]]) {
       const arrow = document.createElement("button");
       arrow.type = "button";
-      arrow.title = arrow.ariaLabel = label;
+      const hint = root.lang === "es"
+        ? (direction < 0 ? "Mantén pulsado para ir al principio" : "Mantén pulsado para ir al final")
+        : (direction < 0 ? "Hold to go to the top" : "Hold to go to the bottom");
+      arrow.ariaLabel = label;
+      arrow.ariaDescription = hint;
+      arrow.title = label + ". " + hint;
       arrow.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
-      arrow.addEventListener("click", () => window.scrollBy(0, direction * root.clientHeight));
+      const page = () => window.scrollBy(0, direction * root.clientHeight);
+      let timer, held = false;
+      const cancel = () => {
+        clearTimeout(timer);
+        timer = undefined;
+      };
+      const start = () => {
+        cancel();
+        held = false;
+        timer = setTimeout(() => {
+          held = true;
+          window.scrollTo(0, direction < 0 ? 0 : root.scrollHeight);
+        }, 500);
+      };
+      arrow.addEventListener("pointerdown", event => {
+        if (event.isPrimary && event.button === 0) start();
+      });
+      for (const event of ["pointerup", "pointerleave", "pointercancel", "blur"]) {
+        arrow.addEventListener(event, cancel);
+      }
+      window.addEventListener("blur", cancel);
+      arrow.addEventListener("click", event => {
+        // A pointer release after a hold can still generate a click.
+        if (!held || event.detail === 0) page();
+      });
+      arrow.addEventListener("keydown", event => {
+        if (event.key !== " " && event.key !== "Enter") return;
+        event.preventDefault();
+        if (!event.repeat) start();
+      });
+      arrow.addEventListener("keyup", event => {
+        if (event.key !== " " && event.key !== "Enter") return;
+        event.preventDefault();
+        if (timer !== undefined && !held) page();
+        cancel();
+      });
       jump.append(arrow);
     }
     document.body.append(jump);
