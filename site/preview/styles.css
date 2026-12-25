@@ -199,9 +199,11 @@ figcaption label{flex:none}
   font-size:1.0625rem;
   line-height:1.55;
 }
-.software h3{font-size:clamp(2rem,3vw,2.75rem);letter-spacing:-.04em}
+.software h3,.card-title{font:600 clamp(2rem,3vw,2.75rem)/1.04 var(--display);letter-spacing:-.04em;overflow-wrap:break-word}
+.software .back{display:contents}
+.card-title,.software .links button{display:none}
 .software .links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px;font-size:1rem}
-.software li>div:last-child{border-top:1px solid var(--rule);padding-top:16px}
+.software :is(li,.back)>div:has(code){border-top:1px solid var(--rule);padding-top:16px}
 .software code{display:block;color:var(--accent);font:500 .94rem/1.5 var(--mono);overflow-wrap:anywhere}
 .software .code{align-items:center;margin:0;background:none}
 .software .copy{margin:0}
@@ -214,6 +216,51 @@ figcaption label{flex:none}
   .software li{grid-column:span 6}
   .software li:first-child,.software li:last-child{grid-column:span 7}
   .software li:nth-child(2),.software li:nth-last-child(2){grid-column:span 5}
+}
+/* Keep the hover target still while the two faces rotate. */
+@media screen and (min-width:760px) and (hover:hover) and (pointer:fine){
+  .software li.flip{
+    grid-row:auto;
+    grid-template-rows:auto;
+    padding:0;
+    border:0;
+    background:none;
+    perspective:1400px;
+  }
+  .software li.flip>div{
+    grid-area:1/1;
+    padding:clamp(20px,2.4vw,32px);
+    border:1px solid var(--rule);
+    border-radius:inherit;
+    background:var(--field);
+    backface-visibility:hidden;
+  }
+  .software li.flip>div:first-child{transform:rotateY(var(--turn,0deg))}
+  .software li>.back{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    transform:rotateY(calc(var(--turn,0deg) - 180deg));
+  }
+  .software .back>div:last-child{margin-top:auto}
+  .card-title{display:block}
+  .software .links button{
+    display:inline-block;
+    min-height:44px;
+    padding:0;
+    border:0;
+    background:none;
+    color:var(--accent);
+    font:600 1rem var(--body);
+    text-decoration:underline;
+    text-underline-offset:.2em;
+    cursor:zoom-in;
+  }
+  .software li.flip:hover:not(:has(.zoom:focus-visible)),
+  .software li.flip:has(.back :focus-visible){--turn:180deg}
+  @media(prefers-reduced-motion:no-preference){
+    .software li.flip>div{transition:transform .4s ease-in-out}
+  }
 }
 .trackers{gap:16px 40px}
 .why{grid-template-columns:minmax(0,1fr);gap:56px;margin-top:64px}
