@@ -17,7 +17,7 @@
 @font-face{font-family:"Hanken fallback";src:local("Arial"),local("Liberation Sans");size-adjust:101.7%;ascent-override:98.4%;descent-override:29.8%;line-gap-override:0%}
 :root{
   color-scheme:dark;
-  --ink:#17122B;--cobalt:#2233A6;--lilac:#C9A4F4;--mist:#EFE4FC;
+  --ink:#17122B;--cobalt:#0047AB;--lilac:#C9A4F4;--mist:#EFE4FC;
   --ground:var(--ink);--field:#0E0A1D;--text:var(--mist);--soft:#B8AFD1;--accent:var(--lilac);--on-accent:var(--ink);
   --code:#2B2348;--tint:#2B2348;--rule:#453B66;--deep:#0E0A1D;--burner:#8F86AD;--burner-collar:#5D5578;
   --gutter:max(5vw,20px);--display:Familjen,"Familjen fallback",Arial,sans-serif;
@@ -77,12 +77,8 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);cur
 
 .software{padding-block:clamp(56px,8vw,112px)}
 .software>p{max-width:34em;margin:16px 0 40px;font-size:1.1rem;color:var(--soft)}
-.software li{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.5fr) minmax(0,1.1fr);gap:16px clamp(24px,4vw,64px);padding-block:32px;border-top:2px solid var(--text)}
-.software h3{font-size:clamp(1.9rem,3vw,2.6rem)}
 .software h3+p{margin-top:8px;color:var(--soft)}
-.software .links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:8px}
 .links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
-.software code{display:block;font:500 .88rem/1.4 var(--mono);overflow-wrap:anywhere;background:var(--code);padding:16px 16px;border-radius:4px}
 .software small{display:block;font-size:.9rem;margin-top:8px;color:var(--soft)}
 
 .contact{background:var(--cobalt);color:var(--white);padding-block:clamp(56px,8vw,112px)}
@@ -109,7 +105,6 @@ article p{max-width:34em;margin-top:12px}
 /* Copy buttons, made by prefs.js. A block gets its own column for the button, which never covers the text. */
 .code{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:start;margin:20px 0;background:var(--tint);border-radius:4px}
 .code>pre{margin:0}
-.software .code{margin:0;background:var(--code)}
 .copy{display:grid;place-items:center;width:44px;height:44px;margin-top:4px;padding:0;border:0;border-radius:4px;background:none;color:inherit;cursor:pointer}
 .copy:hover{color:var(--accent)}
 /* Inside a sentence the button sits over the padding of the command, so it never wraps to a line of its own. */
@@ -140,7 +135,6 @@ footer :is(img,.home)+a{margin-left:auto}
 @media(max-width:860px){
   .hero{grid-template-columns:minmax(0,1fr);padding-top:20px}
   #flame{max-height:58vh}
-  .software li{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:560px){
   /* The links would cover the buttons of the first screen here, so they wait until the header is gone. */
@@ -191,26 +185,83 @@ figcaption label{flex:none}
   .hero.wrap{row-gap:48px}
 }
 
-/* Project index. Keep the example beside its own description. */
+/* Project index. Align previews, descriptions and examples across each pair. */
 .software,.about,.contact{padding-block:var(--space)}
 .software>p,.about>p{max-width:48ch;color:var(--soft);margin:24px 0 0}
-.software ul{margin-top:clamp(48px,6vw,88px)}
+.software ul{display:grid;gap:20px;margin-top:40px}
 .software li{
-  grid-template-columns:minmax(0,2fr) minmax(0,3fr);
-  gap:40px var(--column);
-  border-top:1px solid var(--rule);
-  padding-block:clamp(56px,7vw,104px);
+  display:grid;
+  gap:20px;
+  padding:clamp(20px,2.4vw,32px);
+  background:var(--field);
+  border:1px solid var(--rule);
+  border-radius:16px;
+  font-size:1.0625rem;
+  line-height:1.55;
 }
-.software li>div:nth-child(2)>p:first-child{max-width:44ch}
-.software li:last-child{padding-bottom:0}
-.software li>div:first-child{grid-row:span 2}
-.software h3{font-size:clamp(2rem,4vw,3.75rem);letter-spacing:-.04em}
-.software h3+p{margin-top:16px}
-.software .links{margin-top:20px;font-size:1rem}
-.software code,.software .code{background:var(--ground)}
-.software li>div:last-child{border-inline-start:3px solid var(--accent);padding-inline-start:20px}
-.software code{color:var(--accent);padding:12px 0;font-size:1rem}
-.software small{margin-top:8px;max-width:40ch}
+.software h3,.card-title{font:600 clamp(2rem,3vw,2.75rem)/1.04 var(--display);letter-spacing:-.04em;overflow-wrap:break-word}
+.software .back{display:contents}
+.card-title,.software .links button{display:none}
+.software .links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px;font-size:1rem}
+.software :is(li,.back)>div:has(code){border-top:1px solid var(--rule);padding-top:16px}
+.software code{display:block;color:var(--accent);font:500 .94rem/1.5 var(--mono);overflow-wrap:anywhere}
+.software .code{align-items:center;margin:0;background:none}
+.software .copy{margin:0}
+@media(min-width:760px){
+  .software ul{grid-template-columns:repeat(2,1fr)}
+  .software li{grid-row:span 3;grid-template-rows:subgrid}
+}
+@media(min-width:1040px){
+  .software ul{grid-template-columns:repeat(12,1fr)}
+  .software li{grid-column:span 6}
+  .software li:first-child,.software li:last-child{grid-column:span 7}
+  .software li:nth-child(2),.software li:nth-last-child(2){grid-column:span 5}
+}
+/* Keep the hover target still while the two faces rotate. */
+@media screen and (min-width:760px) and (hover:hover) and (pointer:fine){
+  .software li.flip{
+    grid-row:auto;
+    grid-template-rows:auto;
+    padding:0;
+    border:0;
+    background:none;
+    perspective:1400px;
+  }
+  .software li.flip>div{
+    grid-area:1/1;
+    padding:clamp(20px,2.4vw,32px);
+    border:1px solid var(--rule);
+    border-radius:inherit;
+    background:var(--field);
+    backface-visibility:hidden;
+  }
+  .software li.flip>div:first-child{transform:rotateY(var(--turn,0deg))}
+  .software li>.back{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    transform:rotateY(calc(var(--turn,0deg) - 180deg));
+  }
+  .software .back>div:last-child{margin-top:auto}
+  .card-title{display:block}
+  .software .links button{
+    display:inline-block;
+    min-height:44px;
+    padding:0;
+    border:0;
+    background:none;
+    color:var(--accent);
+    font:600 1rem var(--body);
+    text-decoration:underline;
+    text-underline-offset:.2em;
+    cursor:zoom-in;
+  }
+  .software li.flip:hover:not(:has(.zoom:focus-visible)),
+  .software li.flip:has(.back :focus-visible){--turn:180deg}
+  @media(prefers-reduced-motion:no-preference){
+    .software li.flip>div{transition:transform .4s ease-in-out}
+  }
+}
 .trackers{gap:16px 40px}
 .why{grid-template-columns:minmax(0,1fr);gap:56px;margin-top:64px}
 .why>div{display:grid;gap:20px}
@@ -232,10 +283,6 @@ article p{max-width:38ch;margin-top:28px;font-size:1.375rem;line-height:1.75}
   .contact p,.trackers{margin:0}
   article.wrap{padding-inline:max(var(--gutter),calc(50% - 284px))}
 }
-@media(max-width:860px){
-  .software li{grid-template-columns:minmax(0,1fr);row-gap:24px}
-  .software li>div:first-child{grid-row:auto}
-}
 
 /* Screenshots: one per theme. zoom.js opens them in a dialog. */
 [data-theme=light] .shot-dark,:root:not([data-theme=light]) .shot-light{display:none}
@@ -247,9 +294,7 @@ article p{max-width:38ch;margin-top:28px;font-size:1.375rem;line-height:1.75}
 .lightbox .button{justify-self:end;font:inherit;font-weight:600;cursor:pointer}
 .lightbox img{max-width:100%;max-height:100%}
 
-.software .zoom{margin-top:24px;width:min(100%,320px);max-width:fit-content}
-.software .zoom img{display:block;width:auto;max-width:100%;height:auto;max-height:208px;border:1px solid var(--rule);border-radius:8px}
+.software .zoom{margin:20px auto 0;width:fit-content;max-width:100%}
+.software .zoom img{display:block;width:auto;max-width:100%;height:auto;max-height:clamp(200px,21vw,292px);border:1px solid var(--rule);border-radius:8px}
 .software .zoom:hover img{border-color:var(--accent)}
-@media(max-width:560px){
-  .software .zoom{width:min(320px,calc(100% - 36px))}
-}
+.software .zoom~small{text-align:center}
