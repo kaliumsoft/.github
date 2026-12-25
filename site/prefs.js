@@ -32,21 +32,27 @@
     for (const link of document.querySelectorAll("a[hreflang]")) for (const type of ["click", "auxclick"])
       link.addEventListener(type, () => { try { localStorage.setItem("lang", link.hreflang); } catch {} });
 
-    // Links to the top and bottom of the page. Each one hides while its end of the page is in view.
-    const footer = document.querySelector("footer");
-    footer.id = "bottom";
-    const jump = document.createElement("nav");
+    // Scroll one screen without changing the address or browser history.
+    const jump = document.createElement("div");
     jump.className = "jump";
-    const [name, top, bottom] = root.lang === "es" ? ["Ir a", "Ir arriba", "Ir abajo"] : ["Jump to", "Go to top", "Go to bottom"];
-    jump.ariaLabel = name;
-    jump.innerHTML = [["top", top, "M12 19V5M5 12l7-7 7 7"], ["bottom", bottom, "M12 5v14M5 12l7 7 7-7"]].map(([id, label, d]) =>
-      `<a href="#${id}" title="${label}" aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg></a>`).join("");
+    const [up, down] = root.lang === "es" ? ["Subir una página", "Bajar una página"] : ["Page up", "Page down"];
+    for (const [direction, label, path] of [[-1, up, "M12 19V5M5 12l7-7 7 7"], [1, down, "M12 5v14M5 12l7 7 7-7"]]) {
+      const arrow = document.createElement("button");
+      arrow.type = "button";
+      arrow.title = arrow.ariaLabel = label;
+      arrow.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+      arrow.addEventListener("click", () => window.scrollBy(0, direction * root.clientHeight));
+      jump.append(arrow);
+    }
     document.body.append(jump);
-    const ends = [document.querySelector("header"), footer];
-    const watch = new IntersectionObserver(seen => {
-      for (const end of seen) jump.children[ends.indexOf(end.target)].hidden = end.isIntersecting;
-    });
-    for (const end of ends) watch.observe(end);
+    const updateArrows = () => {
+      jump.firstElementChild.hidden = scrollY <= 0;
+      jump.lastElementChild.hidden = scrollY + root.clientHeight >= root.scrollHeight - 1;
+    };
+    addEventListener("scroll", updateArrows, { passive: true });
+    addEventListener("resize", updateArrows);
+    new ResizeObserver(updateArrows).observe(document.body);
+    updateArrows();
 
     // Marks the section being read in the list beside a long page.
     const links = [...document.querySelectorAll(".side a")];

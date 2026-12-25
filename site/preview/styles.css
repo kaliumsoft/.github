@@ -117,12 +117,12 @@ code .copy svg{width:16px;height:16px}
 /* The tick shows success, so the word is for screen readers only. */
 .copy-status.done{position:absolute;width:1px;height:1px;padding:0!important;overflow:hidden;clip-path:inset(50%)}
 
-/* Top and bottom links, made by prefs.js. They sit in the page margin where it is wide enough. */
+/* Page up and down buttons, made by prefs.js. They sit in the page margin where it is wide enough. */
 .jump{position:fixed;z-index:8;top:calc(50% - 46px);right:clamp(4px,calc((var(--gutter) - 44px)/2),24px);display:grid;gap:4px}
-.jump a{display:grid;place-items:center;width:44px;height:44px;background:var(--tint);color:var(--text);border:1px solid var(--rule);border-radius:4px}
-.jump a:hover{background:var(--text);color:var(--ground)}
-.jump a[hidden]{visibility:hidden}
-.button:active,.jump a:active{transform:translateY(1px)}
+.jump button{cursor:pointer;padding:0;display:grid;place-items:center;width:44px;height:44px;background:var(--tint);color:var(--text);border:1px solid var(--rule);border-radius:4px}
+.jump button:hover{background:var(--text);color:var(--ground)}
+.jump button[hidden]{visibility:hidden}
+.button:active,.jump button:active{transform:translateY(1px)}
 .jump svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 footer{background:var(--deep);color:var(--white)}
@@ -137,7 +137,7 @@ footer :is(img,.home)+a{margin-left:auto}
   #flame{max-height:58vh}
 }
 @media(max-width:560px){
-  /* The links would cover the buttons of the first screen here, so they wait until the header is gone. */
+  /* Keep the arrows clear of the first screen’s actions until scrolling starts. */
   .jump:has(:first-child[hidden]){display:none}
   /* The theme button sits beside the name, which leaves the rows below to the links. */
   header{position:relative}
