@@ -40,11 +40,11 @@
     <h1>Your goFileServer folders, on your computer</h1>
     <p>Pick folders on your <a href="../gofileserver/">goFileServer</a> and keep local copies in sync, both ways. When the same file changes in two places, both versions stay until you decide.</p>
     <div class="actions">
-      <a class="button" href="https://github.com/kaliumsoft/KaliumDrive/releases/download/v0.2.3/gofileserver-sync-linux-amd64.tar.gz">Download for Linux</a>
-      <a class="button" href="https://github.com/kaliumsoft/KaliumDrive/releases/download/v0.2.3/gofileserver-sync-windows-amd64.zip">Download for Windows</a>
-      <a class="button" href="https://github.com/kaliumsoft/KaliumDrive/releases/download/v0.2.3/gofileserver-sync-macos-universal.tar.gz">Download for macOS</a>
+      <a class="button" href="https://github.com/kaliumsoft/KaliumDrive/releases/latest/download/kaliumdrive-linux-install.sh">Download for Linux</a>
+      <a class="button" href="https://github.com/kaliumsoft/KaliumDrive/releases/latest/download/kaliumdrive-windows-amd64-setup.exe">Download for Windows</a>
+      <a class="button" href="https://github.com/kaliumsoft/KaliumDrive/releases/latest/download/kaliumdrive-macos-universal.dmg">Download for macOS</a>
     </div>
-    <p><small>These downloads are GoFileServer Sync v0.2.3, the last release before the rename. Linux and Windows require x86-64. Keep a backup of anything you sync.</small></p>
+    <p><small>KaliumDrive was called GoFileServer Sync. Linux runs on x86-64 and ARM64, Windows on x86-64. Keep a backup of anything you sync.</small></p>
   </div>
   <figure>
     <a class="zoom shot-dark" href="screenshots/sync-dark.webp" title="Click to enlarge"><img src="screenshots/sync-dark.webp" alt="Sync activity showing Documents downloading a file, Projects waiting and Photos paused" width="960" height="778"></a>
@@ -85,36 +85,35 @@
 
   <section id="cli">
     <h2>Also a command line</h2>
-    <p>KaliumDrive uses the same settings on the desktop and command line. In v0.2.3, use the commands below. In newer builds, replace <code>gofileserver-sync</code> with <code>kaliumdrive</code>.</p>
-    <pre tabindex="0"><code>gofileserver-sync add-account https://files.example.org alice
-gofileserver-sync accounts
-gofileserver-sync add-mapping ACCOUNT_ID Documents/Projects ~/Projects
-gofileserver-sync sync --verbose --progress</code></pre>
+    <p>KaliumDrive uses the same settings on the desktop and command line. On Windows, use <code>kaliumdrive-cli</code> in a terminal.</p>
+    <pre tabindex="0"><code>kaliumdrive add-account https://files.example.org alice
+kaliumdrive accounts
+kaliumdrive add-mapping ACCOUNT_ID Documents/Projects ~/Projects
+kaliumdrive sync --verbose --progress</code></pre>
     <p>On macOS, the program is inside the app:</p>
-    <pre tabindex="0"><code>"/Applications/GoFileServer Sync.app/Contents/MacOS/GoFileServer Sync" sync</code></pre>
+    <pre tabindex="0"><code>"/Applications/KaliumDrive.app/Contents/MacOS/KaliumDrive" sync</code></pre>
   </section>
 </div>
 
   <section class="band wrap" id="install">
     <h2>Install</h2>
-    <p>Check the <a href="https://github.com/kaliumsoft/KaliumDrive/releases/latest">latest release</a> for KaliumDrive installers. The archive instructions below apply to v0.2.3.</p>
-    <p>For KaliumDrive, use Windows setup, drag the app from the macOS disk image to Applications, or choose a Linux DEB, RPM or shell installer for x86-64 or ARM64. Quit GoFileServer Sync before switching. KaliumDrive imports your existing accounts and folder settings on first launch.</p>
+    <p>If you use GoFileServer Sync, quit it first. KaliumDrive takes over your accounts, folders and passwords on the first start. Then remove the old program yourself.</p>
     <div class="cols">
       <div>
         <h3>Linux</h3>
         <p>Needs GTK 4.14 or later and WebKitGTK 6.0. On Debian and Ubuntu:</p>
         <pre tabindex="0"><code>sudo apt install libwebkitgtk-6.0-4
-tar xzf gofileserver-sync-linux-amd64.tar.gz
-./gofileserver-sync-linux-amd64/gofileserver-sync</code></pre>
+sh kaliumdrive-linux-install.sh --user</code></pre>
+        <p>To install for all users, run it with <code>sudo</code> and without <code>--user</code>. DEB, RPM and portable archives are on the <a href="https://github.com/kaliumsoft/KaliumDrive/releases/latest">release page</a>.</p>
       </div>
       <div>
         <h3>Windows 10 and 11</h3>
-        <p>Unzip and run <code>gofileserver-sync.exe</code>. It needs the <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Runtime</a>, which Windows 11 includes.</p>
+        <p>Run the setup program. A portable ZIP is on the <a href="https://github.com/kaliumsoft/KaliumDrive/releases/latest">release page</a>. KaliumDrive needs the <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Runtime</a>, which Windows 11 includes.</p>
         <p>The program is not code-signed, so Windows may warn you the first time.</p>
       </div>
       <div>
         <h3>macOS 13 and later</h3>
-        <p>Unpack the archive and move GoFileServer Sync to Applications. One app covers Apple Silicon and Intel, but it has not been run on an Intel Mac.</p>
+        <p>Open the disk image and drag KaliumDrive to Applications. One app covers Apple Silicon and Intel. Version 0.3.0 passed automatic tests on Apple Silicon, but nobody has used its window on a Mac yet, and the Intel version has not been run.</p>
         <p>Apple has not notarised the app, so macOS blocks the first start. Choose <em>Done</em>, then <em>Open Anyway</em> in System Settings under Privacy &amp; Security. Allow local network access if your server is in your network.</p>
       </div>
       <div>
