@@ -26,7 +26,7 @@ LINES = [(404.4, 5), (509, 1), (534, 1.5), (580.2, 2), (693, 1.5), (766.5, 2.6),
 PROJECTS = {
     "dvbbridge": ("DVB Bridge", "Broadcast TV, on your network"),
     "gofileserver": ("goFileServer", "Self-hosted file server"),
-    "gofileserverclient": ("goFileServer Sync", "Your goFileServer folders, on your computer"),
+    "kaliumdrive": ("KaliumDrive", "Your goFileServer folders, on your computer"),
     "klotse": ("Klotse", "Manage Kubernetes clusters from your desktop"),
     "kaliumterm": ("KaliumTerm", "All your servers in one window"),
     "plex2ceol": ("plex2ceol", "Plex music on your Denon CEOL"),
