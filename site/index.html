@@ -77,7 +77,7 @@
 </section>
 
 <section class="software wrap" id="software">
-  <h2>Six projects</h2>
+  <h2>Seven projects</h2>
   <p>The source is on GitHub. Each project installs on hardware you control.</p>
   <ul>
     <li>
@@ -104,9 +104,19 @@
         <a class="zoom shot-light" href="assets/previews/gofileserver-light.webp" title="Enlarge image"><img src="assets/previews/gofileserver-light.webp" alt="Folders, files and version controls in goFileServer" width="1280" height="800" loading="lazy"></a>
         <small>Version 1.1 preview with sample data</small>
       </div>
-      <div><p>Store, share and sync files via browser or Nextcloud desktop. Restore deleted files and earlier versions from local disks or S3-compatible storage. Manage the storage lifecycle with continuous mirroring and manual tiering.</p>
-        <p class="links"><a href="gofileserver/">goFileServer website</a><a href="gofileserver/#install">Install</a><a href="https://github.com/kaliumsoft/goFileServer">Source</a><a href="kaliumdrive/">KaliumDrive</a></p></div>
+      <div><p>Store, share and sync files via browser, KaliumDrive or Nextcloud desktop. Restore deleted files and earlier versions from local disks or S3-compatible storage. Manage the storage lifecycle with continuous mirroring and manual tiering.</p>
+        <p class="links"><a href="gofileserver/">goFileServer website</a><a href="gofileserver/#install">Install</a><a href="https://github.com/kaliumsoft/goFileServer">Source</a></p></div>
       <div><code data-copy>docker pull ghcr.io/kaliumsoft/gofileserver</code><small>Gets the server image. SQLite or PostgreSQL. AGPL&nbsp;3.0.</small></div>
+    </li>
+    <li>
+      <div><h3>KaliumDrive</h3><p>Desktop sync client</p>
+        <a class="zoom shot-dark" href="kaliumdrive/screenshots/sync-dark.webp" title="Enlarge image"><img src="kaliumdrive/screenshots/sync-dark.webp" alt="KaliumDrive sync activity with three sync folders" width="1920" height="1742" loading="lazy"></a>
+        <a class="zoom shot-light" href="kaliumdrive/screenshots/sync-light.webp" title="Enlarge image"><img src="kaliumdrive/screenshots/sync-light.webp" alt="KaliumDrive sync activity with three sync folders" width="1920" height="1742" loading="lazy"></a>
+        <small>App screenshot with sample data</small>
+      </div>
+      <div><p>Keeps folders in sync both ways with goFileServer, Nextcloud and ownCloud. Conflicting edits stay on both sides until you decide.</p>
+        <p class="links"><a href="kaliumdrive/">KaliumDrive website</a><a href="kaliumdrive/#install">Install</a><a href="https://github.com/kaliumsoft/KaliumDrive">Source</a></p></div>
+      <div><code>kaliumdrive sync --verbose --progress</code><small>It syncs from the command line too. Windows, macOS and Linux. AGPL&nbsp;3.0.</small></div>
     </li>
     <li>
       <div><h3>DVB Bridge</h3><p>Network TV tuner</p>

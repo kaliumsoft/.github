@@ -210,12 +210,14 @@ figcaption label{flex:none}
 @media(min-width:760px){
   .software ul{grid-template-columns:repeat(2,1fr)}
   .software li{grid-row:span 3;grid-template-rows:subgrid}
+  .software li:last-child{grid-column:span 2}
 }
 @media(min-width:1040px){
   .software ul{grid-template-columns:repeat(12,1fr)}
   .software li{grid-column:span 6}
-  .software li:first-child,.software li:last-child{grid-column:span 7}
-  .software li:nth-child(2),.software li:nth-last-child(2){grid-column:span 5}
+  .software li:first-child{grid-column:span 7}
+  .software li:nth-child(2){grid-column:span 5}
+  .software li:nth-child(n+5){grid-column:span 4}
 }
 /* Keep the hover target still while the two faces rotate. */
 @media screen and (min-width:760px) and (hover:hover) and (pointer:fine){

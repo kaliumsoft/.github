@@ -77,7 +77,7 @@
 </section>
 
 <section class="software wrap" id="software">
-  <h2>Seis proyectos</h2>
+  <h2>Siete proyectos</h2>
   <p>El código está en GitHub. Todos se instalan en equipos que controlas tú.</p>
   <ul>
     <li>
@@ -104,9 +104,19 @@
         <a class="zoom shot-light" href="../assets/previews/gofileserver-light.webp" title="Ampliar imagen"><img src="../assets/previews/gofileserver-light.webp" alt="Carpetas, archivos y controles de versiones en goFileServer" width="1280" height="800" loading="lazy"></a>
         <small>Vista previa de la versión 1.1 con datos de ejemplo</small>
       </div>
-      <div><p>Guarda, comparte y sincroniza archivos con el navegador o Nextcloud de escritorio. Recupera archivos borrados y versiones anteriores en discos locales o almacenamiento compatible con S3. Gestiona el ciclo de vida de los datos con copias en espejo continuas y traslados manuales entre niveles de almacenamiento.</p>
-        <p class="links"><a href="../gofileserver/">Web de goFileServer</a><a href="../gofileserver/#install">Instalar</a><a href="https://github.com/kaliumsoft/goFileServer">Código</a><a href="../kaliumdrive/">KaliumDrive</a></p></div>
+      <div><p>Guarda, comparte y sincroniza archivos con el navegador, KaliumDrive o Nextcloud de escritorio. Recupera archivos borrados y versiones anteriores en discos locales o almacenamiento compatible con S3. Gestiona el ciclo de vida de los datos con copias en espejo continuas y traslados manuales entre niveles de almacenamiento.</p>
+        <p class="links"><a href="../gofileserver/">Web de goFileServer</a><a href="../gofileserver/#install">Instalar</a><a href="https://github.com/kaliumsoft/goFileServer">Código</a></p></div>
       <div><code data-copy>docker pull ghcr.io/kaliumsoft/gofileserver</code><small>Descarga la imagen del servidor. SQLite o PostgreSQL. AGPL&nbsp;3.0.</small></div>
+    </li>
+    <li>
+      <div><h3>KaliumDrive</h3><p>Cliente de sincronización de escritorio</p>
+        <a class="zoom shot-dark" href="../kaliumdrive/screenshots/sync-dark.webp" title="Ampliar imagen"><img src="../kaliumdrive/screenshots/sync-dark.webp" alt="Actividad de KaliumDrive con tres carpetas de sincronización" width="1920" height="1742" loading="lazy"></a>
+        <a class="zoom shot-light" href="../kaliumdrive/screenshots/sync-light.webp" title="Ampliar imagen"><img src="../kaliumdrive/screenshots/sync-light.webp" alt="Actividad de KaliumDrive con tres carpetas de sincronización" width="1920" height="1742" loading="lazy"></a>
+        <small>Captura de la aplicación con datos de ejemplo</small>
+      </div>
+      <div><p>Mantiene carpetas sincronizadas en ambos sentidos con goFileServer, Nextcloud y ownCloud. Si hay cambios en conflicto, se conservan en ambos lados hasta que decidas.</p>
+        <p class="links"><a href="../kaliumdrive/">Web de KaliumDrive</a><a href="../kaliumdrive/#install">Instalar</a><a href="https://github.com/kaliumsoft/KaliumDrive">Código</a></p></div>
+      <div><code>kaliumdrive sync --verbose --progress</code><small>También sincroniza desde la línea de comandos. Windows, macOS y Linux. AGPL&nbsp;3.0.</small></div>
     </li>
     <li>
       <div><h3>DVB Bridge</h3><p>Sintonizador de TV en red</p>
