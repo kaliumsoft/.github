@@ -13,7 +13,7 @@ Preview the site:
 python3 -m http.server -d site 8000
 ```
 
-Each push to `main` that changes `site/` publishes it to GitHub Pages at https://kaliumsoft.dev/. To publish by hand, run the **Website** workflow.
+Each push to `master` that changes `site/` publishes it to GitHub Pages at https://kaliumsoft.dev/. To publish by hand, run the **Website** workflow.
 
 | Project | Website | Source |
 | --- | --- | --- |
