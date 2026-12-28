@@ -75,9 +75,10 @@
 
   <section id="screens">
       <h2>See it at work</h2>
-      <p>The app itself, with invented hosts. Pick a screen, then click it to enlarge.</p>
+      <p>Pick a screen, then click it to enlarge.</p>
       <div class="shots-tabs" role="tablist" aria-label="Screens">
         <button type="button" role="tab" id="tab-terminals" aria-controls="shot-terminals" aria-selected="true">Terminals</button>
+        <button type="button" role="tab" id="tab-mvs" aria-controls="shot-mvs" aria-selected="false" tabindex="-1">MVS 3270</button>
         <button type="button" role="tab" id="tab-home" aria-controls="shot-home" aria-selected="false" tabindex="-1">Hosts</button>
         <button type="button" role="tab" id="tab-connect" aria-controls="shot-connect" aria-selected="false" tabindex="-1">Connect</button>
         <button type="button" role="tab" id="tab-hostkey" aria-controls="shot-hostkey" aria-selected="false" tabindex="-1">Host key check</button>
@@ -90,6 +91,13 @@
         <a class="zoom shot-dark" href="screenshots/terminals-dark.png" title="Click to enlarge"><img src="screenshots/terminals-dark.png" alt="Two terminals side by side: an SSH session on a build server and a local shell" width="2160" height="1320" loading="lazy"></a>
         <a class="zoom shot-light" href="screenshots/terminals-light.png" title="Click to enlarge"><img src="screenshots/terminals-light.png" alt="Two terminals side by side: an SSH session on a build server and a local shell" width="2160" height="1320" loading="lazy"></a>
         <figcaption>An SSH session next to a local shell. Each tab shows whether its session is connected.</figcaption>
+        </figure>
+      </div>
+
+      <div role="tabpanel" tabindex="0" id="shot-mvs" aria-labelledby="tab-mvs" hidden>
+        <figure>
+        <a class="zoom" href="screenshots/tk5-logon.png" title="Click to enlarge"><img src="screenshots/tk5-logon.png" alt="MVS 3.8j TK5 logon screen with the TK5 banner and Logon prompt" width="832" height="512" loading="lazy"></a>
+        <figcaption>The MVS 3.8j logon screen on TK5, rendered by <a href="https://github.com/kaliumsoft/Kalium3270">Kalium3270</a>.</figcaption>
         </figure>
       </div>
 
