@@ -16,6 +16,7 @@ Kalium Software is one developer's hobby: native desktop apps and self-hosted se
 | [DVB Bridge](https://github.com/kaliumsoft/dvbbridge) | Turns a USB DVB-T/T2 tuner into a network tuner | Linux | AGPL 3.0 |
 | [Tagalong](https://github.com/kaliumsoft/tagalong) | Camera companion, tested with the Nikon D780 only | Android | Apache 2.0 |
 | [plex2ceol](https://github.com/kaliumsoft/plex2ceol) | Plays Plex music on a Denon CEOL, with a web remote | Docker | AGPL 3.0 |
+| [Kalium3270](https://github.com/kaliumsoft/Kalium3270) | TN3270 / TN3270E client library (early) | Go | AGPL 3.0 |
 
 Install guides and screenshots are on [kaliumsoft.dev](https://kaliumsoft.dev/), also [in Spanish](https://kaliumsoft.dev/es/).
 
