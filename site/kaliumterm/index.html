@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KaliumTerm | native SSH, Telnet, Serial and SFTP terminal</title>
+<title>KaliumTerm | native SSH, Telnet, TN3270, Serial and SFTP terminal</title>
 <link rel="canonical" href="https://kaliumsoft.dev/kaliumterm/">
-<meta name="description" content="KaliumTerm is a native desktop terminal workspace written in Go: SSH, Telnet, Serial, SFTP and local shells in tabs and split panes, with a host library and 17 color schemes.">
+<meta name="description" content="KaliumTerm is a native desktop terminal workspace written in Go. Open SSH, Telnet, TN3270, Serial, SFTP and local shells in tabs and split panes, with a host library and 17 color schemes.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KaliumTerm">
-<meta property="og:description" content="SSH, Telnet, serial and SFTP sessions next to local shells, in one native window.">
+<meta property="og:description" content="SSH, Telnet, TN3270, serial and SFTP sessions next to local shells, in one native window.">
 <meta property="og:url" content="https://kaliumsoft.dev/kaliumterm/">
 <meta property="og:image" content="https://kaliumsoft.dev/assets/og-kaliumterm.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -43,7 +43,7 @@
 <div class="hero wrap">
   <div>
     <h1>All your servers in one window</h1>
-    <p>KaliumTerm opens SSH, Telnet, Serial and SFTP sessions next to local shells, in tabs and split panes. It is a native app with no webview, and its terminals render with libghostty-vt.</p>
+    <p>KaliumTerm opens SSH, Telnet, TN3270, Serial and SFTP sessions next to local shells, in tabs and split panes. It is a native app with no webview, and its terminals render with libghostty-vt.</p>
     <div class="actions">
       <a class="button" href="#get-started">Download</a>
       <a class="button" href="#features">See what it does</a>
@@ -63,6 +63,7 @@
     <div class="cards">
       <details class="feature"><summary><h3>A real native window</h3></summary><p>Built with MyGo in native UI mode. Its own title bar, tabs with a status dot for each session, and a menu bar with shortcuts. Double-click the empty tab bar for a new local shell. The About box has a Check for updates button, build details for bug reports, and the license.</p></details>
       <details class="feature"><summary><h3>SSH, Telnet, Serial, SFTP</h3></summary><p>SSH, port forwarding and SFTP run on the system OpenSSH client. SFTP stays connected while you browse, keeps many transfers in flight on slow links, and keeps file permissions. Start it from a session tab's menu. Serial ports and local shells use the operating system directly.</p></details>
+      <details class="feature"><summary><h3>3270 mainframe sessions</h3></summary><p>Choose <strong>3270</strong> in Quick Connect or save a host in the Library. For a local TK5 system, try <code>localhost</code> on port <code>3270</code>. Port <code>992</code> uses TLS. Select a saved local SSH forward to start it before connecting. KaliumTerm waits for the forward, then dials the host and port you entered.</p></details>
       <details class="feature"><summary><h3>Split panes</h3></summary><p>Split side by side or top and bottom, then drag the divider. Undock a session into a window of its own and dock it back later.</p></details>
       <details class="feature"><summary><h3>A library of saved hosts</h3></summary><p>Hosts, keys, identities, port forwards, snippets, known hosts and session logs. Import OpenSSH config, PuTTY sessions or Termius data.</p></details>
       <details class="feature"><summary><h3>Strict host keys</h3></summary><p>An unknown or changed host key stops the connection. KaliumTerm scans the keys and shows their fingerprints, and you choose whether to trust them.</p></details>
@@ -104,7 +105,7 @@
         <figure>
         <a class="zoom shot-dark" href="screenshots/connect-dark.png" title="Click to enlarge"><img src="screenshots/connect-dark.png" alt="The Connect dialog with protocol, host and port fields over two open terminals" width="2160" height="1320" loading="lazy"></a>
         <a class="zoom shot-light" href="screenshots/connect-light.png" title="Click to enlarge"><img src="screenshots/connect-light.png" alt="The Connect dialog with protocol, host and port fields over two open terminals" width="2160" height="1320" loading="lazy"></a>
-        <figcaption>Connect over SSH, Telnet or a serial port without saving the host first.</figcaption>
+        <figcaption>Connect over SSH, Telnet, TN3270 or a serial port without saving the host first.</figcaption>
         </figure>
       </div>
 
