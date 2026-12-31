@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KaliumTerm | native SSH, Telnet, TN3270, Serial and SFTP terminal</title>
+<title>KaliumTerm | native SSH, Telnet, TN3270, TN5250 (AS/400), Serial and SFTP terminal</title>
 <link rel="canonical" href="https://kaliumsoft.dev/kaliumterm/">
-<meta name="description" content="KaliumTerm is a native desktop terminal workspace written in Go. Open SSH, Telnet, TN3270, Serial, SFTP and local shells in tabs and split panes, with a host library and 17 color schemes.">
+<meta name="description" content="KaliumTerm is a native desktop terminal workspace written in Go. Open SSH, Telnet, TN3270, TN5250 (IBM i, AS/400), Serial, SFTP and local shells in tabs and split panes, with a host library and 17 color schemes.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KaliumTerm">
-<meta property="og:description" content="SSH, Telnet, TN3270, serial and SFTP sessions next to local shells, in one native window.">
+<meta property="og:description" content="SSH, Telnet, TN3270, TN5250, serial and SFTP sessions next to local shells, in one native window.">
 <meta property="og:url" content="https://kaliumsoft.dev/kaliumterm/">
 <meta property="og:image" content="https://kaliumsoft.dev/assets/og-kaliumterm.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -43,7 +43,7 @@
 <div class="hero wrap">
   <div>
     <h1>All your servers in one window</h1>
-    <p>KaliumTerm opens SSH, Telnet, TN3270, Serial and SFTP sessions next to local shells, in tabs and split panes. It is a native app with no webview, and its terminals render with libghostty-vt.</p>
+    <p>KaliumTerm opens SSH, Telnet, TN3270, TN5250, Serial and SFTP sessions next to local shells, in tabs and split panes. It is a native app with no webview, and its terminals render with libghostty-vt.</p>
     <div class="actions">
       <a class="button" href="#get-started">Download</a>
       <a class="button" href="#features">See what it does</a>
@@ -64,13 +64,16 @@
       <details class="feature"><summary><h3>A real native window</h3></summary><p>Built with MyGo in native UI mode. Its own title bar, tabs with a status dot for each session, and a menu bar with shortcuts. Double-click the empty tab bar for a new local shell. The About box has a Check for updates button, build details for bug reports, and the license.</p></details>
       <details class="feature"><summary><h3>SSH, Telnet, Serial, SFTP</h3></summary><p>SSH, port forwarding and SFTP run on the system OpenSSH client. SFTP stays connected while you browse, keeps many transfers in flight on slow links, and keeps file permissions. Start it from a session tab's menu. Serial ports and local shells use the operating system directly.</p></details>
       <details class="feature"><summary><h3>3270 mainframe sessions</h3></summary><p>Choose <strong>3270</strong> in Quick Connect or save a host in the Library. For a local TK5 system, try <code>localhost</code> on port <code>3270</code>. Port <code>992</code> uses TLS. Select a saved local SSH forward to start it before connecting. KaliumTerm waits for the forward, then dials the host and port you entered.</p></details>
+      <details class="feature"><summary><h3>IBM i (AS/400) sessions</h3></summary><p>Choose <strong>5250</strong> in Quick Connect or save a host in the Library. Port <code>992</code> uses TLS. You get a keypad, macros, your own key bindings, automatic sign-on, printer sessions, and screens saved as text, PNG or PDF. It is new: tell us what breaks.</p></details>
+      <details class="feature"><summary><h3>IBM i files and data</h3></summary><p>Browse and transfer files over FTP, FTPS or SFTP. Export a file member, an SQL query or a spooled file to CSV, Excel, HTML, text or PDF.</p></details>
       <details class="feature"><summary><h3>Split panes</h3></summary><p>Split side by side or top and bottom, then drag the divider. Undock a session into a window of its own and dock it back later.</p></details>
       <details class="feature"><summary><h3>A library of saved hosts</h3></summary><p>Hosts, keys, identities, port forwards, snippets, known hosts and session logs. Import OpenSSH config, PuTTY sessions or Termius data.</p></details>
       <details class="feature"><summary><h3>Strict host keys</h3></summary><p>An unknown or changed host key stops the connection. KaliumTerm scans the keys and shows their fingerprints, and you choose whether to trust them.</p></details>
       <details class="feature"><summary><h3>Post-quantum key exchange</h3></summary><p>With OpenSSH 9.0 or later on both ends, SSH and SFTP sessions use a hybrid post-quantum key exchange by default. It protects traffic recorded today from being decrypted by a future quantum computer. Login and host keys still use classical signatures.</p></details>
       <details class="feature"><summary><h3>Knows your servers</h3></summary><p>Each host gets an icon for its system, read from the login banner. It recognizes Ubuntu, Debian, Proxmox, TrueNAS, OpenWrt, FreeBSD and 20 more. It runs no commands on the server.</p></details>
-      <details class="feature"><summary><h3>Secrets in your keychain</h3></summary><p>Passwords live in the operating system's credential store: Windows Credential Manager, the macOS Keychain (cgo builds), or Secret Service through <code>secret-tool</code> on Linux.</p></details>
+      <details class="feature"><summary><h3>Secrets in your keychain</h3></summary><p>Passwords live in the operating system's credential store: Windows Credential Manager, the macOS Keychain (cgo builds), or Secret Service through <code>secret-tool</code> on Linux. Without <code>secret-tool</code>, KaliumTerm warns you and saves them unencrypted, readable only by your user.</p></details>
     </div>
+    <p>All AS/400 support has been possible thanks to <a href="https://pub400.com">PUB400.COM</a> and its free AS/400 service.</p>
   </section>
 
   <section id="screens">
@@ -113,7 +116,7 @@
         <figure>
         <a class="zoom shot-dark" href="screenshots/connect-dark.png" title="Click to enlarge"><img src="screenshots/connect-dark.png" alt="The Connect dialog with protocol, host and port fields over two open terminals" width="2160" height="1320" loading="lazy"></a>
         <a class="zoom shot-light" href="screenshots/connect-light.png" title="Click to enlarge"><img src="screenshots/connect-light.png" alt="The Connect dialog with protocol, host and port fields over two open terminals" width="2160" height="1320" loading="lazy"></a>
-        <figcaption>Connect over SSH, Telnet, TN3270 or a serial port without saving the host first.</figcaption>
+        <figcaption>Connect over SSH, Telnet, TN3270, TN5250 or a serial port without saving the host first.</figcaption>
         </figure>
       </div>
 
@@ -179,11 +182,10 @@
 <section class="band wrap" id="get-started">
   <h2>Download</h2>
   <p>These links always fetch the latest release. KaliumTerm looks for a newer one when it starts, and asks before it downloads it. SSH and SFTP use your system’s OpenSSH client. KaliumTerm was formerly called KyroTerm, and release 0.2.1 and older still use that name.</p>
-  <!-- shortcut: 0.2.1 has only kyroterm-* files and later releases also publish them; link kaliumterm-* once the next release is out. -->
   <div class="cards">
-    <div class="card"><h3>Windows</h3><p><a href="https://github.com/kaliumsoft/KaliumTerm/releases/latest/download/kyroterm-windows-amd64-setup.exe">Installer for x86-64</a>. Run it, then open KaliumTerm from the Start menu.</p></div>
-    <div class="card"><h3>macOS</h3><p>Disk image for <a href="https://github.com/kaliumsoft/KaliumTerm/releases/latest/download/kyroterm-macos-arm64.dmg">Apple Silicon</a> or <a href="https://github.com/kaliumsoft/KaliumTerm/releases/latest/download/kyroterm-macos-amd64.dmg">Intel</a>. Drag KaliumTerm into Applications. Apple has not notarised the images, so macOS may block the first start.</p></div>
-    <div class="card"><h3>Linux</h3><p><a href="https://github.com/kaliumsoft/KaliumTerm/releases/latest/download/kyroterm-linux-amd64-install.sh">Install script for x86-64</a>, with the program inside. Run <code data-copy>sudo sh ./kyroterm-linux-amd64-install.sh</code>, or leave out <code>sudo</code> and add <code>--user</code> to install only for your account.</p></div>
+    <div class="card"><h3>Windows</h3><p><a href="https://github.com/kaliumsoft/KaliumTerm/releases/latest/download/kaliumterm-windows-amd64-setup.exe">Installer for x86-64</a>. Run it, then open KaliumTerm from the Start menu.</p></div>
+    <div class="card"><h3>macOS</h3><p>Disk image for <a href="https://github.com/kaliumsoft/KaliumTerm/releases/latest/download/kaliumterm-macos-arm64.dmg">Apple Silicon</a> or <a href="https://github.com/kaliumsoft/KaliumTerm/releases/latest/download/kaliumterm-macos-amd64.dmg">Intel</a>. Drag KaliumTerm into Applications. Apple has not notarised the images, so macOS may block the first start.</p></div>
+    <div class="card"><h3>Linux</h3><p><a href="https://github.com/kaliumsoft/KaliumTerm/releases/latest/download/kaliumterm-linux-amd64-install.sh">Install script for x86-64</a>, with the program inside. Run <code data-copy>sudo sh ./kaliumterm-linux-amd64-install.sh</code>, or leave out <code>sudo</code> and add <code>--user</code> to install only for your account.</p></div>
   </div>
   <h2 id="build">Build from source</h2>
   <p>Clone <a href="https://github.com/kaliumsoft/KaliumTerm">the repository</a> and build with Go 1.27.3 or later. The build uses MyGo v1.0.0-beta.14 and needs nothing else. A plain build downloads libghostty-vt on first start. To run offline, put the library next to the executable.</p>
