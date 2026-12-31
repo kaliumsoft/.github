@@ -17,7 +17,7 @@ SITE = HERE.parent / "site" / "assets"
 INK, COBALT, LILAC, WHITE = "#17122B", "#2233A6", "#C9A4F4", "#FFFFFF"
 CONTACT, DOMAIN = "github.com/kaliumsoft", "kaliumsoft.dev"
 
-MARK = "M8 4h13v56H8z M21 38C22 22 43 23 47 2c13 19 5 33-11 36l22 22H41z"
+MARK = "M10 60C8 42 9 26 20 14C19 24 21 30 22 36V60z M22 40C23 24 44 22 46 2C60 20 55 34 39 39L56 60H40L22 40z"
 
 # Potassium emission lines: wavelength in nm, drawn width in nm. The wide ones are the strong ones.
 LINES = [(404.4, 5), (509, 1), (534, 1.5), (580.2, 2), (693, 1.5), (766.5, 2.6), (769.9, 5)]
