@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plex2ceol: la música de Plex en tu Denon CEOL</title>
+<link rel="canonical" href="https://kaliumsoft.dev/es/plex2ceol/">
+<link rel="alternate" hreflang="en" href="https://kaliumsoft.dev/plex2ceol/">
+<link rel="alternate" hreflang="es" href="https://kaliumsoft.dev/es/plex2ceol/">
+<meta name="description" content="plex2ceol reproduce tu música de Plex en un Denon CEOL. Elige un álbum en el teléfono o la computadora; el navegador es el control remoto.">
+<meta property="og:title" content="plex2ceol">
+<meta property="og:description" content="Reproduce tu música de Plex en un Denon CEOL, con un control remoto web.">
+<meta property="og:url" content="https://kaliumsoft.dev/es/plex2ceol/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kaliumsoft.dev/assets/og-plex2ceol.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0A1D">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../project.css">
+<script src="../../prefs.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="wrap">
+  <a class="brand" href="./">plex2ceol</a>
+  <nav aria-label="Principal">
+    <a href="/es/"><span aria-hidden="true">←&nbsp;</span>Volver al inicio</a>
+    <a href="#start">Instalar</a>
+    <a href="https://github.com/kaliumsoft/plex2ceol#readme">Documentación</a>
+    <a href="https://github.com/kaliumsoft/plex2ceol">GitHub</a>
+    <a href="../#software">Todos los proyectos</a>
+    <a href="../../plex2ceol/" lang="en" hreflang="en">English</a>
+    <button id="theme" type="button" hidden><span class="to-light">Modo claro</span><span class="to-dark">Modo oscuro</span></button>
+  </nav>
+</header>
+
+<main id="main">
+<div class="hero wrap">
+  <div>
+    <h1>La música de Plex en tu Denon CEOL</h1>
+    <p>Elige un álbum en el teléfono o la computadora y el CEOL lo reproduce. El navegador es solo el control remoto.</p>
+    <div class="actions">
+      <a class="button" href="#start">Instalar</a>
+      <a class="button" href="https://github.com/kaliumsoft/plex2ceol">Ver el código</a>
+    </div>
+    <p>Funciona con Docker en una máquina de tu red.</p>
+  </div>
+  <ol class="steps">
+    <li><strong>Plex Media Server</strong>Tu biblioteca de música</li>
+    <li><strong>plex2ceol</strong>Un contenedor de Docker, con el control remoto web</li>
+    <li><strong>Denon CEOL</strong>Obtiene el audio por tu red y lo reproduce</li>
+  </ol>
+</div>
+
+<div class="plain wrap">
+  <section>
+    <h2>Qué hace</h2>
+    <div class="cards">
+      <div class="card"><h3>Explora tu biblioteca</h3><p>Álbumes, artistas, listas de reproducción y géneros, con búsqueda.</p></div>
+      <div class="card"><h3>Administra la cola</h3><p>Pon una canción como siguiente, arrastra para reordenar, mezcla las canciones que siguen o repite la cola.</p></div>
+      <div class="card"><h3>Resiste un reinicio</h3><p>La cola y el historial se conservan. La reproducción vuelve detenida y no se reanuda sola.</p></div>
+      <div class="card"><h3>Controla la reproducción</h3><p>Anterior, pausa, detener, siguiente, desplazamiento dentro de la canción y volumen.</p></div>
+      <div class="card"><h3>Maneja tus formatos</h3><p>FLAC, MP3, WAV y AAC se envían sin convertir. Plex convierte a MP3 de 320 kbps los demás formatos, incluido ALAC, y los archivos con más de dos canales. En las canciones convertidas no puedes adelantar ni retroceder.</p></div>
+      <div class="card"><h3>Aparece en Plex</h3><p>La reproducción se informa como el dispositivo “Denon CEOL”, así que aparece en el panel y en el historial de reproducción.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>La interfaz web</h2>
+    <p>Controla la música desde un navegador. La imagen usa datos de ejemplo.</p>
+    <div class="cols">
+      <figure>
+        <a class="zoom shot-dark" href="../../plex2ceol/screenshots/queue-dark.png" title="Ampliar imagen"><img src="../../plex2ceol/screenshots/queue-dark.png" alt="La cola de plex2ceol con seis canciones de ejemplo, cada una con botones Play next, reproducir, mover y quitar; la primera está en pausa, y debajo están los controles de reproducción, posición y volumen" width="1440" height="960" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../plex2ceol/screenshots/queue-light.png" title="Ampliar imagen"><img src="../../plex2ceol/screenshots/queue-light.png" alt="La cola de plex2ceol con seis canciones de ejemplo, cada una con botones Play next, reproducir, mover y quitar; la primera está en pausa, y debajo están los controles de reproducción, posición y volumen" width="1440" height="960" loading="lazy"></a>
+        <figcaption>La cola, con la repetición activada y la primera canción en pausa. El reproductor de abajo tiene los controles de posición y volumen.</figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+  <section class="band wrap" id="start">
+    <h2>Instalar</h2>
+    <p>Necesitas Docker con Compose, un Plex Media Server y un CEOL en la misma red.</p>
+<pre tabindex="0"><code>git clone https://github.com/kaliumsoft/plex2ceol.git
+cd plex2ceol
+cp .env.example .env
+# edit .env: set PLEX_URL and PLEX_TOKEN
+docker compose up -d --build</code></pre>
+    <p>Abre <code>http://HOST:6060</code> en un navegador, con la dirección de tu máquina. La aplicación encuentra el CEOL sola. Si no lo hace, pon la dirección del CEOL en <code>CEOL_HOST</code> dentro de <code>.env</code>.</p>
+    <p>No hay inicio de sesión: cualquier persona en tu red puede controlar el CEOL y ver la biblioteca, así que ejecútalo en una red de confianza. El CEOL nunca recibe tu token de Plex.</p>
+    <p>Hay una pequeña pausa entre canciones. Puedes agregar como máximo 1000 canciones de un artista, lista o género a la vez.</p>
+    <p>También hay una <a href="https://github.com/kaliumsoft/plex2ceol/blob/master/DOCS.md">aplicación para Home Assistant</a> experimental. El <a href="https://github.com/kaliumsoft/plex2ceol#readme">README</a> (en inglés) explica la configuración, las copias de seguridad y la solución de problemas.</p>
+  </section>
+</main>
+
+<footer>
+  <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
+  <div class="wrap">
+    <div class="legal">
+      <p>Con licencia <a href="https://github.com/kaliumsoft/plex2ceol/blob/master/LICENSE">GNU AGPL v3.0</a>. Sin afiliación con Plex ni Denon.</p>
+    </div>
+    <a class="home" href="../"><img src="../../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacidad.html">Privacidad</a><a href="https://github.com/kaliumsoft/plex2ceol/issues">Reportar un problema</a><a href="../../plex2ceol/" lang="en" hreflang="en">English</a>
+  </div>
+</footer>
+<script src="../../zoom.js"></script>
+</body>
+</html>

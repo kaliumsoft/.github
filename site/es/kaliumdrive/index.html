@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KaliumDrive: cliente de sincronización de escritorio para goFileServer, Nextcloud y ownCloud</title>
+<meta name="description" content="Cliente de código abierto para Windows, macOS y Linux. Sincroniza carpetas en ambos sentidos con goFileServer, Nextcloud y ownCloud. Los cambios en conflicto se conservan en ambos lados hasta que decidas.">
+<link rel="canonical" href="https://kaliumsoft.dev/es/kaliumdrive/">
+<link rel="alternate" hreflang="en" href="https://kaliumsoft.dev/kaliumdrive/">
+<link rel="alternate" hreflang="es" href="https://kaliumsoft.dev/es/kaliumdrive/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KaliumDrive">
+<meta property="og:description" content="Sincronización de carpetas en ambos sentidos para goFileServer, Nextcloud y ownCloud, en Windows, macOS y Linux.">
+<meta property="og:url" content="https://kaliumsoft.dev/es/kaliumdrive/">
+<meta property="og:image" content="https://kaliumsoft.dev/assets/og-kaliumdrive.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0A1D">
+<link rel="icon" href="../../assets/kaliumdrive-icon.png" type="image/png">
+<link rel="preload" href="../../assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../project.css">
+<script src="../../prefs.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="wrap">
+  <a class="brand" href="./"><img src="../../assets/kaliumdrive-icon.png" alt="" width="128" height="128">KaliumDrive</a>
+  <nav aria-label="Principal">
+    <a href="/es/"><span aria-hidden="true">←&nbsp;</span>Volver al inicio</a>
+    <a href="#install">Instalar</a>
+    <a href="#cli">Línea de comandos</a>
+    <a href="https://github.com/kaliumsoft/KaliumDrive">GitHub</a>
+    <a href="../#software">Todos los proyectos</a>
+    <a href="../../kaliumdrive/" lang="en" hreflang="en">English</a>
+    <button id="theme" type="button" hidden><span class="to-light">Modo claro</span><span class="to-dark">Modo oscuro</span></button>
+  </nav>
+</header>
+
+<main id="main">
+<div class="hero wrap">
+  <div>
+    <h1>Tus carpetas de goFileServer, en tu computadora</h1>
+    <p>Elige carpetas de tu <a href="../gofileserver/">goFileServer</a> y mantén copias locales sincronizadas en ambos sentidos. También funciona con servidores Nextcloud y ownCloud. Cuando el mismo archivo cambia en dos lugares, se conservan las dos versiones hasta que decidas.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/kaliumsoft/KaliumDrive/releases/latest/download/kaliumdrive-linux-install.sh">Descargar para Linux</a>
+      <a class="button" href="https://github.com/kaliumsoft/KaliumDrive/releases/latest/download/kaliumdrive-windows-amd64-setup.exe">Descargar para Windows</a>
+      <a class="button" href="https://github.com/kaliumsoft/KaliumDrive/releases/latest/download/kaliumdrive-macos-universal.dmg">Descargar para macOS</a>
+    </div>
+    <p><small>KaliumDrive se llamaba GoFileServer Sync. En Linux funciona en x86-64 y ARM64; en Windows, en x86-64. Ten una copia de seguridad de todo lo que sincronices.</small></p>
+  </div>
+  <figure>
+    <a class="zoom shot-dark" href="../../kaliumdrive/screenshots/sync-dark.webp" title="Ampliar imagen"><img src="../../kaliumdrive/screenshots/sync-dark.webp" alt="Actividad de sincronización: Documents descargando un archivo, Projects en espera y Photos, en un segundo servidor, en pausa" width="1920" height="1742"></a>
+    <a class="zoom shot-light" href="../../kaliumdrive/screenshots/sync-light.webp" title="Ampliar imagen"><img src="../../kaliumdrive/screenshots/sync-light.webp" alt="Actividad de sincronización: Documents descargando un archivo, Projects en espera y Photos, en un segundo servidor, en pausa" width="1920" height="1742"></a>
+    <figcaption>La pestaña Activity muestra el estado de cada carpeta. Datos de ejemplo.</figcaption>
+  </figure>
+</div>
+
+<div class="plain wrap">
+  <section>
+    <h2>Cómo trata tus archivos</h2>
+    <div class="cards">
+      <div class="card"><h3>Los conflictos te esperan</h3><p>Tu copia se queda en el disco y la otra versión se queda en el servidor. No se sobrescribe nada hasta que elijas.</p></div>
+      <div class="card"><h3>Lo borrado en el servidor va a la papelera</h3><p>En la aplicación de escritorio, un archivo sin cambios que se borra en el servidor pasa a la papelera de tu sistema. Un archivo que editaste se queda.</p></div>
+      <div class="card"><h3>Sincroniza solo lo que necesitas</h3><p>Elige carpetas en un árbol o escribe patrones de exclusión para una carpeta o para todas.</p></div>
+      <div class="card"><h3>Resiste las interrupciones</h3><p>La aplicación de escritorio vigila las carpetas locales, consulta el servidor cada hora y se pone al día después de que estuviste sin conexión.</p></div>
+      <div class="card"><h3>Varios servidores y cuentas</h3><p>Los distintos servidores se sincronizan en paralelo. Puedes pausar, reordenar o detener cualquier carpeta.</p></div>
+      <div class="card"><h3>Las contraseñas no van a la base de datos</h3><p>Se guardan en el almacén de credenciales de tu sistema. Si no hay almacén, se guardan en archivos de texto sin cifrar que solo tu usuario puede leer.</p></div>
+    </div>
+  </section>
+
+  <section id="screenshots">
+    <h2>Búsqueda y configuración</h2>
+    <p>KaliumDrive con la paleta de Kalium, dos cuentas de ejemplo y sus carpetas.</p>
+    <div class="screen-grid">
+      <figure>
+        <figcaption><strong>Búsqueda</strong>Encuentra archivos aunque solo existan en el servidor.</figcaption>
+        <a class="zoom shot-dark" href="../../kaliumdrive/screenshots/search-dark.webp" title="Ampliar imagen"><img src="../../kaliumdrive/screenshots/search-dark.webp" alt="Resultados de la búsqueda de Design en dos servidores, con copias locales y una carpeta que solo está en el servidor" width="1920" height="1610" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../kaliumdrive/screenshots/search-light.webp" title="Ampliar imagen"><img src="../../kaliumdrive/screenshots/search-light.webp" alt="Resultados de la búsqueda de Design en dos servidores, con copias locales y una carpeta que solo está en el servidor" width="1920" height="1610" loading="lazy"></a>
+      </figure>
+      <figure>
+        <figcaption><strong>Configuración</strong>Elige qué carpetas sincronizar y qué archivos excluir.</figcaption>
+        <a class="zoom shot-dark" href="../../kaliumdrive/screenshots/settings-dark.webp" title="Ampliar imagen"><img src="../../kaliumdrive/screenshots/settings-dark.webp" alt="Configuración con dos cuentas, Work y Home, y sus carpetas sincronizadas Documents, Projects y Photos" width="1920" height="1988" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../kaliumdrive/screenshots/settings-light.webp" title="Ampliar imagen"><img src="../../kaliumdrive/screenshots/settings-light.webp" alt="Configuración con dos cuentas, Work y Home, y sus carpetas sincronizadas Documents, Projects y Photos" width="1920" height="1988" loading="lazy"></a>
+      </figure>
+    </div>
+  </section>
+
+  <section id="cli">
+    <h2>También en la línea de comandos</h2>
+    <p>KaliumDrive usa la misma configuración en el escritorio y en la línea de comandos. En Windows, usa <code>kaliumdrive-cli</code> en una terminal.</p>
+    <pre tabindex="0"><code>kaliumdrive add-account https://files.example.org alice
+kaliumdrive accounts
+kaliumdrive add-mapping ACCOUNT_ID Documents/Projects ~/Projects
+kaliumdrive sync --verbose --progress</code></pre>
+    <p>En macOS, el programa está dentro de la aplicación:</p>
+    <pre tabindex="0"><code>"/Applications/KaliumDrive.app/Contents/MacOS/KaliumDrive" sync</code></pre>
+  </section>
+</div>
+
+  <section class="band wrap" id="install">
+    <h2>Instalar</h2>
+    <p>Si usas GoFileServer Sync, ciérralo primero. KaliumDrive se hace cargo de tus cuentas, carpetas y contraseñas en el primer arranque. Después, desinstala tú mismo el programa anterior.</p>
+    <div class="cols">
+      <div>
+        <h3>Linux</h3>
+        <p>Necesita GTK 4.14 o posterior y WebKitGTK 6.0. En Debian y Ubuntu:</p>
+        <pre tabindex="0"><code>sudo apt install libwebkitgtk-6.0-4
+sh kaliumdrive-linux-install.sh --user</code></pre>
+        <p>Para instalarlo para todos los usuarios, ejecútalo con <code>sudo</code> y sin <code>--user</code>. Los paquetes DEB y RPM y los archivos portables están en la <a href="https://github.com/kaliumsoft/KaliumDrive/releases/latest">página de versiones</a>.</p>
+      </div>
+      <div>
+        <h3>Windows 10 y 11</h3>
+        <p>Ejecuta el programa de instalación. Hay un ZIP portable en la <a href="https://github.com/kaliumsoft/KaliumDrive/releases/latest">página de versiones</a>. KaliumDrive necesita <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 Runtime</a>, que Windows 11 ya incluye.</p>
+        <p>El programa no tiene firma de código, así que Windows puede mostrarte una advertencia la primera vez.</p>
+      </div>
+      <div>
+        <h3>macOS 13 y posteriores</h3>
+        <p>Abre la imagen de disco y arrastra KaliumDrive a Applications. Una sola aplicación sirve para Apple Silicon e Intel. La versión 0.3.0 pasó las pruebas automáticas en Apple Silicon, pero todavía nadie ha usado su ventana en una Mac, y la versión para Intel no se ha ejecutado.</p>
+        <p>Apple no ha certificado (notarizado) la aplicación, así que macOS bloquea el primer arranque. Elige <em>Done</em> y después <em>Open Anyway</em> en System Settings, en Privacy &amp; Security. Permite el acceso a la red local si tu servidor está en tu red.</p>
+      </div>
+      <div>
+        <h3>Conecta tu cuenta</h3>
+        <p>Usa un servidor goFileServer, Nextcloud u ownCloud. Crea en él una contraseña de aplicación y agrega la cuenta en Settings. Usa HTTPS: HTTP sin cifrar envía tu contraseña y tus archivos sin protección.</p>
+        <p>Las sumas de comprobación y los cambios están en la <a href="https://github.com/kaliumsoft/KaliumDrive/releases/latest">página de versiones</a>.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
+  <div class="wrap">
+    <div class="legal">
+      <p>Software libre bajo la licencia <a href="https://github.com/kaliumsoft/KaliumDrive/blob/master/LICENSE">AGPL-3.0</a>.</p>
+    </div>
+    <a class="home" href="../"><img src="../../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacidad.html">Privacidad</a><a href="https://github.com/kaliumsoft/KaliumDrive/issues">Reportar un problema</a><a href="../../kaliumdrive/" lang="en" hreflang="en">English</a>
+  </div>
+</footer>
+<script src="../../zoom.js"></script>
+</body>
+</html>

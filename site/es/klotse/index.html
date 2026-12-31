@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klotse: un gestor de Kubernetes para escritorio</title>
+<link rel="canonical" href="https://kaliumsoft.dev/es/klotse/">
+<link rel="alternate" hreflang="en" href="https://kaliumsoft.dev/klotse/">
+<link rel="alternate" hreflang="es" href="https://kaliumsoft.dev/es/klotse/">
+<meta name="description" content="Klotse es un gestor de Kubernetes para escritorio, gratuito, para Windows, macOS y Linux. Instálalo y lee la guía de usuario ilustrada.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Klotse">
+<meta property="og:description" content="Un gestor de Kubernetes para escritorio, para Windows, macOS y Linux.">
+<meta property="og:url" content="https://kaliumsoft.dev/es/klotse/">
+<meta property="og:image" content="https://kaliumsoft.dev/assets/og-klotse.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0A1D">
+<link rel="icon" href="../../klotse/assets/klotse.png" type="image/png">
+<link rel="preload" href="../../assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../project.css">
+<script src="../../prefs.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="wrap">
+  <a class="brand" href="index.html"><img src="../../klotse/assets/klotse.png" alt="" width="128" height="128">Klotse</a>
+  <nav aria-label="Principal">
+    <a href="/es/"><span aria-hidden="true">←&nbsp;</span>Volver al inicio</a>
+    <a href="index.html" aria-current="page">Guía de usuario</a>
+    <a href="developers.html">Para desarrolladores</a>
+    <a href="https://github.com/kaliumsoft/klotse">GitHub</a>
+    <a href="../#software">Todos los proyectos</a>
+    <a href="../../klotse/index.html" lang="en" hreflang="en">English</a>
+    <button id="theme" type="button" hidden><span class="to-light">Modo claro</span><span class="to-dark">Modo oscuro</span></button>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero wrap">
+    <div>
+      <h1>Administra clústeres de Kubernetes desde tu escritorio</h1>
+      <p>Klotse funciona en Windows, macOS y Linux. Usa el kubeconfig que ya tienes y muestra cada clúster que abres en su propia pestaña. No necesita ningún componente de servidor.</p>
+      <div class="actions">
+        <a class="button" href="#install">Instalar Klotse</a>
+        <a class="button" href="#start">Empezar el recorrido</a>
+      </div>
+      <p>Esta guía recorre las ventanas principales, con imágenes. Los datos de las capturas son inventados.</p>
+    </div>
+    <figure>
+      <a class="zoom shot-dark" href="../../klotse/screenshots/main-window.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/main-window.png" alt="La ventana principal de Klotse: la lista de clústeres a la izquierda y, al lado, la vista general del clúster abierto." width="1280" height="800" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../klotse/screenshots/daylight/main-window.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/daylight/main-window.png" alt="La ventana principal de Klotse: la lista de clústeres a la izquierda y, al lado, la vista general del clúster abierto." width="1280" height="800" loading="lazy"></a>
+      <figcaption>La ventana principal. Los clústeres están a la izquierda y cada clúster abierto tiene una pestaña.</figcaption>
+    </figure>
+  </div>
+
+<div class="page wrap">
+<aside class="side">
+  <nav aria-label="Secciones de la guía">
+  <a href="#install">Instalar</a>
+  <a href="#start">Iniciar y conectar</a>
+  <a href="#clusters">Navegador de clústeres</a>
+  <a href="#views">Vistas, tablas y filtros</a>
+  <a href="#details">El panel Details</a>
+  <a href="#changes">Hacer cambios con seguridad</a>
+  <a href="#pods">Pods, logs y terminales</a>
+  <a href="#usage">Uso y métricas</a>
+  <a href="#forwards">Reenvíos de puertos</a>
+  <a href="#insights">Análisis</a>
+  <a href="#palette">Comandos y teclas</a>
+  <a href="#settings">Preferencias</a>
+  <a href="#multicloud">Multinube</a>
+  <a href="#help">Ayuda y solución de problemas</a>
+  </nav>
+</aside>
+<div>
+
+
+  <section id="install">
+    <h2>Instalar</h2>
+    <p>Klotse es una versión temprana. Necesita un kubeconfig con al menos un contexto. Instala <a href="https://kubernetes.io/docs/tasks/tools/">kubectl</a> por separado.</p>
+    <div class="cards">
+      <details class="feature"><summary><h3>Windows</h3></summary><p>Descarga el instalador o el <code>.zip</code> portátil desde la <a href="https://github.com/kaliumsoft/klotse/releases/latest">última versión</a>. Los paquetes no están firmados, así que Windows te avisa en el primer inicio. Elige <em>More info</em> y luego <em>Run anyway</em>.</p></details>
+      <details class="feature"><summary><h3>macOS</h3></summary><p>Descarga el <code>.dmg</code> para Apple Silicon o Intel desde la <a href="https://github.com/kaliumsoft/klotse/releases/latest">última versión</a> y mueve Klotse a Applications. La primera vez, haz clic derecho sobre la aplicación y elige <em>Open</em>. La compilación para Intel no se ha ejecutado en una Mac con Intel.</p></details>
+      <details class="feature"><summary><h3>Linux</h3></summary><p>Ejecuta <code data-copy>pipx install klotse</code> con Python 3.10 o posterior. Luego, <code data-copy>klotse --install-desktop-entry</code> la agrega al menú de aplicaciones. Todavía no hay paquete nativo.</p></details>
+    </div>
+    <div class="note"><strong>Si macOS dice que Klotse está dañada</strong>Apple no ha certificado (notarizado) la aplicación. Una vez que esté en Applications, quita la marca de descarga: <code data-copy>xattr -dr com.apple.quarantine /Applications/Klotse.app</code></div>
+  </section>
+
+  <section id="start">
+    <h2>Iniciar y conectar</h2>
+    <p>Nada se conecta al iniciar Klotse. Tú eliges qué clústeres abrir.</p>
+    <div class="split">
+      <ol class="steps">
+        <li><strong>Inicia Klotse.</strong> Lee tu kubeconfig (la variable <code>KUBECONFIG</code> o <code>~/.kube/config</code>).</li>
+        <li><strong>Haz clic derecho en un clúster</strong> de la lista y elige <em>Connect</em>, o haz doble clic en él.</li>
+        <li><strong>Trabaja en la pestaña.</strong> Cada clúster abierto tiene su propia pestaña y su propia conexión.</li>
+        <li><strong>Sal con normalidad.</strong> Responde <em>Yes</em> para recordar los clústeres abiertos la próxima vez.</li>
+      </ol>
+      <div>
+        <div class="note"><strong>Antes de empezar</strong>kubectl debe estar en tu PATH para drenar nodos, abrir shells, usar attach y reenviar puertos. Klotse usa los mismos programas auxiliares de autenticación que kubectl.</div>
+        <p>¿Usas otro kubeconfig? Abre <em>Edit &gt; Preferences &gt; General</em> y elígelo ahí. Klotse cierra los clústeres abiertos después de que lo confirmes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="clusters">
+    <h2>Los clústeres y el navegador</h2>
+    <p>La lista de clústeres de la izquierda mantiene arriba los clústeres conectados. Úsala para buscar, agrupar y renombrar clústeres.</p>
+    <div class="cards">
+      <div class="card"><h3>Cambia rápido</h3><p>El menú desplegable sobre la lista cambia entre clústeres abiertos. Muestra el alias de cada clúster.</p></div>
+      <div class="card"><h3>Busca</h3><p>El cuadro de búsqueda filtra la lista. El botón de al lado muestra u oculta el cuadro.</p></div>
+      <div class="card"><h3>Agrupa</h3><p>Haz clic derecho en la lista para crear grupos y mover clústeres a ellos. <em>Suggest groups…</em> lo hace según el nombre.</p></div>
+      <div class="card"><h3>Alias</h3><p><em>Rename alias…</em> le da a un clúster un nombre amigable. El nombre real del contexto no cambia.</p></div>
+    </div>
+    <div class="note"><strong>Consejo</strong>El menú del clúster aparece en la propia fila del clúster. Ahí están Connect, Disconnect, Rename, Move to group, la configuración de plugins y Metrics source.</div>
+  </section>
+
+  <section id="views">
+    <h2>Vistas, tablas y filtros</h2>
+    <p>Cada tipo de objeto tiene una vista: pods, deployments, nodos, servicios, secretos, eventos y más.</p>
+    <div class="split flip">
+      <figure>
+        <a class="zoom shot-dark" href="../../klotse/screenshots/08-pods-filter-expression.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/08-pods-filter-expression.png" alt="Tabla de pods filtrada con una expresión." width="1180" height="280" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../klotse/screenshots/daylight/08-pods-filter-expression.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/daylight/08-pods-filter-expression.png" alt="Tabla de pods filtrada con una expresión." width="1180" height="280" loading="lazy"></a>
+        <figcaption>Una expresión de filtro como <code>Restarts &gt; 3 and kind = pod*</code>. Una expresión incorrecta no filtra nada y dice por qué.</figcaption>
+      </figure>
+      <ul class="clean">
+        <li><strong>Ordena</strong> por cualquier encabezado. La edad se ordena por tiempo real, así que <code>1d</code> va antes que <code>8h</code>.</li>
+        <li><strong>Selecciona varias filas</strong> con <kbd>Ctrl</kbd> o <kbd>Shift</kbd>. Las acciones en lote se aplican a la selección, con una sola confirmación.</li>
+        <li><strong>Haz clic derecho en una celda</strong> para copiarla o filtrar por ella.</li>
+        <li><strong>Haz doble clic</strong> en un pod para abrirlo, en un contenedor para ver sus logs o en un nodo para ver sus pods.</li>
+        <li><strong>Columns…</strong> muestra, oculta y reordena columnas, y agrega columnas de etiquetas. Tu elección se guarda.</li>
+        <li><strong>La actualización</strong> es automática para cargas de trabajo y nodos. Las demás listas se recargan con <em>Refresh</em>, o cuando activas la actualización para ellas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="details">
+    <h2>El panel Details</h2>
+    <p>Selecciona un objeto y sus detalles se abren a la derecha. Puedes cambiar entre cuatro vistas, y todos los tipos tienen la vista YAML, incluso los que no tienen resumen.</p>
+    <div class="split">
+      <figure>
+        <a class="zoom shot-dark" href="../../klotse/screenshots/details-yaml.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/details-yaml.png" alt="Panel de detalles que muestra un Deployment como YAML." width="620" height="560" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../klotse/screenshots/daylight/details-yaml.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/daylight/details-yaml.png" alt="Panel de detalles que muestra un Deployment como YAML." width="620" height="560" loading="lazy"></a>
+        <figcaption>La vista YAML de un Deployment. Busca en ella, cópiala o ajusta sus líneas.</figcaption>
+      </figure>
+      <div>
+        <div class="cards">
+          <div class="card"><h3>Summary</h3><p>Una vista legible para cargas de trabajo, redes, RBAC y más.</p></div>
+          <div class="card"><h3>YAML</h3><p>El objeto completo. Los secretos permanecen ocultos hasta que elijas decodificar una clave.</p></div>
+          <div class="card"><h3>Events</h3><p>Lo que el clúster registró sobre el objeto. Se conservan alrededor de una hora.</p></div>
+          <div class="card"><h3>Related</h3><p>Los propietarios, lo que el objeto posee y lo que usa. Haz clic en uno para ir a él.</p></div>
+        </div>
+        <p>En un panel estrecho los botones se desplazan hacia los lados, así todas las vistas siguen al alcance.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="changes">
+    <h2>Hacer cambios con seguridad</h2>
+    <p>Klotse pregunta antes de cambiar cualquier cosa y primero verifica cada cambio con el clúster.</p>
+    <div class="cards">
+      <div class="card"><h3>Revisa antes de guardar</h3><p>Edita como formulario o como YAML. <em>Review changes</em> muestra las diferencias, después de una simulación (dry run) en el servidor.</p></div>
+      <div class="card"><h3>Aplica YAML</h3><p>Pega o abre manifiestos y compruébalos con el servidor. Klotse nunca fuerza un campo en conflicto.</p></div>
+      <div class="card"><h3>Escala y reinicia</h3><p>Escribe un número, o <code>*2</code>, <code>+1</code>. Los reinicios renuevan la carga de trabajo gradualmente después de que confirmes.</p></div>
+      <div class="card"><h3>Nodos</h3><p>Acordona, drena y elimina un objeto de nodo. Eliminar un nodo no quita su máquina. El drenado pregunta antes de saltarse los presupuestos de interrupción.</p></div>
+      <div class="card"><h3>Registro de cambios</h3><p><em>View &gt; Operations &gt; Change log…</em> lista lo que cambiaste desde Klotse. Solo guarda la identidad, nunca el contenido ni los valores de los Secret.</p></div>
+    </div>
+    <div class="note warn"><strong>Modo de solo lectura</strong>Actívalo por clúster con <em>View &gt; Read-only mode</em>. Klotse entonces rechaza todo cambio que fuera a hacer, pero sigue permitiendo mirar. Protege la ventana de Klotse; no limita una terminal que abras por tu cuenta.</div>
+  </section>
+
+  <section id="pods">
+    <h2>Pods, logs y terminales</h2>
+    <ul class="clean">
+      <li><strong>Los logs</strong> de un contenedor, con ajuste de línea, marcas de tiempo y la instancia anterior.</li>
+      <li><strong>Logs of all pods…</strong> sigue todos los pods de una carga de trabajo en una sola pestaña (hasta 40 flujos).</li>
+      <li><strong>Shell y Attach</strong> abren una terminal en el contenedor. Windows, macOS y Linux usan cada uno su propia terminal. Hay una terminal integrada en las preferencias, desactivada de forma predeterminada.</li>
+      <li><strong>Debug</strong> agrega un contenedor efímero. Permanece en el pod hasta que el pod se elimina.</li>
+      <li><strong>Terminate</strong> y <strong>Force terminate</strong> (período de gracia cero, que puede eliminar el objeto antes de tiempo).</li>
+    </ul>
+  </section>
+
+  <section id="usage">
+    <h2>Historial de uso y métricas</h2>
+    <p>Consulta la CPU y la memoria de un pod, nodo o carga de trabajo, y hazles preguntas a Prometheus o VictoriaMetrics, sin abrir una herramienta de gráficas.</p>
+    <div class="split">
+      <figure>
+        <a class="zoom shot-dark" href="../../klotse/screenshots/09-usage-history.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/09-usage-history.png" alt="Gráfica del historial de uso de CPU y memoria con líneas de solicitudes y límites." width="1000" height="660" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../klotse/screenshots/daylight/09-usage-history.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/daylight/09-usage-history.png" alt="Gráfica del historial de uso de CPU y memoria con líneas de solicitudes y límites." width="1000" height="660" loading="lazy"></a>
+        <figcaption>Historial de uso. Solo con metrics-server, la gráfica empieza cuando se abre la ventana y no se conserva al cerrarla.</figcaption>
+      </figure>
+      <div>
+        <h3>Historial de uso</h3>
+        <ul class="clean">
+          <li>Haz clic derecho en un objeto y elige <em>Usage history…</em>.</li>
+          <li><strong>Source…</strong> elige Prometheus o VictoriaMetrics, a través del servidor de API o de un reenvío de puerto.</li>
+          <li><strong>Test</strong> comprueba la fuente antes de que presiones OK. OK conserva la conexión que abrió Test. Cancel la cierra.</li>
+        </ul>
+        <h3>Consulta de métricas</h3>
+        <ul class="clean">
+          <li>Haz clic derecho en un objeto y elige <em>Metrics query…</em>. Las consultas predefinidas cubren CPU, memoria, red, reinicios y número de réplicas.</li>
+          <li><strong>Run</strong> agrega filas debajo de las anteriores, cada una con la hora de la muestra. <strong>Clear</strong> vacía la tabla.</li>
+          <li><strong>Repeat</strong> ejecuta la consulta cada 5 segundos a 5 minutos. <strong>Graph</strong> la dibuja a lo largo de 15 minutos a 24 horas.</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="narrow">
+      <a class="zoom shot-dark" href="../../klotse/screenshots/metrics-query.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/metrics-query.png" alt="Ventana de consulta de métricas: consultas predefinidas, una tabla de resultados con hora, último valor y serie, y una gráfica." width="900" height="760" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../klotse/screenshots/daylight/metrics-query.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/daylight/metrics-query.png" alt="Ventana de consulta de métricas: consultas predefinidas, una tabla de resultados con hora, último valor y serie, y una gráfica." width="900" height="760" loading="lazy"></a>
+      <figcaption>La ventana Metrics query. Cada ejecución agrega filas; la gráfica dibuja la consulta en el intervalo que elijas.</figcaption>
+    </figure>
+    <div class="note"><strong>metrics-server es limitado</strong>Da la CPU y la memoria actuales de pods y nodos. No puede ejecutar consultas y no tiene datos de red ni de réplicas. Esos vienen de Prometheus o VictoriaMetrics.</div>
+  </section>
+
+  <section id="forwards">
+    <h2>Reenvíos de puertos</h2>
+    <p>Los reenvíos de puertos abren un pod o servicio en esta computadora. Escuchan solo en 127.0.0.1.</p>
+    <div class="split flip">
+      <figure>
+        <a class="zoom shot-dark" href="../../klotse/screenshots/port-forwards.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/port-forwards.png" alt="Lista de reenvíos de puertos con un reenvío de servicio activo, un reenvío de pod activo y uno detenido." width="900" height="340" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../klotse/screenshots/daylight/port-forwards.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/daylight/port-forwards.png" alt="Lista de reenvíos de puertos con un reenvío de servicio activo, un reenvío de pod activo y uno detenido." width="900" height="340" loading="lazy"></a>
+        <figcaption>La pestaña Port forwards: estado, dirección y quién inició cada reenvío.</figcaption>
+      </figure>
+      <ul class="clean">
+        <li><strong>Port forward…</strong> en un pod o servicio inicia un reenvío.</li>
+        <li><strong>Save forward</strong> guarda un reenvío para que puedas iniciarlo de nuevo con los mismos puertos.</li>
+        <li><strong>Open in browser</strong> abre <code>http://127.0.0.1:&lt;port&gt;</code>.</li>
+        <li>Cerrar la pestaña o el clúster detiene todos los reenvíos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="insights">
+    <h2>Análisis</h2>
+    <p>Estas ventanas solo leen. No cambian nada en el clúster.</p>
+    <div class="split">
+      <figure>
+        <a class="zoom shot-dark" href="../../klotse/screenshots/10-health-check.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/10-health-check.png" alt="Ventana de revisión de salud que lista hallazgos por gravedad." width="1380" height="460" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../klotse/screenshots/daylight/10-health-check.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/daylight/10-health-check.png" alt="Ventana de revisión de salud que lista hallazgos por gravedad." width="1380" height="460" loading="lazy"></a>
+        <figcaption>Revisión de salud: ciclos de fallos (crash loops), límites ausentes, etiquetas <code>latest</code> y más. Cada hallazgo es un consejo, no un veredicto.</figcaption>
+      </figure>
+      <div class="cards">
+        <div class="card"><h3>Consulta de RBAC</h3><p>Quién puede hacer algo, y qué puede hacer un usuario o una cuenta de servicio.</p></div>
+        <div class="card"><h3>Mis permisos</h3><p>Lo que puedes hacer en un namespace, con una comprobación <em>Can I?</em>.</p></div>
+        <div class="card"><h3>Dimensionamiento</h3><p>Solicitudes y límites comparados con el uso actual.</p></div>
+        <div class="card"><h3>Trivy y Helm</h3><p>Informes de vulnerabilidades de Trivy Operator y releases de Helm.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="palette">
+    <h2>Paleta de comandos y atajos</h2>
+    <p>Presiona <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>Cmd</kbd>+<kbd>K</kbd> en una Mac) y escribe unas letras. La paleta encuentra vistas, namespaces, clústeres y todas las acciones de menú habilitadas.</p>
+    <figure class="narrow">
+      <a class="zoom shot-dark" href="../../klotse/screenshots/command-palette.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/command-palette.png" alt="La paleta de comandos con pod escrito en el cuadro de búsqueda y las vistas coincidentes listadas." width="640" height="420" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../klotse/screenshots/daylight/command-palette.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/daylight/command-palette.png" alt="La paleta de comandos con pod escrito en el cuadro de búsqueda y las vistas coincidentes listadas." width="640" height="420" loading="lazy"></a>
+      <figcaption>Escribe <code>pod</code> y se listan las vistas que coinciden. Enter abre la primera.</figcaption>
+    </figure>
+    <ul class="clean">
+      <li><kbd>Ctrl</kbd>+<kbd>K</kbd> abre la paleta.</li>
+      <li><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> busca objetos en todo el clúster.</li>
+      <li>La barra de menús muestra los demás atajos junto a cada opción.</li>
+    </ul>
+  </section>
+
+  <section id="settings">
+    <h2>Preferencias</h2>
+    <p>Abre <em>Edit &gt; Preferences</em>. La configuración se guarda en tu carpeta de ajustes de usuario, y <em>Open config folder</em> muestra dónde.</p>
+    <div class="cards">
+      <div class="card"><h3>General</h3><p>Kubeconfig, valores predeterminados de SSL y certificados para el historial de uso, autocompletado de consultas de métricas y un registro de tiempos para cargas lentas.</p></div>
+      <div class="card"><h3>Terminal</h3><p>La terminal de macOS (Terminal o iTerm2) y la terminal integrada.</p></div>
+      <div class="card"><h3>Plugins</h3><p>Plugins opcionales, como el plugin de AWS para detalles de nodos. Desactivados hasta que los habilites.</p></div>
+    </div>
+  </section>
+
+  <section id="multicloud">
+    <h2>Multinube</h2>
+    <div class="note warn"><strong>Trabajo en curso</strong>La función multinube llegó en la versión 0.5. Su listado de clústeres no se ha probado con cuentas reales de AWS, Google Cloud, Oracle Cloud, Azure ni Teleport, y los detalles todavía pueden cambiar.</div>
+    <p>Klotse puede listar los clústeres de una cuenta en la nube y agregarlos a tu kubeconfig. Los plugins de nube agregan algunas cosas para los nodos: sus detalles en la nube, enlaces a la consola e inicio de sesión. Todos los plugins están desactivados hasta que los actives en <em>Edit &gt; Preferences &gt; Plugins</em>.</p>
+    <div class="split">
+      <figure>
+        <a class="zoom shot-dark" href="../../klotse/screenshots/cloud-clusters.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/cloud-clusters.png" alt="Agregar clústeres desde la nube: una lista de nombres inventados de clústeres EKS con dos marcados, y el botón Add selected clusters." width="640" height="520" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../klotse/screenshots/daylight/cloud-clusters.png" title="Haz clic para ampliar"><img src="../../klotse/screenshots/daylight/cloud-clusters.png" alt="Agregar clústeres desde la nube: una lista de nombres inventados de clústeres EKS con dos marcados, y el botón Add selected clusters." width="640" height="520" loading="lazy"></a>
+        <figcaption>File &gt; Add clusters from the cloud… lista los clústeres de un plugin habilitado. Marca los que quieras. Los nombres que aparecen aquí son inventados.</figcaption>
+      </figure>
+      <div>
+        <ol class="steps">
+          <li><strong>Habilita un plugin de nube</strong> en Preferences &gt; Plugins: AWS, Google Cloud (GKE), Azure (AKS), Oracle Cloud (OKE) o Teleport.</li>
+          <li><strong>Elige File &gt; Add clusters from the cloud…</strong> y completa los campos de tu nube, como la región y el perfil de AWS.</li>
+          <li><strong>Lista los clústeres</strong>, marca los que quieras agregar y presiona <em>Add selected clusters</em>.</li>
+        </ol>
+        <p>Los clústeres van a <code>klotse-cloud.klotse</code> en tu carpeta <code>.kube</code>, que Klotse lee junto con tus otros archivos kubeconfig. Klotse puede escribirlos en tu kubeconfig principal, pero solo si lo activas en las preferencias (desactivado de forma predeterminada), y antes guarda una copia de seguridad.</p>
+      </div>
+    </div>
+    <div class="cards">
+      <details class="feature"><summary><h3>AWS</h3></summary><p>Lista clústeres EKS. Las columnas de nodos muestran la instancia, el tipo, la capacidad, la AMI y el precio. Estima el costo de los nodos seleccionados. El inicio de sesión ejecuta <code>aws sso login</code> en una terminal.</p></details>
+      <details class="feature"><summary><h3>Google Cloud</h3></summary><p>Lista clústeres GKE. Las columnas de nodos muestran el tipo de máquina, la capacidad y la imagen del sistema operativo. El inicio de sesión ejecuta <code>gcloud auth login</code> en una terminal. Todavía sin precios.</p></details>
+      <details class="feature"><summary><h3>Oracle Cloud</h3></summary><p>Lista clústeres OKE. El inicio de sesión ejecuta <code>oci session authenticate</code> en una terminal. Todavía sin columnas de nodos ni precios.</p></details>
+      <details class="feature"><summary><h3>Azure</h3></summary><p>Lista clústeres AKS. Las columnas de nodos muestran el tamaño de la VM, la capacidad, la imagen del nodo y la región. El inicio de sesión ejecuta <code>az login</code> en una terminal. Todavía sin precios.</p></details>
+      <details class="feature"><summary><h3>Teleport</h3></summary><p>Lista los clústeres de Kubernetes de un usuario con sesión iniciada mediante <code>tsh</code>. Primero ejecuta <code>tsh login</code> en una terminal.</p></details>
+    </div>
+    <div class="note"><strong>Credenciales</strong>Klotse usa la herramienta de línea de comandos propia de la nube y su inicio de sesión. Un perfil de nube es la opción más segura. El plugin de AWS también puede guardar una clave de acceso en la configuración de Klotse, pero esa clave se almacena como texto plano, así que, si lo haces, usa una clave dedicada de solo lectura.</div>
+    <div class="note"><strong>Probado hasta ahora</strong>Las pruebas del proyecto para el listado de clústeres usan herramientas de nube simuladas y datos inventados.</div>
+  </section>
+
+  <section id="help">
+    <h2>Ayuda y solución de problemas</h2>
+    <details open>
+      <summary>Un clúster no se conecta</summary>
+      <p>Comprueba que el contexto del kubeconfig funcione en kubectl y que el programa auxiliar de autenticación que menciona esté instalado. El error indica qué paso falló, y <em>Retry</em> lo intenta de nuevo.</p>
+    </details>
+    <details>
+      <summary>Una lista dice "forbidden"</summary>
+      <p>Tu cuenta no tiene permiso para ese tipo de objeto. <em>View permissions</em> muestra lo que puedes hacer.</p>
+    </details>
+    <details>
+      <summary>El historial de uso solo muestra metrics-server</summary>
+      <p>Ninguna fuente de Prometheus o VictoriaMetrics respondió. La línea de estado bajo la gráfica dice qué servicio falló y por qué. Elige una fuente con <em>Source…</em>.</p>
+    </details>
+    <details>
+      <summary>Un reenvío de puerto falla</summary>
+      <p>La pestaña Port forwards muestra el mensaje textual de kubectl. Si dice "port in use", deja vacío el puerto local para que Klotse elija uno libre.</p>
+    </details>
+    <details>
+      <summary>Algo se siente lento</summary>
+      <p>Activa el registro de tiempos en las preferencias y envía el archivo <code>timings.log</code>. Solo contiene nombres, cantidades y segundos.</p>
+    </details>
+  </section>
+
+</div>
+</div>
+</main>
+
+<footer>
+  <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
+  <div class="wrap">
+  <div class="legal">
+  <p>Klotse es software de código abierto bajo la licencia Apache-2.0. Kubernetes es una marca de The Linux Foundation; Klotse no está afiliada a ella.</p>
+  <p>Las capturas usan datos inventados y se generaron a partir de las propias ventanas de la aplicación. Pueden diferir un poco de tu versión.</p>
+  </div>
+  <a class="home" href="../"><img src="../../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacidad.html">Privacidad</a><a href="https://github.com/kaliumsoft/klotse/issues">Informar un problema</a><a href="../../klotse/index.html" lang="en" hreflang="en">English</a>
+  </div>
+</footer>
+<script src="../../zoom.js"></script>
+
+</body>
+</html>

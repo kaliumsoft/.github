@@ -31,6 +31,8 @@ Each project page has a preview card, `site/assets/og-<folder>.png`, for shared 
 
 Edit the project websites here. The **Website** workflow publishes them together.
 
+Spanish project pages live in `site/es/<project>/` and must be edited together with the English ones.
+
 Rebuild the brand files after changing a colour, the mark or the contact address in `brand/build.py`:
 
 ```sh

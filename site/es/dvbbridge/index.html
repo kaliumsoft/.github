@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DVB Bridge: un sintonizador DVB-T/T2 en red para Plex</title>
+<link rel="canonical" href="https://kaliumsoft.dev/es/dvbbridge/">
+<link rel="alternate" hreflang="en" href="https://kaliumsoft.dev/dvbbridge/">
+<link rel="alternate" hreflang="es" href="https://kaliumsoft.dev/es/dvbbridge/">
+<meta name="description" content="DVB Bridge convierte un sintonizador USB DVB-T/T2 en Linux en un sintonizador en red compatible con HDHomeRun para Plex, reproductores IPTV y navegadores.">
+<meta property="og:title" content="DVB Bridge">
+<meta property="og:description" content="Convierte un sintonizador USB DVB-T/T2 en Linux en un sintonizador en red para Plex, reproductores IPTV y navegadores.">
+<meta property="og:url" content="https://kaliumsoft.dev/es/dvbbridge/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kaliumsoft.dev/assets/og-dvbbridge.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0A1D">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../project.css">
+<script src="../../prefs.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="wrap">
+  <a class="brand" href="./">DVB Bridge</a>
+  <nav aria-label="Principal">
+    <a href="/es/"><span aria-hidden="true">←&nbsp;</span>Volver al inicio</a>
+    <a href="#start">Instalar</a>
+    <a href="https://github.com/kaliumsoft/dvbbridge#readme">Documentación</a>
+    <a href="https://github.com/kaliumsoft/dvbbridge">GitHub</a>
+    <a href="../#software">Todos los proyectos</a>
+    <a href="../../dvbbridge/" lang="en" hreflang="en">English</a>
+    <button id="theme" type="button" hidden><span class="to-light">Modo claro</span><span class="to-dark">Modo oscuro</span></button>
+  </nav>
+</header>
+
+<main id="main">
+<div class="hero wrap">
+  <div>
+    <h1>Televisión abierta en tu red</h1>
+    <p>DVB Bridge convierte un sintonizador USB DVB-T/T2 en Linux en un sintonizador en red compatible con HDHomeRun. Mira y graba desde Plex, un reproductor IPTV o un navegador.</p>
+    <div class="actions">
+      <a class="button" href="#start">Instalar</a>
+      <a class="button" href="https://github.com/kaliumsoft/dvbbridge">Ver el código</a>
+    </div>
+    <p>Probado en una Raspberry Pi 1 y con un sintonizador Hauppauge WinTV-dualHD.</p>
+  </div>
+  <ol class="steps">
+    <li><strong>Antena y sintonizador USB</strong>DVB-T y DVB-T2, pensado para el Hauppauge WinTV-dualHD</li>
+    <li><strong>DVB Bridge</strong>Un único binario estático de Go, en x86-64 o en una Raspberry Pi</li>
+    <li><strong>Tus reproductores</strong>Plex, VLC, Kodi, TiviMate o el reproductor web incluido</li>
+  </ol>
+</div>
+
+<div class="plain wrap">
+  <section>
+    <h2>Qué hace</h2>
+    <div class="cards">
+      <div class="card"><h3>Comparte sintonizadores</h3><p>Cada múltiplex usa un sintonizador, sin importar cuántos de sus canales se estén viendo.</p></div>
+      <div class="card"><h3>Busca canales</h3><p>Recorre los canales UHF del 21 al 48 o tu propio plan de múltiplex. Los números de canal no cambian al volver a buscar.</p></div>
+      <div class="card"><h3>Crea una guía</h3><p>Recoge los datos de programación de la emisión y los publica como XMLTV.</p></div>
+      <div class="card"><h3>Encuentra logotipos</h3><p>Busca los logotipos de canal que faltan cuando lo pides y los guarda localmente. También puedes subir los tuyos.</p></div>
+      <div class="card"><h3>Reproduce en el navegador</h3><p>Con ffmpeg instalado, puede convertir a H.264 y AAC las señales que tu navegador no puede decodificar.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>La interfaz web</h2>
+    <p>Busca canales, elígelos y observa los sintonizadores desde un navegador. Las imágenes usan datos de una antena real.</p>
+    <div class="cols">
+      <figure>
+        <a class="zoom shot-dark" href="../../dvbbridge/screenshots/channels-dark.png" title="Ampliar imagen"><img src="../../dvbbridge/screenshots/channels-dark.png" alt="La lista de canales: un botón Scan, 73 canales enviados a Plex y filas con logotipo, número, múltiplex y botón Play" width="2160" height="1368" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../dvbbridge/screenshots/channels-light.png" title="Ampliar imagen"><img src="../../dvbbridge/screenshots/channels-light.png" alt="La lista de canales: un botón Scan, 73 canales enviados a Plex y filas con logotipo, número, múltiplex y botón Play" width="2160" height="1368" loading="lazy"></a>
+        <figcaption>La lista de canales después de una búsqueda. Marca los canales que Plex debe recibir o reproduce uno en el navegador.</figcaption>
+      </figure>
+      <figure>
+        <a class="zoom shot-dark" href="../../dvbbridge/screenshots/tuners-dark.png" title="Ampliar imagen"><img src="../../dvbbridge/screenshots/tuners-dark.png" alt="La tabla de sintonizadores: el primero reproduce DVB-T 666 MHz para un espectador, con sus lecturas de señal, y el segundo está libre" width="2160" height="1368" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../dvbbridge/screenshots/tuners-light.png" title="Ampliar imagen"><img src="../../dvbbridge/screenshots/tuners-light.png" alt="La tabla de sintonizadores: el primero reproduce DVB-T 666 MHz para un espectador, con sus lecturas de señal, y el segundo está libre" width="2160" height="1368" loading="lazy"></a>
+        <figcaption>Dos sintonizadores. Uno atiende a un espectador en vivo y muestra sus lecturas de señal. El otro está libre.</figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+  <section class="band wrap" id="start">
+    <h2>Instalar</h2>
+    <p>Necesitas un equipo con Linux y un sintonizador DVB-T/T2 que funcione. Esto instala DVB Bridge como servicio de systemd y lo inicia:</p>
+<pre tabindex="0"><code>mkdir dvbbridge &amp;&amp; cd dvbbridge
+curl -LO https://github.com/kaliumsoft/dvbbridge/releases/latest/download/dvbbridge-linux-amd64.tar.gz
+tar xzf dvbbridge-linux-amd64.tar.gz
+sudo ./install.sh</code></pre>
+    <p>En una Raspberry Pi de 32 bits, usa <code>dvbbridge-linux-armv6.tar.gz</code>.</p>
+    <p>Abre <code>http://HOST:5004</code> en un navegador, con la dirección de tu equipo, y selecciona <strong>Scan</strong>. Después agrega <code>HOST:5004</code> a Plex como sintonizador DVR, con <code>http://HOST:5004/xmltv.xml</code> como guía.</p>
+    <p>Las transmisiones y las direcciones para Plex no tienen autenticación, así que ejecuta DVB Bridge en una red de confianza.</p>
+    <p>El <a href="https://github.com/kaliumsoft/dvbbridge#readme">README</a> (en inglés) explica la configuración, las compilaciones para Raspberry Pi y la solución de problemas.</p>
+    <h2 id="build">Compilar desde el código</h2>
+    <p>Necesitas Go 1.24 o posterior, Make, curl, tar y Python 3.</p>
+<pre tabindex="0"><code>git clone https://github.com/kaliumsoft/dvbbridge.git
+cd dvbbridge
+make build
+./dvbbridge -base-url http://192.168.1.10:5004</code></pre>
+  </section>
+</main>
+
+<footer>
+  <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
+  <div class="wrap">
+    <div class="legal">
+      <p>Con licencia <a href="https://github.com/kaliumsoft/dvbbridge/blob/master/LICENSE">GNU AGPL v3.0</a>. Sin afiliación con Plex ni HDHomeRun. Los nombres y logotipos de los canales pertenecen a sus emisoras.</p>
+    </div>
+    <a class="home" href="../"><img src="../../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacidad.html">Privacidad</a><a href="https://github.com/kaliumsoft/dvbbridge/issues">Reportar un problema</a><a href="../../dvbbridge/" lang="en" hreflang="en">English</a>
+  </div>
+</footer>
+<script src="../../zoom.js"></script>
+</body>
+</html>

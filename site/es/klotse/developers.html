@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klotse para desarrolladores</title>
+<link rel="canonical" href="https://kaliumsoft.dev/es/klotse/developers.html">
+<link rel="alternate" hreflang="en" href="https://kaliumsoft.dev/klotse/developers.html">
+<link rel="alternate" hreflang="es" href="https://kaliumsoft.dev/es/klotse/developers.html">
+<meta name="description" content="Cómo ampliar Klotse con plugins y cómo contribuir al proyecto.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Klotse para desarrolladores">
+<meta property="og:description" content="Cómo ampliar Klotse con plugins y cómo contribuir al proyecto.">
+<meta property="og:url" content="https://kaliumsoft.dev/es/klotse/developers.html">
+<meta property="og:image" content="https://kaliumsoft.dev/assets/og-klotse.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0A1D">
+<link rel="icon" href="../../klotse/assets/klotse.png" type="image/png">
+<link rel="preload" href="../../assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../project.css">
+<script src="../../prefs.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="wrap">
+  <a class="brand" href="index.html"><img src="../../klotse/assets/klotse.png" alt="" width="128" height="128">Klotse</a>
+  <nav aria-label="Principal">
+    <a href="/es/"><span aria-hidden="true">←&nbsp;</span>Volver al inicio</a>
+    <a href="index.html">Guía de usuario</a>
+    <a href="developers.html" aria-current="page">Para desarrolladores</a>
+    <a href="https://github.com/kaliumsoft/klotse">GitHub</a>
+    <a href="../#software">Todos los proyectos</a>
+    <a href="../../klotse/developers.html" lang="en" hreflang="en">English</a>
+    <button id="theme" type="button" hidden><span class="to-light">Modo claro</span><span class="to-dark">Modo oscuro</span></button>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero solo wrap">
+    <div>
+      <h1>Klotse para desarrolladores</h1>
+      <p>Klotse se puede ampliar con plugins, sin cambiar su código. Esta página explica cómo funcionan los plugins, cómo se versiona Klotse y cómo ejecutar el proyecto y contribuir a él. Para usar Klotse, consulta la <a href="index.html">guía de usuario</a>.</p>
+    </div>
+  </div>
+
+<div class="page wrap">
+<aside class="side">
+  <nav aria-label="Secciones de la guía">
+  <a href="#dev-start">Empieza aquí</a>
+  <a href="#dev-run">Ejecutar desde el código</a>
+  <a href="#dev-plugin">Escribir un plugin</a>
+  <a href="#dev-install">Instalar y habilitar</a>
+  <a href="#dev-api">Referencia de la API</a>
+  <a href="#dev-versions">Versiones de la API</a>
+  <a href="#dev-release">Versiones y lanzamientos</a>
+  <a href="#dev-contribute">Contribuir</a>
+  <a href="#dev-rules">Reglas importantes</a>
+  </nav>
+</aside>
+<div>
+
+  <div class="note warn"><strong>Trabajo en curso</strong>Esta página describe la API de plugins 14, publicada en la versión 0.5. Los nombres y los detalles todavía pueden cambiar.</div>
+
+  <section id="dev-start">
+    <h2>Empieza aquí</h2>
+    <p>Klotse es una aplicación de escritorio en Python (PySide6 / Qt Widgets). Se comunica con los clústeres mediante el cliente de Kubernetes para Python y <code>kubectl</code>. No hay servidor ni base de datos. Puedes ampliarla de dos formas:</p>
+    <div class="cards">
+      <div class="card"><h3>Plugins</h3><p>Agrega columnas a las listas de recursos, acciones de clic derecho, tarjetas en Overview, ajustes, ajustes por clúster, variables de entorno para kubectl y las terminales, y fuentes de clústeres. Un plugin es un módulo de Python más un pequeño manifiesto JSON, y se ejecuta dentro del proceso de Klotse.</p></div>
+      <div class="card"><h3>Cambios en Klotse</h3><p>El comportamiento vive en capas claras: la lógica pura en <code>src/klotse/k8s/</code>, las ventanas en <code>src/klotse/ui/</code> y las escrituras al clúster en <code>KubeService</code>.</p></div>
+    </div>
+    <p>La mayor parte del trabajo de ampliación es un plugin, así que empieza por <em>Escribir un plugin</em>.</p>
+  </section>
+
+  <section id="dev-run">
+    <h2>Ejecutar desde el código</h2>
+    <pre tabindex="0"><code># macOS / Linux: create .venv and install the requirements
+./run.sh --install
+
+# Windows
+run.bat --install
+
+# Run from the checkout
+PYTHONPATH=src .venv/bin/python -m klotse
+
+# Tests (no live cluster needed)
+PYTHONPATH=src QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest -q tests/test_&lt;area&gt;.py
+PYTHONPATH=src QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest -q      # the full suite, about 10 minutes
+git diff --check</code></pre>
+    <p><code>kubectl</code> debe estar en el PATH para drenar nodos y abrir terminales. Las pruebas usan servicios falsos y objetos sintéticos. Nunca cambian un clúster real ni tocan la configuración real del usuario.</p>
+    <div class="note"><strong>Hooks</strong>Ejecuta <code data-copy>pre-commit install</code> una vez por cada clon. Los hooks buscan claves privadas, ejecutan bandit sobre <code>src</code> y <code>scripts</code>, y revisan los espacios en blanco. Rechazan commits en <code>master</code>.</div>
+  </section>
+
+  <section id="dev-plugin">
+    <h2>Escribir un plugin</h2>
+    <p>Un plugin es un módulo de Python con una subclase de <code>Plugin</code>, más un manifiesto JSON a su lado. El manifiesto permite que Klotse liste el plugin sin importar su código. Este ejemplo agrega una columna de zona a la lista Nodes y una acción "Copy zone":</p>
+    <pre tabindex="0"><code>from klotse.plugins import Action, Column, Copy, Plugin
+
+
+class NodeZone(Plugin):
+    id = "node-zone"            # lower case letters, digits, "-" and "_"
+    name = "Node zone"
+    description = "Shows the availability zone of every node."
+    columns = (Column("zone", "Zone"),)
+    actions = (Action("copy", "Copy zone", multi=True),)
+
+    def zone(self, resource):
+        labels = (resource.raw.get("metadata") or {}).get("labels") or {}
+        return labels.get("topology.kubernetes.io/zone")
+
+    def enrich(self, request):
+        # runs on a worker thread: no Qt here; it may use the network
+        return {resource.key: {"zone": self.zone(resource)} for resource in request.resources}
+
+    def run(self, request):
+        return Copy("\n".join(str(self.zone(resource)) for resource in request.resources))
+
+
+plugin = NodeZone()   # Klotse looks for a module-level `plugin`, or a `register()` function</code></pre>
+    <p>Guárdalo como <code>node_zone.py</code>, con <code>node_zone.json</code> a su lado:</p>
+    <pre tabindex="0"><code>{
+  "manifest_version": 1,
+  "id": "node-zone",
+  "name": "Node zone",
+  "description": "Shows the availability zone of every node.",
+  "requires_api": 1,
+  "columns": [{"key": "zone", "title": "Zone"}],
+  "actions": [{"key": "copy", "title": "Copy zone", "multi": true}]
+}</code></pre>
+    <p>El manifiesto es obligatorio. Su ID, nombre, requisito de API y declaraciones deben coincidir con el plugin de Python. Las listas omitidas quedan vacías, y los campos omitidos toman sus valores predeterminados de la API.</p>
+    <h3>Columnas</h3>
+    <p><code>enrich()</code> devuelve <code>{resource.key: {column key: value}}</code>. Los valores son cadenas, números o <code>None</code>. Un recurso que dejes fuera tendrá celdas vacías. Define <code>refresh_s</code> cuando los valores caduquen, como los precios. Guarda en caché por tu cuenta todo lo que sea costoso.</p>
+    <h3>Acciones</h3>
+    <p>Una acción aparece en el menú de clic derecho para los tipos que indiques. <code>run(request)</code> se ejecuta en un hilo de trabajo y devuelve uno de estos:</p>
+    <div class="ref-scroll"><table class="ref">
+      <tr><th>Resultado</th><th>Qué hace Klotse</th></tr>
+      <tr><td><code>Message(text, level)</code></td><td>Barra de estado, o un diálogo para advertencias y errores</td></tr>
+      <tr><td><code>Copy(text)</code></td><td>Pone el texto en el portapapeles</td></tr>
+      <tr><td><code>OpenUrl(url)</code></td><td>Abre una dirección http o https en el navegador</td></tr>
+      <tr><td><code>ShowText(title, text)</code></td><td>Una pestaña de solo lectura en Logs &amp; activity</td></tr>
+      <tr><td><code>Terminal(argv)</code></td><td>Ejecuta un comando en la terminal del usuario</td></tr>
+      <tr><td><code>Reload(kinds)</code></td><td>Recarga las listas abiertas después de un cambio</td></tr>
+    </table></div>
+    <p>Define <code>dangerous=True</code> para todo lo que cambie un clúster o algo fuera de él. Klotse entonces marca la entrada con ⚠ y siempre pregunta primero. Es una etiqueta que provoca la pregunta, no un entorno aislado (sandbox).</p>
+  </section>
+
+  <section id="dev-install">
+    <h2>Instalar y habilitar</h2>
+    <p>Klotse busca plugins en tres lugares. Ninguno se ejecuta hasta que el usuario lo habilita en <em>Preferences &gt; Plugins</em>.</p>
+    <ol class="steps">
+      <li><strong>La carpeta de plugins.</strong> Archivos <code>.py</code>, o carpetas con un <code>__init__.py</code>, en la carpeta <code>plugins</code> junto al archivo de configuración de Klotse. Un <code>name.py</code> necesita <code>name.json</code> a su lado, y una carpeta de paquete necesita <code>klotse-plugin.json</code> dentro. La página Plugins tiene botones para abrir esa carpeta y para recargar.</li>
+      <li><strong>Un paquete de pip.</strong> Declara dos puntos de entrada, <code>klotse.plugins</code> para el código y <code>klotse.plugin_manifests</code> para el JSON, y luego instálalo en el mismo entorno que Klotse, por ejemplo con <code>pipx inject klotse my-klotse-plugin</code>.</li>
+      <li><strong>Incluidos.</strong> Los plugins que distribuye el propio proyecto, como AWS, Google Cloud, Azure y Oracle Cloud, en <code>src/klotse_plugins/</code>.</li>
+    </ol>
+    <pre tabindex="0"><code>[project.entry-points."klotse.plugins"]
+node-zone = "my_klotse_plugin:plugin"
+
+[project.entry-points."klotse.plugin_manifests"]
+node-zone = "my_klotse_plugin.klotse_manifest"
+
+[tool.setuptools.package-data]
+my_klotse_plugin = ["klotse_manifest.json"]</code></pre>
+    <p>El descubrimiento solo lee manifiestos. Al habilitar un plugin, su código se importa y se verifica en un hilo de trabajo. Un plugin que no carga queda deshabilitado y se muestra el motivo. Un manifiesto ausente o no válido deja el plugin no disponible sin importarlo. Sus ajustes guardados se conservan y vuelven cuando se instala un manifiesto válido.</p>
+  </section>
+
+  <section id="dev-api">
+    <h2>Referencia de la API</h2>
+    <p>Todo lo que un plugin necesita está en <code>klotse.plugins</code>.</p>
+    <div class="ref-scroll"><table class="ref">
+      <tr><th>Nombre</th><th>Qué es</th></tr>
+      <tr><td><code>Plugin</code></td><td>Clase base. Define <code>id</code>, <code>name</code>, <code>description</code>, <code>version</code>, <code>requires_api</code>, <code>columns</code>, <code>actions</code>, <code>settings</code>, <code>cluster_settings</code>, <code>overview_cards</code>, <code>refresh_s</code>. Sobrescribe <code>enrich()</code> y <code>run()</code>, y opcionalmente <code>applies()</code> y <code>process_environment()</code>.</td></tr>
+      <tr><td><code>Column(key, title, kinds, format, presets)</code></td><td>Una columna para las tablas de esos tipos. El orden usa el valor sin formato, así que los números siguen siendo números.</td></tr>
+      <tr><td><code>Action(key, title, kinds, multi, confirm, dangerous)</code></td><td>Una entrada de clic derecho. <code>multi</code> la ofrece para varias filas seleccionadas. <code>confirm</code> hace primero una pregunta de sí o no.</td></tr>
+      <tr><td><code>Setting(key, label, default, kind, help, pattern)</code></td><td>Un ajuste que se muestra en la página Plugins. Tipos: <code>text</code>, <code>password</code>, <code>note</code>, <code>multiline</code>, <code>bool</code>. Una contraseña también se guarda como texto plano, como cualquier otro ajuste.</td></tr>
+      <tr><td><code>EnrichRequest</code></td><td><code>plugin_id</code>, <code>kind</code>, <code>context</code>, <code>resources</code>, <code>settings</code>, <code>cache_dir</code>, <code>api_client()</code>, <code>warn(text)</code>.</td></tr>
+      <tr><td><code>ActionRequest</code></td><td><code>plugin_id</code>, <code>action</code>, <code>kind</code>, <code>context</code>, <code>resources</code>, <code>settings</code>, <code>log(line)</code>, <code>api_client()</code>, <code>kubectl</code>, <code>cache_dir</code>.</td></tr>
+      <tr><td><code>ResourceInfo</code></td><td><code>name</code>, <code>namespace</code>, <code>raw</code> (el manifiesto completo, de solo lectura), <code>key</code>, <code>uid</code>.</td></tr>
+      <tr><td><code>parse_environment(text)</code></td><td>Convierte líneas <code>NAME=value</code> en un dict para <code>process_environment()</code>.</td></tr>
+    </table></div>
+    <details class="feature">
+      <summary><h3>Fuentes de clústeres (API 11)</h3></summary>
+    <p>Un plugin que lista los clústeres de una cuenta declara una fuente de clústeres, y <em>File &gt; Add clusters from the cloud…</em> la ofrece. El plugin lista los clústeres y escribe las credenciales de un clúster en un archivo temporal privado. Klotse fusiona esa entrada en su propio archivo kubeconfig. El plugin nunca edita el kubeconfig principal del usuario.</p>
+    </details>
+    <details class="feature">
+      <summary><h3>Variables para comandos y terminales (API 12)</h3></summary>
+    <pre tabindex="0"><code>def process_environment(self, context, settings):
+    return {"MY_CLOUD_PROFILE": settings["profile"], **parse_environment(settings["extra_environment"])}</code></pre>
+    <p>Klotse llama a esto en el hilo de la interfaz cada vez que arranca un proceso de kubectl, helm o terminal para el clúster. Debe ser rápido y no debe usar la red ni leer archivos. Los nombres deben coincidir con <code>[A-Za-z_][A-Za-z0-9_]*</code> y los valores deben ser de una sola línea. Los valores nunca se registran ni se escriben en el registro de cambios.</p>
+    </details>
+  </section>
+
+  <section id="dev-versions">
+    <h2>Versiones de la API</h2>
+    <p>La API de plugins tiene su propio número, <code>klotse.plugins.API_VERSION</code>, que sube cuando la API crece. Cada plugin indica en <code>requires_api</code> la versión mínima que necesita. Un Klotse más antiguo marca ese plugin como no cargable, en lugar de fallar de forma extraña.</p>
+    <div class="ref-scroll"><table class="ref">
+      <tr><th>Versión</th><th>Novedad</th></tr>
+      <tr><td>1</td><td>Columnas</td></tr>
+      <tr><td>2</td><td>Acciones</td></tr>
+      <tr><td>3</td><td><code>cache_dir</code> y <code>EnrichRequest.warn</code></td></tr>
+      <tr><td>4</td><td>Ajustes de varias líneas</td></tr>
+      <tr><td>5</td><td>Tarjetas en Overview</td></tr>
+      <tr><td>6</td><td>Ajustes por clúster</td></tr>
+      <tr><td>7</td><td>Ajustes de contraseña</td></tr>
+      <tr><td>8</td><td>Manifiestos obligatorios, importaciones diferidas hasta habilitar</td></tr>
+      <tr><td>9</td><td><code>EnrichRequest.api_client()</code></td></tr>
+      <tr><td>10</td><td>Columnas predefinidas</td></tr>
+      <tr><td>11</td><td>Fuentes de clústeres</td></tr>
+      <tr><td>12</td><td><code>process_environment()</code></td></tr>
+      <tr><td>13</td><td>Fuentes de métricas: series adicionales en Usage history, leídas por <code>metrics()</code></td></tr>
+      <tr><td>14</td><td><code>Plugin.cloud</code>: un ajuste Cloud por clúster, administrado por Klotse</td></tr>
+    </table></div>
+    <p>Define <code>requires_api</code> con la versión mínima que necesita tu plugin. El valor actual está en <code>src/klotse/plugins/api.py</code>.</p>
+  </section>
+
+  <section id="dev-release">
+    <h2>Versiones y lanzamientos</h2>
+    <ul class="clean">
+      <li><strong>La versión de Klotse</strong> es una línea en <code>src/klotse/_version.py</code>, escrita como <code>MAJOR.MINOR.PATCH</code>. Solo cambia en un pull request de lanzamiento, titulado <code>Release vX.Y.Z</code>. Quienes contribuyen no la cambian.</li>
+      <li><strong>Etiquetas.</strong> Al fusionar el pull request de lanzamiento, su commit se etiqueta como <code>vX.Y.Z</code>. Los flujos de empaquetado y de PyPI se ejecutan con las etiquetas de versión.</li>
+      <li><strong>Las compilaciones de desarrollo</strong> muestran la versión seguida del commit, por ejemplo <code>0.4.0+g1a2b3c4</code>, así es fácil distinguir una compilación desde el código de una versión publicada.</li>
+      <li><strong>La versión de la API de plugins</strong> es independiente de la versión de Klotse. Un lanzamiento puede subirla, y la <code>version</code> de cada plugin depende de su autor.</li>
+      <li><strong>Los lanzamientos los hacen solo los mantenedores.</strong> Publicar es irreversible, así que espera una autorización explícita.</li>
+    </ul>
+  </section>
+
+  <section id="dev-contribute">
+    <h2>Contribuir</h2>
+    <ol class="steps">
+      <li><strong>Busca o abre una incidencia.</strong> Busca primero. Usa la etiqueta <code>enhancement</code> para funciones nuevas, y una etiqueta <code>effort:</code> si puedes estimar el esfuerzo. Para un cambio grande, acuerda primero el enfoque en la incidencia.</li>
+      <li><strong>Crea una rama desde un <code>master</code> actualizado.</strong> Nunca hagas commits directamente en <code>master</code>. Pon una sola función o corrección por pull request, y no apiles pull requests.</li>
+      <li><strong>Cambia la capa correcta.</strong> Lee <code>AGENTS.md</code> para ver el mapa de archivos y las reglas que no deben romperse: modo de solo lectura, ocultación de secretos, registro de cambios y cierre limpio.</li>
+      <li><strong>Agrega pruebas</strong> junto a las existentes en <code>tests/test_&lt;area&gt;.py</code>. Ejecuta al menos las pruebas específicas de tu área e indica en el pull request qué ejecutaste.</li>
+      <li><strong>Muestra los cambios de interfaz.</strong> Un pull request que cambia el aspecto de la aplicación incluye capturas de antes y después tomadas desde la aplicación, incrustadas con su URL completa fijada a un commit.</li>
+      <li><strong>Actualiza la documentación</strong> en el mismo pull request cuando cambie el comportamiento: <code>README.md</code> y la parte correspondiente de <code>AGENTS.md</code>.</li>
+      <li><strong>Conserva los finales de línea.</strong> La copia de trabajo en Windows usa CRLF. No conviertas archivos completos.</li>
+    </ol>
+    <div class="note"><strong>Cambios hechos con ayuda de IA</strong>Son bienvenidos, siempre que una persona los haya ejecutado y probado, pueda responder preguntas de revisión sobre cada línea y diga en el pull request que la IA escribió la mayor parte. Nunca pegues secretos, datos de kubeconfig ni salidas reales de un clúster en incidencias, pull requests o datos de prueba.</div>
+    <p>Informa los problemas de seguridad en privado, no como incidencias públicas. Consulta <code>SECURITY.md</code>.</p>
+  </section>
+
+  <section id="dev-rules">
+    <h2>Reglas importantes</h2>
+    <ul class="clean">
+      <li><strong>Los plugins son código de confianza.</strong> Se ejecutan en el proceso de Klotse con tus permisos y ven los manifiestos de los recursos sobre los que se les pregunta. No hay sandbox, así que habilita solo plugins en los que confíes.</li>
+      <li><strong>Nada de Qt en <code>enrich()</code> ni en <code>run()</code>.</strong> Se ejecutan en un hilo de trabajo. Cambia la ventana mediante los resultados devueltos, como <code>Reload</code>.</li>
+      <li><strong>Las actualizaciones son baratas.</strong> Klotse pide cada recurso una vez y solo vuelve a pedirlo cuando <code>refresh_s</code> lo indica o faltaba un valor. Guarda en caché las consultas costosas, ya que un mismo objeto de plugin vive durante toda la sesión.</li>
+      <li><strong>Los fallos quedan contenidos.</strong> Una excepción se muestra en la página Plugins y se reintenta después de un minuto aproximadamente. Nunca detiene a Klotse.</li>
+      <li><strong>Las claves de columna se guardan.</strong> Las columnas de plugins se guardan como <code>plugin:&lt;id&gt;:&lt;key&gt;</code>, así que renombrar una clave restablece el lugar donde los usuarios pusieron esa columna.</li>
+      <li><strong>La configuración vive en un solo lugar.</strong> Usa el almacén de ajustes o la sección propia del plugin, nunca una ruta fija en el código. Las pruebas inyectan un <code>QSettings</code> en una carpeta temporal.</li>
+    </ul>
+    <p>Las notas completas sobre plugins, incluido el diseño del plugin de AWS, están en <code>PLUGINS.md</code> en el repositorio.</p>
+  </section>
+</div>
+</div>
+</main>
+
+<footer>
+  <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
+  <div class="wrap">
+  <div class="legal">
+  <p>Klotse es software de código abierto bajo la licencia Apache-2.0. Kubernetes es una marca de The Linux Foundation; Klotse no está afiliada a ella.</p>
+  </div>
+  <a class="home" href="../"><img src="../../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacidad.html">Privacidad</a><a href="https://github.com/kaliumsoft/klotse/issues">Informar un problema</a><a href="../../klotse/developers.html" lang="en" hreflang="en">English</a>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KaliumTerm | terminal nativa para SSH, Telnet, TN3270, TN5250 (AS/400), serie y SFTP</title>
+<link rel="canonical" href="https://kaliumsoft.dev/es/kaliumterm/">
+<link rel="alternate" hreflang="en" href="https://kaliumsoft.dev/kaliumterm/">
+<link rel="alternate" hreflang="es" href="https://kaliumsoft.dev/es/kaliumterm/">
+<meta name="description" content="KaliumTerm es un espacio de trabajo de terminal nativo para escritorio, escrito en Go. Abre SSH, Telnet, TN3270, TN5250 (IBM i, AS/400), serie, SFTP y shells locales en pestañas y paneles divididos, con una biblioteca de equipos y 17 esquemas de color.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KaliumTerm">
+<meta property="og:description" content="Sesiones SSH, Telnet, TN3270, TN5250, serie y SFTP junto a shells locales, en una sola ventana nativa.">
+<meta property="og:url" content="https://kaliumsoft.dev/es/kaliumterm/">
+<meta property="og:image" content="https://kaliumsoft.dev/assets/og-kaliumterm.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0A1D">
+<link rel="icon" href="../../kaliumterm/assets/kaliumterm.png" type="image/png">
+<link rel="preload" href="../../assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../project.css">
+<link rel="stylesheet" href="../../kaliumterm/style.css">
+<script src="../../prefs.js"></script>
+<script src="../../kaliumterm/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="wrap">
+  <a class="brand" href="./"><img src="../../kaliumterm/assets/kaliumterm.png" alt="" width="128" height="128">KaliumTerm</a>
+  <nav aria-label="Principal">
+    <a href="/es/"><span aria-hidden="true">←&nbsp;</span>Volver al inicio</a>
+    <a href="#features">Funciones</a>
+    <a href="#screens">Capturas</a>
+    <a href="#themes">Temas</a>
+    <a href="#shortcuts">Atajos</a>
+    <a href="#get-started">Descargar</a>
+    <a href="https://github.com/kaliumsoft/KaliumTerm">GitHub</a>
+    <a href="../#software">Todos los proyectos</a>
+    <a href="../../kaliumterm/index.html" lang="en" hreflang="en">English</a>
+    <button id="theme" type="button" hidden><span class="to-light">Modo claro</span><span class="to-dark">Modo oscuro</span></button>
+  </nav>
+</header>
+
+<main id="main">
+<div class="hero wrap">
+  <div>
+    <h1>Todos tus servidores en una ventana</h1>
+    <p>KaliumTerm abre sesiones SSH, Telnet, TN3270, TN5250, serie y SFTP junto a shells locales, en pestañas y paneles divididos. Es una aplicación nativa sin webview, y sus terminales se dibujan con libghostty-vt.</p>
+    <div class="actions">
+      <a class="button" href="#get-started">Descargar</a>
+      <a class="button" href="#features">Ver lo que hace</a>
+    </div>
+    <p>Funciona en Windows, macOS y Linux. Escrita en Go.</p>
+  </div>
+  <figure>
+    <a class="zoom shot-dark" href="../../kaliumterm/screenshots/terminals-dark.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/terminals-dark.png" alt="Dos terminales en paralelo: una sesión SSH en un servidor de compilación y un shell local" width="2160" height="1320"></a>
+    <a class="zoom shot-light" href="../../kaliumterm/screenshots/terminals-light.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/terminals-light.png" alt="Dos terminales en paralelo: una sesión SSH en un servidor de compilación y un shell local" width="2160" height="1320"></a>
+  </figure>
+</div>
+
+<div class="plain wrap">
+  <section id="features">
+    <h2>Lo que hace</h2>
+    <p>Sesiones, archivos y equipos guardados en una sola ventana nativa.</p>
+    <div class="cards">
+      <details class="feature"><summary><h3>Una ventana nativa de verdad</h3></summary><p>Hecha con MyGo en modo de interfaz nativa. Tiene su propia barra de título, pestañas con un indicador de estado para cada sesión y una barra de menús con atajos. Haz doble clic en la barra de pestañas vacía para abrir un nuevo shell local. La ventana About tiene un botón Check for updates, detalles de compilación para informar fallos y la licencia.</p></details>
+      <details class="feature"><summary><h3>SSH, Telnet, serie, SFTP</h3></summary><p>SSH, el reenvío de puertos y SFTP usan el cliente OpenSSH del sistema. SFTP permanece conectado mientras navegas, mantiene muchas transferencias en curso en enlaces lentos y conserva los permisos de los archivos. Inícialo desde el menú de una pestaña de sesión. Los puertos serie y los shells locales usan directamente el sistema operativo.</p></details>
+      <details class="feature"><summary><h3>Sesiones 3270 de mainframe</h3></summary><p>Elige <strong>3270</strong> en Quick Connect o guarda un equipo en Library. Para un sistema TK5 local, prueba <code>localhost</code> en el puerto <code>3270</code>. El puerto <code>992</code> usa TLS. Selecciona un reenvío SSH local guardado para iniciarlo antes de conectar. KaliumTerm espera al reenvío y luego marca el equipo y el puerto que escribiste.</p></details>
+      <details class="feature"><summary><h3>Sesiones IBM i (AS/400)</h3></summary><p>Elige <strong>5250</strong> en Quick Connect o guarda un equipo en Library. El puerto <code>992</code> usa TLS. Tienes un teclado en pantalla, macros, tus propias asignaciones de teclas, inicio de sesión automático, sesiones de impresora y pantallas guardadas como texto, PNG o PDF. Es algo nuevo: cuéntanos qué falla.</p></details>
+      <details class="feature"><summary><h3>Archivos y datos de IBM i</h3></summary><p>Explora y transfiere archivos por FTP, FTPS o SFTP. Exporta un miembro de archivo, una consulta SQL o un archivo en spool a CSV, Excel, HTML, texto o PDF.</p></details>
+      <details class="feature"><summary><h3>Paneles divididos</h3></summary><p>Divide lado a lado o arriba y abajo, y luego arrastra el separador. Desacopla una sesión a su propia ventana y vuelve a acoplarla después.</p></details>
+      <details class="feature"><summary><h3>Una biblioteca de equipos guardados</h3></summary><p>Equipos, claves, identidades, reenvíos de puertos, fragmentos, equipos conocidos y registros de sesión. Importa la configuración de OpenSSH, sesiones de PuTTY o datos de Termius.</p></details>
+      <details class="feature"><summary><h3>Claves de host estrictas</h3></summary><p>Una clave de host desconocida o cambiada detiene la conexión. KaliumTerm lee las claves y muestra sus huellas, y tú decides si confiar en ellas.</p></details>
+      <details class="feature"><summary><h3>Intercambio de claves poscuántico</h3></summary><p>Con OpenSSH 9.0 o posterior en ambos extremos, las sesiones SSH y SFTP usan de forma predeterminada un intercambio de claves híbrido poscuántico. Evita que el tráfico grabado hoy pueda descifrarlo una computadora cuántica en el futuro. El inicio de sesión y las claves de host todavía usan firmas clásicas.</p></details>
+      <details class="feature"><summary><h3>Conoce tus servidores</h3></summary><p>Cada equipo recibe un icono según su sistema, leído del mensaje de inicio de sesión. Reconoce Ubuntu, Debian, Proxmox, TrueNAS, OpenWrt, FreeBSD y 20 más. No ejecuta ningún comando en el servidor.</p></details>
+      <details class="feature"><summary><h3>Secretos en tu llavero</h3></summary><p>Las contraseñas se guardan en el almacén de credenciales del sistema operativo: el Administrador de credenciales de Windows, el Llavero de macOS (compilaciones con cgo) o Secret Service mediante <code>secret-tool</code> en Linux. Sin <code>secret-tool</code>, KaliumTerm te avisa y las guarda sin cifrar, legibles solo por tu usuario.</p></details>
+    </div>
+    <p>Todo el soporte para AS/400 ha sido posible gracias a <a href="https://pub400.com">PUB400.COM</a> y su servicio AS/400 gratuito.</p>
+  </section>
+
+  <section id="tour">
+    <h2>Mira el recorrido</h2>
+    <p>Menos de un minuto, con sonido.</p>
+    <div class="cards">
+      <figure>
+        <video controls preload="none" playsinline width="1620" height="1070" style="width:100%;height:auto" poster="../../kaliumterm/screenshots/mvs-dark.png" aria-label="Recorrido en español"><source src="../../kaliumterm/videos/tour-es.mp4" type="video/mp4"></video>
+        <figcaption>Recorrido en español</figcaption>
+      </figure>
+      <figure>
+        <video controls preload="none" playsinline width="1620" height="1070" style="width:100%;height:auto" poster="../../kaliumterm/screenshots/mvs-dark.png" aria-label="Recorrido en inglés"><source src="../../kaliumterm/videos/tour-en.mp4" type="video/mp4"></video>
+        <figcaption>Recorrido en inglés</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="screens">
+      <h2>Míralo en acción</h2>
+      <p>Elige una pantalla y haz clic en ella para ampliarla.</p>
+      <div class="shots-tabs" role="tablist" aria-label="Pantallas">
+        <button type="button" role="tab" id="tab-terminals" aria-controls="shot-terminals" aria-selected="true">Terminales</button>
+        <button type="button" role="tab" id="tab-mvs" aria-controls="shot-mvs" aria-selected="false" tabindex="-1">MVS 3270</button>
+        <button type="button" role="tab" id="tab-as400" aria-controls="shot-as400" aria-selected="false" tabindex="-1">AS/400</button>
+        <button type="button" role="tab" id="tab-home" aria-controls="shot-home" aria-selected="false" tabindex="-1">Equipos</button>
+        <button type="button" role="tab" id="tab-connect" aria-controls="shot-connect" aria-selected="false" tabindex="-1">Conectar</button>
+        <button type="button" role="tab" id="tab-hostkey" aria-controls="shot-hostkey" aria-selected="false" tabindex="-1">Verificación de clave</button>
+        <button type="button" role="tab" id="tab-sftp" aria-controls="shot-sftp" aria-selected="false" tabindex="-1">SFTP</button>
+        <button type="button" role="tab" id="tab-settings" aria-controls="shot-settings" aria-selected="false" tabindex="-1">Configuración</button>
+      </div>
+
+      <div role="tabpanel" tabindex="0" id="shot-terminals" aria-labelledby="tab-terminals">
+        <figure>
+        <a class="zoom shot-dark" href="../../kaliumterm/screenshots/terminals-dark.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/terminals-dark.png" alt="Dos terminales en paralelo: una sesión SSH en un servidor de compilación y un shell local" width="2160" height="1320" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../kaliumterm/screenshots/terminals-light.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/terminals-light.png" alt="Dos terminales en paralelo: una sesión SSH en un servidor de compilación y un shell local" width="2160" height="1320" loading="lazy"></a>
+        <figcaption>Una sesión SSH junto a un shell local. Cada pestaña muestra si su sesión está conectada.</figcaption>
+        </figure>
+      </div>
+
+      <div role="tabpanel" tabindex="0" id="shot-mvs" aria-labelledby="tab-mvs" hidden>
+        <figure>
+        <a class="zoom shot-dark" href="../../kaliumterm/screenshots/mvs-dark.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/mvs-dark.png" alt="KaliumTerm con una sesión 3270 que muestra la pantalla de inicio de sesión de MVS 3.8j TK5 sobre el panel de teclas de función" width="2160" height="1320" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../kaliumterm/screenshots/mvs-light.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/mvs-light.png" alt="KaliumTerm con una sesión 3270 que muestra la pantalla de inicio de sesión de MVS 3.8j TK5 sobre el panel de teclas de función" width="2160" height="1320" loading="lazy"></a>
+        <figcaption>La pantalla de inicio de sesión de MVS 3.8j en TK5, en una sesión 3270 de KaliumTerm con su teclado en pantalla.</figcaption>
+        </figure>
+      </div>
+
+      <div role="tabpanel" tabindex="0" id="shot-as400" aria-labelledby="tab-as400" hidden>
+        <figure>
+        <a class="zoom shot-dark" href="../../kaliumterm/screenshots/as400-dark.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/as400-dark.png" alt="KaliumTerm con una sesión 5250 que muestra la pantalla de acceso de PUB400.COM sobre el panel de teclas de función" width="2160" height="1320" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../kaliumterm/screenshots/as400-light.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/as400-light.png" alt="KaliumTerm con una sesión 5250 que muestra la pantalla de acceso de PUB400.COM sobre el panel de teclas de función" width="2160" height="1320" loading="lazy"></a>
+        <figcaption>La pantalla de acceso de <a href="https://pub400.com">PUB400.COM</a>, un sistema AS/400 (IBM i), en una sesión 5250 de KaliumTerm con TLS.</figcaption>
+        </figure>
+      </div>
+
+      <div role="tabpanel" tabindex="0" id="shot-home" aria-labelledby="tab-home" hidden>
+        <figure>
+        <a class="zoom shot-dark" href="../../kaliumterm/screenshots/home-dark.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/home-dark.png" alt="La pantalla de inicio: equipos guardados como tarjetas, cada una con un icono de su sistema operativo" width="2160" height="1320" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../kaliumterm/screenshots/home-light.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/home-light.png" alt="La pantalla de inicio: equipos guardados como tarjetas, cada una con un icono de su sistema operativo" width="2160" height="1320" loading="lazy"></a>
+        <figcaption>Cada equipo guardado es una tarjeta. El icono sale del sistema que el servidor informó al iniciar sesión.</figcaption>
+        </figure>
+      </div>
+
+      <div role="tabpanel" tabindex="0" id="shot-connect" aria-labelledby="tab-connect" hidden>
+        <figure>
+        <a class="zoom shot-dark" href="../../kaliumterm/screenshots/connect-dark.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/connect-dark.png" alt="El diálogo Connect con campos de protocolo, equipo y puerto sobre dos terminales abiertas" width="2160" height="1320" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../kaliumterm/screenshots/connect-light.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/connect-light.png" alt="El diálogo Connect con campos de protocolo, equipo y puerto sobre dos terminales abiertas" width="2160" height="1320" loading="lazy"></a>
+        <figcaption>Conéctate por SSH, Telnet, TN3270, TN5250 o un puerto serie sin guardar antes el equipo.</figcaption>
+        </figure>
+      </div>
+
+      <div role="tabpanel" tabindex="0" id="shot-hostkey" aria-labelledby="tab-hostkey" hidden>
+        <figure>
+        <a class="zoom shot-dark" href="../../kaliumterm/screenshots/hostkey-dark.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/hostkey-dark.png" alt="Un diálogo que indica que la clave del host es desconocida, con las huellas de las claves leídas y opciones para confiar en ellas" width="2160" height="1320" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../kaliumterm/screenshots/hostkey-light.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/hostkey-light.png" alt="Un diálogo que indica que la clave del host es desconocida, con las huellas de las claves leídas y opciones para confiar en ellas" width="2160" height="1320" loading="lazy"></a>
+        <figcaption>Una clave desconocida o cambiada detiene la conexión hasta que decidas. KaliumTerm mantiene sus propios equipos conocidos; tu ~/.ssh/known_hosts nunca se modifica.</figcaption>
+        </figure>
+      </div>
+
+      <div role="tabpanel" tabindex="0" id="shot-sftp" aria-labelledby="tab-sftp" hidden>
+        <figure>
+        <a class="zoom shot-dark" href="../../kaliumterm/screenshots/sftp-dark.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/sftp-dark.png" alt="La ventana SFTP: esta computadora en el panel izquierdo con dos archivos marcados, el servidor de compilación en el panel derecho y botones de teclas de función" width="2160" height="1320" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../kaliumterm/screenshots/sftp-light.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/sftp-light.png" alt="La ventana SFTP: esta computadora en el panel izquierdo con dos archivos marcados, el servidor de compilación en el panel derecho y botones de teclas de función" width="2160" height="1320" loading="lazy"></a>
+        <figcaption>Dos paneles y teclas de función, como en Norton Commander. Copia, mueve y elimina carpetas completas mientras tus terminales siguen disponibles.</figcaption>
+        </figure>
+      </div>
+
+      <div role="tabpanel" tabindex="0" id="shot-settings" aria-labelledby="tab-settings" hidden>
+        <figure>
+        <a class="zoom shot-dark" href="../../kaliumterm/screenshots/settings-dark.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/settings-dark.png" alt="La ventana Settings con el tema de la interfaz y vistas previas de los 17 temas de terminal" width="2160" height="1320" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../kaliumterm/screenshots/settings-light.png" title="Haz clic para ampliar"><img src="../../kaliumterm/screenshots/settings-light.png" alt="La ventana Settings con el tema de la interfaz y vistas previas de los 17 temas de terminal" width="2160" height="1320" loading="lazy"></a>
+        <figcaption>Settings se abre en su propia ventana, y los cambios se aplican a las terminales abiertas a medida que los haces.</figcaption>
+        </figure>
+      </div>
+  </section>
+
+  <section id="themes">
+    <div class="split flip">
+      <div>
+        <h2>17 esquemas de color, aplicados al instante</h2>
+        <p>Settings se abre en su propia ventana. Elige un esquema, una fuente y un interlineado, y mira cómo cambian las terminales abiertas. Prueba uno aquí.</p>
+        <div class="swatches" role="radiogroup" aria-label="Esquema de color de la terminal" id="swatches"></div>
+      </div>
+      <figure class="theme-preview" aria-labelledby="theme-label">
+        <pre class="term focused"><span class="c2">admin@nas</span>:<span class="c4">~</span>$ ls
+<span class="c4">backups</span>  <span class="c4">media</span>  <span class="c6">notes.md</span>  <span class="c3">sync.sh</span>
+<span class="c2">admin@nas</span>:<span class="c4">~</span>$ ./sync.sh
+<span class="c3">warning:</span> 2 files skipped
+<span class="c2">done</span> in 3.1s
+<span class="c2">admin@nas</span>:<span class="c4">~</span>$ <span class="cursor"> </span></pre>
+        <figcaption class="theme-label" id="theme-label" aria-live="polite">Esquema de color: <span id="theme-name">Default Dark</span></figcaption>
+        <button type="button" id="demo" hidden>Pausar demo</button>
+      </figure>
+    </div>
+  </section>
+
+  <section id="shortcuts">
+      <h2>Atajos de teclado</h2>
+      <p>En macOS, usa Command en lugar de Ctrl.</p>
+      <dl class="keys">
+        <div><dt>Nuevo shell local</dt><dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>T</kbd></dd></div>
+        <div><dt>Connect…</dt><dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>N</kbd></dd></div>
+        <div><dt>Library</dt><dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>L</kbd></dd></div>
+        <div><dt>Cerrar pestaña</dt><dd><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>W</kbd></dd></div>
+        <div><dt>Settings</dt><dd><kbd>Ctrl</kbd><kbd>,</kbd></dd></div>
+        <div><dt>Abrir un enlace en una terminal</dt><dd><kbd>Ctrl</kbd> + clic</dd></div>
+      </dl>
+  </section>
+</div>
+
+<section class="band wrap" id="get-started">
+  <h2>Descargar</h2>
+  <p>Estos enlaces siempre descargan la última versión. KaliumTerm busca una más nueva al iniciar y pregunta antes de descargarla. SSH y SFTP usan el cliente OpenSSH de tu sistema. KaliumTerm antes se llamaba KyroTerm, y la versión 0.2.1 y las anteriores todavía usan ese nombre.</p>
+  <div class="cards">
+    <div class="card"><h3>Windows</h3><p><a href="https://github.com/kaliumsoft/KaliumTerm/releases/latest/download/kaliumterm-windows-amd64-setup.exe">Instalador para x86-64</a>. Ejecútalo y luego abre KaliumTerm desde el menú Inicio.</p></div>
+    <div class="card"><h3>macOS</h3><p>Imagen de disco para <a href="https://github.com/kaliumsoft/KaliumTerm/releases/latest/download/kaliumterm-macos-arm64.dmg">Apple Silicon</a> o <a href="https://github.com/kaliumsoft/KaliumTerm/releases/latest/download/kaliumterm-macos-amd64.dmg">Intel</a>. Arrastra KaliumTerm a Applications. Apple no ha certificado (notarizado) las imágenes, así que macOS puede bloquear el primer inicio.</p></div>
+    <div class="card"><h3>Linux</h3><p><a href="https://github.com/kaliumsoft/KaliumTerm/releases/latest/download/kaliumterm-linux-amd64-install.sh">Script de instalación para x86-64</a>, con el programa incluido. Ejecuta <code data-copy>sudo sh ./kaliumterm-linux-amd64-install.sh</code>, o quita <code>sudo</code> y agrega <code>--user</code> para instalarlo solo en tu cuenta.</p></div>
+  </div>
+  <h2 id="build">Compilar desde el código</h2>
+  <p>Clona <a href="https://github.com/kaliumsoft/KaliumTerm">el repositorio</a> y compila con Go 1.27.3 o posterior. La compilación usa MyGo v1.0.0-beta.14 y no necesita nada más. Una compilación normal descarga libghostty-vt en el primer inicio. Para usarlo sin conexión, pon la biblioteca junto al ejecutable.</p>
+  <ol class="steps">
+    <li><h3>Compilar</h3>
+<pre tabindex="0"><code>go build .
+go test ./...</code></pre></li>
+    <li><h3>Compilación de lanzamiento para Windows</h3>
+<pre tabindex="0"><code>go build -ldflags=-H=windowsgui -o kaliumterm.exe .</code></pre></li>
+    <li><h3>Ejecutar</h3>
+<pre tabindex="0"><code>kaliumterm              # native window
+kaliumterm --foreground # keep the terminal attached</code></pre></li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
+  <div class="wrap">
+    <div class="legal">
+      <p>KaliumTerm es software de código abierto bajo la licencia AGPL-3.0. Hecho con Go, MyGo y libghostty-vt.</p>
+    </div>
+    <a class="home" href="../"><img src="../../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacidad.html">Privacidad</a><a href="https://github.com/kaliumsoft/KaliumTerm/issues">Informar un problema</a><a href="../../kaliumterm/index.html" lang="en" hreflang="en">English</a>
+  </div>
+</footer>
+<script src="../../zoom.js"></script>
+</body>
+</html>

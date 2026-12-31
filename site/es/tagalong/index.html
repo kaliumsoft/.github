@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tagalong: GPS, sincronización de reloj y descarga de fotos para la Nikon D780</title>
+<meta name="description" content="Aplicación de Android de código abierto que mantiene al día el reloj y la ubicación GPS de una Nikon D780 por Bluetooth, y descarga sus fotos por wifi. Una alternativa no oficial a SnapBridge.">
+<link rel="canonical" href="https://kaliumsoft.dev/es/tagalong/">
+<link rel="alternate" hreflang="en" href="https://kaliumsoft.dev/tagalong/">
+<link rel="alternate" hreflang="es" href="https://kaliumsoft.dev/es/tagalong/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tagalong para la Nikon D780">
+<meta property="og:description" content="Aplicación de Android de código abierto: sincronización de GPS y reloj por Bluetooth, descarga de fotos por wifi.">
+<meta property="og:url" content="https://kaliumsoft.dev/es/tagalong/">
+<meta property="og:image" content="https://kaliumsoft.dev/assets/og-tagalong.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0A1D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230047AB'/%3E%3Cpath d='M16 6a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" href="../../assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../project.css">
+<style>
+:root { --cobalt: #0047AB; --ok: #7ee2a8; }
+:root[data-theme=light] { --ok: #137a43; }
+.screen { font-family: Roboto, system-ui, sans-serif; background: var(--ground); color: var(--text); border-radius: 28px; padding: 1.25rem 1rem; max-width: 22rem; margin-inline: auto; font-size: .875rem; line-height: 1.4; display: grid; gap: .75rem; }
+.screen b { font-weight: 500; font-size: 1rem; }
+.screen .title { font-size: 1.4rem; }
+.screen small { display: block; color: var(--soft); font-size: .78rem; }
+.screen small.ok { color: var(--ok); }
+.panel { background: var(--field); border: 1px solid var(--rule); border-radius: 14px; padding: .8rem 1rem; display: grid; gap: .7rem; }
+.camera, .log { background: var(--tint); border: 0; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.row > span:last-child { color: var(--accent); font-weight: 500; }
+.switch { flex: none; width: 46px; height: 28px; border-radius: 99px; background: var(--accent); position: relative; }
+.switch::after { content: ""; position: absolute; right: 4px; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--on-accent); }
+.log { font: .72rem/1.7 ui-monospace, "Roboto Mono", monospace; gap: 0; }
+.hero figcaption { text-align: center; }
+</style>
+<script src="../../prefs.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="wrap">
+  <a class="brand" href="./">Tagalong</a>
+  <nav aria-label="Principal">
+    <a href="/es/"><span aria-hidden="true">←&nbsp;</span>Volver al inicio</a>
+    <a href="#setup">Instalación</a>
+    <a href="https://github.com/kaliumsoft/tagalong">GitHub</a>
+    <a href="../#software">Todos los proyectos</a>
+    <a href="../../tagalong/index.html" lang="en" hreflang="en">English</a>
+    <button id="theme" type="button" hidden><span class="to-light">Modo claro</span><span class="to-dark">Modo oscuro</span></button>
+  </nav>
+</header>
+
+<main id="main">
+<div class="hero wrap">
+  <div>
+    <h1>Sincroniza tu D780 con tu teléfono</h1>
+    <p>Tagalong es una aplicación de Android de código abierto que mantiene al día el reloj y el GPS de la cámara por Bluetooth, y copia sus fotos por wifi. Lo hace sin SnapBridge ni una cuenta de Nikon.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/kaliumsoft/tagalong/releases/latest">Descargar el APK</a>
+      <a class="button" href="https://github.com/kaliumsoft/tagalong">Leer el código</a>
+    </div>
+  </div>
+  <figure>
+    <div class="screen" role="img" aria-label="La pantalla principal de Tagalong con una D780 emparejada, la sincronización automática activa cada 10 segundos y un registro de actividad con las ubicaciones sincronizadas.">
+      <b class="title">Tagalong</b>
+      <div class="panel camera"><div class="row"><div><small>Camera</small><b>D780</b><small class="ok">Auto-sync on · every 10 s</small></div><span>Switch</span></div></div>
+      <div class="panel">
+        <b>Time &amp; location</b>
+        <div class="row"><div>Auto-sync<small>Running in the background</small></div><span class="switch"></span></div>
+        <div class="row"><span>Auto-sync interval</span><span>10 s</span></div>
+      </div>
+      <b>Activity</b>
+      <div class="panel log"><div>synced 48.85837, 2.29448</div><div>synced 48.85831, 2.29440</div><div>auto-sync running, every 10 s</div><div>services discovered</div></div>
+    </div>
+    <figcaption>Ilustración de la pantalla principal, con datos de ejemplo</figcaption>
+  </figure>
+</div>
+
+<div class="plain wrap">
+  <section>
+    <div class="cols">
+    <div>
+      <h2>Sincronización por Bluetooth</h2>
+      <p>Envía la hora y la ubicación una vez, o deja la sincronización automática activa mientras tomas fotos.</p>
+      <dl>
+        <dt>Cada 1 segundo a 5 minutos</dt>
+        <dd>Un servicio en primer plano mantiene el enlace y actualiza la hora y la ubicación con el intervalo que elijas.</dd>
+        <dt>Funciona en interiores</dt>
+        <dd>Usa la ubicación GPS, de red y combinada, así que no depende de recibir señal de satélite.</dd>
+        <dt>Se reconecta solo</dt>
+        <dd>Cuando la cámara se apaga, Tagalong reintenta a los 10, 30 y luego 60 segundos.</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>Fotos por wifi</h2>
+      <p>Tagalong enciende el wifi de la cámara, se une a él y muestra la tarjeta de memoria como una cuadrícula.</p>
+      <dl>
+        <dt>JPEG a tamaño completo desde un NEF</dt>
+        <dd>Copia el JPEG de 6048×4024 incrustado en cada archivo raw, de cerca de 1&nbsp;MB, sin descargar el NEF completo.</dd>
+        <dt>O el NEF sin modificar</dt>
+        <dd>Los originales van a tu carpeta Download. Los JPEG van a Pictures.</dd>
+        <dt>Muchos archivos a la vez</dt>
+        <dd>Mantén presionado para seleccionar. Los archivos se escriben directamente en el almacenamiento en lugar de llenar la memoria.</dd>
+      </dl>
+    </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Antes de depender de ella</h2>
+    <ul class="clean">
+      <li><strong>Solo se ha probado una Nikon D780.</strong> Otros cuerpos que usan SnapBridge pueden funcionar, pero prepárate para depurar.</li>
+      <li>Guardar fotos y reconstruir sus datos EXIF no se ha verificado de principio a fin en la cámara.</li>
+      <li>Listar la tarjeta tarda cerca de 25 segundos con 650 fotos.</li>
+      <li>Android te pide aprobar la red wifi de la cámara cada vez que te unes.</li>
+    </ul>
+    <p>El <a href="https://github.com/kaliumsoft/tagalong#known-gaps">README</a> enumera todas las carencias conocidas. ¿Encontraste otra? <a href="https://github.com/kaliumsoft/tagalong/issues">Abre una incidencia</a>.</p>
+  </section>
+</div>
+
+  <section class="band wrap" id="setup">
+    <h2>Instálala</h2>
+    <p>Necesitas un teléfono con Android 10 o posterior y una computadora con <code>adb</code> para desactivar SnapBridge.</p>
+    <ol class="steps">
+      <li><a href="https://github.com/kaliumsoft/tagalong/releases/latest">Descarga el APK</a> de la última versión en GitHub y ábrelo en tu teléfono. Android te pide permitir instalaciones desde tu navegador o administrador de archivos.</li>
+      <li>Desactiva SnapBridge. Retiene el enlace Bluetooth, así que Tagalong no puede encontrar la cámara mientras está en ejecución:
+        <pre tabindex="0"><code>adb shell pm disable-user com.nikon.snapbridge.cmru</code></pre>
+        Para recuperarlo más adelante, ejecuta <code data-copy>adb shell pm enable com.nikon.snapbridge.cmru</code>.</li>
+      <li>Abre Tagalong y concede los permisos de Bluetooth, ubicación y notificaciones.</li>
+      <li>En la cámara, abre SETUP y luego Connect to smart device. En Tagalong, toca <strong>Pair camera (Bluetooth)</strong>.</li>
+    </ol>
+    <p>Si prefieres compilarla tú, instala el SDK de Android, conecta tu teléfono con la depuración USB activada y ejecuta:</p>
+    <pre tabindex="0"><code>git clone https://github.com/kaliumsoft/tagalong.git
+cd tagalong
+./gradlew :app:installDebug</code></pre>
+    <p>Una compilación hecha por ti tiene una clave de firma distinta. Desinstala una antes de instalar la otra.</p>
+  </section>
+
+</main>
+
+<footer>
+  <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
+  <div class="wrap">
+    <div class="legal">
+      <p>Tagalong no es oficial. No está afiliada a Nikon Corporation, ni cuenta con su respaldo o soporte. Nikon, SnapBridge y D780 son marcas de Nikon Corporation.</p>
+      <p><a href="https://github.com/kaliumsoft/tagalong/blob/master/LICENSE">Licencia Apache-2.0</a>, sin garantía. <a href="https://github.com/kaliumsoft/tagalong#legal-and-provenance">Aviso legal y procedencia</a></p>
+    </div>
+    <a class="home" href="../"><img src="../../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacidad.html">Privacidad</a><a href="https://github.com/kaliumsoft/tagalong/issues">Informar un problema</a><a href="../../tagalong/index.html" lang="en" hreflang="en">English</a>
+  </div>
+</footer>
+</body>
+</html>

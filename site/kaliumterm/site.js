@@ -164,7 +164,8 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   pause.hidden = false;
   pause.addEventListener("click", () => {
     paused = !paused;
-    pause.textContent = paused ? "Play demo" : "Pause demo";
+    const es = document.documentElement.lang === "es";
+    pause.textContent = paused ? (es ? "Reproducir demo" : "Play demo") : (es ? "Pausar demo" : "Pause demo");
   });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(term);
   demo();
