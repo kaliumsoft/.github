@@ -18,7 +18,7 @@ Each push to `master` that changes `site/` publishes it to GitHub Pages at https
 | Project | Website | Source |
 | --- | --- | --- |
 | DVB Bridge | [kaliumsoft.dev/dvbbridge/](https://kaliumsoft.dev/dvbbridge/) | [`site/dvbbridge/`](site/dvbbridge/) |
-| goFileServer | [kaliumsoft.dev/gofileserver/](https://kaliumsoft.dev/gofileserver/) | [`site/gofileserver/`](site/gofileserver/) |
+| KaliumStorage | [kaliumsoft.dev/kaliumstorage/](https://kaliumsoft.dev/kaliumstorage/) | [`site/kaliumstorage/`](site/kaliumstorage/) |
 | KaliumDrive | [kaliumsoft.dev/kaliumdrive/](https://kaliumsoft.dev/kaliumdrive/) | [`site/kaliumdrive/`](site/kaliumdrive/) |
 | Klotse | [kaliumsoft.dev/klotse/](https://kaliumsoft.dev/klotse/) | [`site/klotse/`](site/klotse/) |
 | KaliumTerm | [kaliumsoft.dev/kaliumterm/](https://kaliumsoft.dev/kaliumterm/) | [`site/kaliumterm/`](site/kaliumterm/) |

@@ -25,8 +25,8 @@ LINES = [(404.4, 5), (509, 1), (534, 1.5), (580.2, 2), (693, 1.5), (766.5, 2.6),
 # The preview card of each project website, shown where its link is shared.
 PROJECTS = {
     "dvbbridge": ("DVB Bridge", "Broadcast TV, on your network"),
-    "gofileserver": ("goFileServer", "Self-hosted file server"),
-    "kaliumdrive": ("KaliumDrive", "Your goFileServer folders, on your computer"),
+    "kaliumstorage": ("KaliumStorage", "Self-hosted file server"),
+    "kaliumdrive": ("KaliumDrive", "Your KaliumStorage folders, on your computer"),
     "klotse": ("Klotse", "Manage Kubernetes clusters from your desktop"),
     "kaliumterm": ("KaliumTerm", "All your servers in one window"),
     "plex2ceol": ("plex2ceol", "Plex music on your Denon CEOL"),

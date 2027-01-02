@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KaliumStorage: un servidor de archivos autoalojado</title>
+<meta name="description" content="Guarda, comparte y sincroniza archivos en tu propio servidor con KaliumStorage, con una interfaz para el navegador y una API WebDAV.">
+<link rel="canonical" href="https://kaliumsoft.dev/es/kaliumstorage/">
+<link rel="alternate" hreflang="en" href="https://kaliumsoft.dev/kaliumstorage/">
+<link rel="alternate" hreflang="es" href="https://kaliumsoft.dev/es/kaliumstorage/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KaliumStorage">
+<meta property="og:description" content="Guarda, comparte y sincroniza archivos en tu propio servidor.">
+<meta property="og:url" content="https://kaliumsoft.dev/es/kaliumstorage/">
+<meta property="og:image" content="https://kaliumsoft.dev/assets/og-kaliumstorage.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0A1D">
+<link rel="icon" href="../../assets/kaliumstorage-icon.png" type="image/png">
+<link rel="preload" href="../../assets/FamiljenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../project.css">
+<script src="../../prefs.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="wrap">
+  <a class="brand" href="./"><img src="../../assets/kaliumstorage-icon.png" alt="" width="128" height="128">KaliumStorage</a>
+  <nav aria-label="Principal">
+    <a href="/es/"><span aria-hidden="true">←&nbsp;</span>Volver al inicio</a>
+    <a href="#install">Instalar</a>
+    <a href="#admin">Administración</a>
+    <a href="https://github.com/kaliumsoft/kaliumstorage">GitHub</a>
+    <a href="../#software">Todos los proyectos</a>
+    <a href="../../kaliumstorage/" lang="en" hreflang="en">English</a>
+    <button id="theme" type="button" hidden><span class="to-light">Modo claro</span><span class="to-dark">Modo oscuro</span></button>
+  </nav>
+</header>
+
+<main id="main">
+<div class="hero wrap">
+  <div>
+    <h1>Servidor de archivos autoalojado</h1>
+    <p>Guarda, comparte y sincroniza archivos en tu propio servidor. Accede a las carpetas desde el navegador o sincronízalas con un cliente WebDAV.</p>
+    <div class="actions">
+      <a class="button" href="#install">Instalar</a>
+      <a class="button" href="https://github.com/kaliumsoft/kaliumstorage">Ver el código</a>
+    </div>
+  </div>
+  <ol class="steps">
+    <li><strong>Tu almacenamiento</strong>Discos locales o un bucket compatible con S3</li>
+    <li><strong>KaliumStorage</strong>Una imagen de Docker o un solo programa para Linux, con SQLite o PostgreSQL</li>
+    <li><strong>Tus dispositivos</strong>Un navegador, el cliente de escritorio de Nextcloud o <a href="../kaliumdrive/">KaliumDrive</a></li>
+  </ol>
+</div>
+
+<div class="plain wrap">
+  <section>
+    <h2>Qué hace</h2>
+    <div class="cards">
+      <div class="card"><h3>Archivos y uso compartido</h3><p>Comparte archivos con otros usuarios o mediante enlaces públicos. Recupera archivos borrados y versiones anteriores desde la interfaz web.</p></div>
+      <div class="card"><h3>Almacenamiento</h3><p>Guarda los archivos en discos locales o en almacenamiento compatible con S3. Usa SQLite o PostgreSQL para las cuentas y los metadatos.</p></div>
+      <div class="card"><h3>Ciclo de vida del almacenamiento</h3><p>Copia en espejo de forma continua los archivos nuevos y modificados a otro disco o bucket S3. Con los niveles manuales, tú decides cuándo mover archivos entre niveles de almacenamiento. Las rutas, los enlaces compartidos y los permisos no cambian.</p></div>
+      <div class="card"><h3>Sincronización de escritorio</h3><p>Usa el cliente de escritorio de Nextcloud o <a href="../kaliumdrive/">KaliumDrive</a> para mantener carpetas sincronizadas entre computadoras.</p></div>
+      <div class="card"><h3>Usuarios e inicio de sesión</h3><p>Crea cuentas y carpetas de grupo, o permite iniciar sesión con OpenID Connect.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>El explorador de archivos</h2>
+    <div class="cols">
+      <figure>
+        <a class="zoom shot-dark" href="../../assets/previews/kaliumstorage-dark.webp" title="Ampliar imagen"><img src="../../assets/previews/kaliumstorage-dark.webp" alt="El explorador de archivos de KaliumStorage con carpetas, archivos y acciones para compartir y ver versiones anteriores" width="1280" height="800" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../assets/previews/kaliumstorage-light.webp" title="Ampliar imagen"><img src="../../assets/previews/kaliumstorage-light.webp" alt="El explorador de archivos de KaliumStorage con carpetas, archivos y acciones para compartir y ver versiones anteriores" width="1280" height="800" loading="lazy"></a>
+        <figcaption>Vista previa de la versión 1.1 con archivos y carpetas de ejemplo.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="admin">
+    <h2>Administración</h2>
+    <p>Explora las pestañas de administración en la vista previa de la versión 1.1. Las cuentas, las políticas y las cifras de rendimiento son datos de ejemplo.</p>
+    <div class="screen-grid">
+      <figure>
+        <figcaption><strong>Ciclo de vida del almacenamiento</strong>Revisa las políticas de espejo y de niveles antes de aprobarlas.</figcaption>
+        <a class="zoom shot-dark" href="../../kaliumstorage/screenshots/slm-dark.webp" title="Ampliar imagen"><img src="../../kaliumstorage/screenshots/slm-dark.webp" alt="Un espejo continuo para Documents y una política de niveles pendiente de aprobación para Photos" width="1500" height="1000" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../kaliumstorage/screenshots/slm-light.webp" title="Ampliar imagen"><img src="../../kaliumstorage/screenshots/slm-light.webp" alt="Un espejo continuo para Documents y una política de niveles pendiente de aprobación para Photos" width="1500" height="1000" loading="lazy"></a>
+      </figure>
+      <figure>
+        <figcaption><strong>Usuarios</strong>Consulta los grupos de cada usuario y las cuotas de almacenamiento.</figcaption>
+        <a class="zoom shot-dark" href="../../kaliumstorage/screenshots/users-dark.webp" title="Ampliar imagen"><img src="../../kaliumstorage/screenshots/users-dark.webp" alt="Cinco cuentas con etiquetas de grupo, un administrador y cuotas individuales" width="1100" height="920" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../kaliumstorage/screenshots/users-light.webp" title="Ampliar imagen"><img src="../../kaliumstorage/screenshots/users-light.webp" alt="Cinco cuentas con etiquetas de grupo, un administrador y cuotas individuales" width="1100" height="920" loading="lazy"></a>
+      </figure>
+      <figure>
+        <figcaption><strong>Carpetas de grupo</strong>Mira quién puede usar cada carpeta y cuánto espacio ocupa.</figcaption>
+        <a class="zoom shot-dark" href="../../kaliumstorage/screenshots/folders-dark.webp" title="Ampliar imagen"><img src="../../kaliumstorage/screenshots/folders-dark.webp" alt="Seis carpetas compartidas con acceso por grupo y el espacio usado de 50 GiB" width="1100" height="920" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../kaliumstorage/screenshots/folders-light.webp" title="Ampliar imagen"><img src="../../kaliumstorage/screenshots/folders-light.webp" alt="Seis carpetas compartidas con acceso por grupo y el espacio usado de 50 GiB" width="1100" height="920" loading="lazy"></a>
+      </figure>
+      <figure>
+        <figcaption><strong>Rendimiento</strong>Sigue el uso de CPU, la memoria y las consultas a la base de datos.</figcaption>
+        <a class="zoom shot-dark" href="../../kaliumstorage/screenshots/perf-dark.webp" title="Ampliar imagen"><img src="../../kaliumstorage/screenshots/perf-dark.webp" alt="Gráficas de CPU y memoria sobre las tasas de consultas y los tiempos de respuesta" width="1500" height="846" loading="lazy"></a>
+        <a class="zoom shot-light" href="../../kaliumstorage/screenshots/perf-light.webp" title="Ampliar imagen"><img src="../../kaliumstorage/screenshots/perf-light.webp" alt="Gráficas de CPU y memoria sobre las tasas de consultas y los tiempos de respuesta" width="1500" height="846" loading="lazy"></a>
+      </figure>
+    </div>
+  </section>
+</div>
+
+  <section class="band wrap" id="install">
+    <h2>Instalar</h2>
+    <h3>Con Docker</h3>
+    <p>Necesitas Docker en una máquina x86-64. Cambia la contraseña y ejecuta:</p>
+<pre tabindex="0"><code>docker run -d --name kaliumstorage -p 127.0.0.1:8080:8080 \
+  -v kaliumstorage-data:/data \
+  -e KALIUMSTORAGE_BASE_URL=http://localhost:8080 \
+  -e KALIUMSTORAGE_ADMIN_USER=admin \
+  -e KALIUMSTORAGE_ADMIN_PASSWORD='replace-with-a-long-random-password' \
+  ghcr.io/kaliumsoft/kaliumstorage:latest</code></pre>
+    <p>Abre <code>http://localhost:8080</code> e inicia sesión como <code>admin</code>. El programa en sí se llama <code>kaliumstorage</code>, y ese es el nombre que ves en la interfaz web.</p>
+    <p>El volumen <code>kaliumstorage-data</code> contiene la base de datos, los archivos, las versiones y la papelera. Consérvalo cuando reemplaces el contenedor.</p>
+    <h3>Sin Docker</h3>
+    <p>Descarga el archivo de Linux para amd64 o arm64 de la <a href="https://github.com/kaliumsoft/kaliumstorage/releases/latest">última versión</a>. La compilación para arm64 aún no se ha probado en un dispositivo. Cambia la contraseña y ejecuta:</p>
+<pre tabindex="0"><code>tar xzf kaliumstorage_*_linux_amd64.tar.gz
+cd kaliumstorage_*_linux_amd64
+cat &gt; config.yaml &lt;&lt;'EOF'
+listen: "127.0.0.1:8080"
+base_url: "http://localhost:8080"
+EOF
+KALIUMSTORAGE_ADMIN_USER=admin \
+KALIUMSTORAGE_ADMIN_PASSWORD='replace-with-a-long-random-password' \
+  ./kaliumstorage -config config.yaml server start</code></pre>
+    <p>Abre la misma dirección. La base de datos y los archivos están en la carpeta <code>data</code>, junto al programa. Los datos del administrador solo se usan en el primer arranque.</p>
+    <h3>Acceso desde otras máquinas</h3>
+    <p>Para acceder al servidor desde otras máquinas, pon delante un proxy inverso con TLS. La <a href="https://github.com/kaliumsoft/kaliumstorage#docker">guía de instalación</a> (en inglés) explica el proxy, PostgreSQL y OpenID Connect.</p>
+  </section>
+</main>
+
+<footer>
+  <svg class="spectrum" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M9.400 0h5v10h-5zM114 0h1v10h-1zM139 0h1.500v10H139zM185.200 0h2v10h-2zM298 0h1.500v10H298zM371.500 0h2.600v10h-2.600zM374.900 0h5v10h-5z"/></svg>
+  <div class="wrap">
+    <div class="legal">
+      <p>KaliumStorage es software libre bajo la licencia <a href="https://github.com/kaliumsoft/kaliumstorage/blob/master/LICENSE">AGPL-3.0</a>.</p>
+    </div>
+    <a class="home" href="../"><img src="../../assets/logo-lilac.svg" alt="Kalium Software" width="407" height="64"></a><a href="../privacidad.html">Privacidad</a><a href="https://github.com/kaliumsoft/kaliumstorage/issues">Reportar un problema</a><a href="../../kaliumstorage/" lang="en" hreflang="en">English</a>
+  </div>
+</footer>
+<script src="../../zoom.js"></script>
+</body>
+</html>
